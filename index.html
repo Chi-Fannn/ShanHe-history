@@ -1,0 +1,3680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e100e"><title>山河为卷 · 红军长征过云南</title>
+<style id="theme">
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--paper:url("media/a7a6de4bc3af642f9a45b4eb.webp");--gold:#f0cb8a;--ivory:#fff4db;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Noto Serif SC","Songti SC",serif}
+html,body{margin:0;height:100%;background:#080c0b;color:var(--ivory);font-family:var(--sans);overscroll-behavior:none}
+body{display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#414033,#0d1514 48%,#060908)}
+button{appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border:none;background:none;font:inherit;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;cursor:pointer;color:inherit;padding:0;transition:transform .19s ease,filter .2s ease}
+button:active,.pressed{transform:translateY(1px) scale(.95);filter:brightness(.79);transition-duration:.085s}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(hover:hover){button:hover{filter:brightness(1.17)}}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#app{width:min(100vw,max(320px,53vh));height:100vh;height:100dvh;min-height:0;position:relative;isolation:isolate;overflow:hidden;container-type:size;touch-action:pinch-zoom;box-shadow:0 0 75px #0007;background:#0d100e}
+@media(max-aspect-ratio:7/10){#app{width:100vw}}
+@media(min-width:660px){#app{width:min(100vw,46.16dvh);min-width:min(330px,100vw)}}
+@media(max-height:490px) and (orientation:landscape){#app{width:46.16dvh;min-width:0}}
+.scene,.layer,#scene,#front,#navArt,.shot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+#scene{background:linear-gradient(#0b1315,#222923 39%,#10100c 52%,#110f0b)}
+.fallback{position:absolute;inset:0;background:linear-gradient(13deg,#100f0b 52%,#8d6d3b 52.13%,#36362a 52.4%,transparent 65%);opacity:.64}
+/* 完整合成图按原比例居中，所有图层共用同一画幅。 */
+#app{--cw:min(100cqw,46.153846cqh);--ch:min(100cqh,216.666667cqw)}
+#front{isolation:isolate;pointer-events:auto;inset:0;margin:auto;width:var(--cw);height:var(--ch)}
+#scene{overflow:hidden}
+.edges{position:absolute;inset:0;margin:auto;width:100cqw;height:100cqh;left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);pointer-events:none}
+#front>.edges{z-index:-1}
+#art{position:absolute;inset:0}
+.vista{position:absolute;left:50%;top:var(--mid,40%);width:100cqw;height:auto;transform:translate(-50%,-40%);pointer-events:none;mask-image:linear-gradient(transparent var(--a),black var(--b) var(--c),transparent var(--d))}
+#empty{width:114%;height:auto;left:-7%;mask-image:linear-gradient(transparent,black 5% 74%,transparent 85%)}
+#people{clip-path:polygon(0 7%,100% 7%,100% 51%,70% 47%,0 45%);mask-image:linear-gradient(102deg,black var(--at,-22%),transparent calc(var(--at,-22%) + 18%)),linear-gradient(transparent 7%,black 12%),linear-gradient(192deg,black 44.8%,transparent 46.5%);mask-composite:intersect}
+#people,#letter,#ink2{opacity:0}
+/* 硬裁切先排除画内图标和 1394px 以下的印字。遮罩只负责柔边和显现。 */
+#letter,#ink2{clip-path:polygon(0 46%,100% 46%,100% 75%,0 75%);mask-image:linear-gradient(transparent 46%,black 48.1% 74.15%,transparent 75%),linear-gradient(105deg,#000 var(--flow,-30%),transparent calc(var(--flow,-30%) + 20%));mask-composite:intersect}
+#letter{clip-path:polygon(0 46%,77% 46%,68% 57%,58% 60%,42% 61.5%,0 65%)}
+#ink2{clip-path:polygon(0 65%,42% 61.5%,58% 60%,68% 57%,77% 46%,100% 46%,100% 75%,0 75%)}
+#art.ready #letter{clip-path:inset(46% 0 25%)}
+#art.ready #ink2{visibility:hidden}
+#app.finished #haze{visibility:hidden}
+#night{background:linear-gradient(#040d10cc,#08131699 22%,#050f0f50 37%,#060b0b3d 42%,#090d0de6 60%,#0e0f0cee 95%);opacity:1}
+#sun{background:radial-gradient(ellipse 26% 10% at 35% 21%,#ffc47366,transparent);mix-blend-mode:screen;opacity:0}
+#haze{position:absolute;left:0;top:20%;width:100%;height:27%;opacity:.45;pointer-events:none}
+#gate,#wait,#error{position:absolute;inset:51% 0 auto;display:flex;align-items:center;flex-direction:column;text-align:center}
+#gate{inset:53.2% 0 auto;animation:enter .48s ease-out both}
+@keyframes enter{from{opacity:0}to{opacity:1}}
+.kicker{font:600 clamp(16px,4.8cqw,26px) var(--serif);letter-spacing:.25em;display:flex;gap:3.7cqw;align-items:center;justify-content:center;padding-left:.25em;color:#ebd1a6}
+.kicker:before,.kicker:after{content:"";height:1px;width:11cqw;background:linear-gradient(90deg,transparent,#d6b176)}
+.kicker:after{transform:scaleX(-1)}
+#go{margin-top:5.4cqh;height:clamp(52px,7.1cqh,82px);width:55cqw;font-size:clamp(18px,5.4cqw,30px);font-weight:600;gap:3cqw;letter-spacing:.16em;padding-left:.15em}
+.paper{position:relative;isolation:isolate;color:#fff7e3;text-shadow:0 1px 2px #35200c88;filter:drop-shadow(0 2px 3px #0006)}
+.paper:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#89725a,#6f533b),var(--paper) center/100% 100%;background-blend-mode:multiply;mask:var(--paper) center/100% 100%;box-shadow:inset 0 -2px 4px #170f0855}
+#go svg{width:1.25em;height:1.25em}
+#silent{margin-top:1.85cqh;gap:9px;letter-spacing:.12em;color:#ebdeca;font-size:clamp(14px,4cqw,23px);min-width:40cqw}
+#silent svg{width:1.18em;height:1.18em}
+#wait{inset:59% 0 auto;gap:22px;font:500 clamp(14px,4.2cqw,21px) var(--serif);color:#ead5ad;letter-spacing:.23em}
+#wait:before{content:"";width:36%;height:2px;background:linear-gradient(90deg,transparent,#dfaf5e,transparent);animation:breathe 1.5s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.55}to{opacity:1}}
+#error{gap:20px}#retry{width:165px}
+#gate .foot{position:absolute;top:36.6cqh;font-size:clamp(11.5px,3.32cqw,17px);letter-spacing:.17em;color:#c7ab82;white-space:nowrap}
+#gate .foot em{font-style:normal;margin:0 .5em}
+#controls{position:absolute;top:max(1.1cqh,env(safe-area-inset-top));left:1.7%;right:1.7%;z-index:4;display:flex;justify-content:space-between;align-items:center}
+#controls button{width:max(12cqw,44px);height:max(12cqw,44px)}
+#controls button:active{transform:none;filter:brightness(.75)}
+#controls button:active svg{transform:scale(.95)}
+#controls svg{width:clamp(20px,6cqw,30px);height:auto;filter:drop-shadow(0 1px 2px #090b0b)}
+#controls .off,#controls .on{display:none}
+#sound[aria-pressed=true] .on,#sound[aria-pressed=false] .off{display:block}
+#mast{opacity:0}
+#advance{position:absolute;left:17%;width:66%;bottom:0;height:8%}
+#resume{position:absolute;bottom:0;width:100%;display:flex;gap:4cqw;justify-content:center;font-size:clamp(14px,4cqw,22px);background:linear-gradient(transparent,#100f0c 18%);padding-bottom:clamp(0px,calc(var(--ch)*.08 - 44px),8px)}
+/* 定格使用原画图标，保留触摸与键盘按钮。静音另加斜线。 */
+#app.finished #controls:not(.back){width:var(--cw);left:50%;right:auto;transform:translateX(-50%);top:calc(50% - var(--ch)*.451);height:0}
+#app.finished #controls:not(.back) button:not(#chapterName){width:max(44px,calc(var(--cw)*.153));position:relative}
+#app.finished #controls:not(.back) svg{visibility:hidden}
+#app.finished #controls:not(.back) #sound[aria-pressed=false]:after{content:"";width:calc(var(--cw)*.075);height:2px;background:#fff4db;transform:rotate(45deg);position:absolute;box-shadow:0 1px 2px #111}
+#resume button{width:36cqw;letter-spacing:.09em;height:calc(var(--ch)*.06)}#resume .muted:before{background:linear-gradient(#4f493d,#39362c),var(--paper) center/cover;background-blend-mode:multiply}
+#pages,.folio{position:absolute;inset:0;overflow:hidden;background:#0c0e0c}
+#pages{animation:enter .32s both}
+/* 按区随原画缩放。江谷晨光 941×1672，篇章保留独立画幅。 */
+#app{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+.frame,#controls.back{
+ --pad:max(0px,calc(var(--safe-top) - 2cqh));
+ --foot:max(0px,calc(var(--safe-bottom) - 3cqh));
+ --available:calc(100cqh - var(--pad) - var(--foot));
+ --h:min(var(--available),216.666667cqw);--w:calc(var(--h)*.46153846);
+ --shift:calc((var(--pad) - var(--foot))*.5)
+}
+.catalog .frame,#app.inCatalog #controls.back{--shift:0px;--w:min(106cqw,56.2799cqh);--h:min(188.3443cqw,100cqh)}
+.frame{position:absolute;left:calc((100% - var(--w))/2);top:calc((100% - var(--h))/2 + var(--shift));width:var(--w);height:var(--h)}
+#controls.back{width:100%;left:50%;right:auto;transform:translateX(-50%);height:0;top:max(calc(var(--safe-top) + max(22px,6cqw)),calc(50% - var(--h)*.4583 + var(--shift)))}
+#controls.back button:not(#chapterName){width:max(44px,15cqw)}
+.painting{position:absolute;inset:0;pointer-events:none}
+.catalog{background:linear-gradient(#1b1c19,#141411)}
+.catalog .painting:before,.catalog .painting:after{content:"";position:absolute;left:0;width:100%;height:100%;transform:scaleY(-1);background:var(--landscape) center/100% 100%;pointer-events:none}
+.catalog .painting:before{bottom:calc(100% - 2px);mask-image:linear-gradient(black,transparent 4.1%)}
+.catalog .painting:after{top:calc(100% - 2px);mask-image:linear-gradient(transparent 94.6%,black)}
+
+
+.bleed{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.folio{isolation:isolate}
+.directory{position:absolute;left:50%;top:0;width:100cqw;height:100%;transform:translateX(-50%);pointer-events:none}
+#app.inCatalog #controls.back{top:max(calc(var(--safe-top) + max(22px,6cqw)),calc(50% - var(--h)*.448))}
+#controls.back svg{stroke-width:1.15}
+#controls.back #sound svg{width:clamp(20px,6.3cqw,32px)}
+.incoming{pointer-events:none;will-change:transform,opacity}
+.incoming .frame{will-change:transform}
+#hotspots{position:absolute;inset:0}
+#hotspots button{position:absolute;transform:translate(-50%,-50%);border-radius:6px}
+#hotspots button:active{background:radial-gradient(ellipse,#f6d77f36,transparent 72%)}
+@media(hover:hover){#hotspots button:hover{background:radial-gradient(ellipse,#f6d77f22,transparent 72%)}}
+#hotspots .chapter{width:39%;height:7%;min-height:min(44px,7.8%);border-radius:0}
+#hotspots .chapter:active,#hotspots .row:active{background:linear-gradient(90deg,transparent,#e7b56326 25%,#e7b56314 76%,transparent)}
+#hotspots button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#hotspots .begin{width:38%;height:6%}
+#hotspots .row{width:min(84cqw,100%);min-height:0}
+#hotspots .next{width:40%;height:min(9%,max(44px,6%));min-height:0}
+#controls .home{display:none}#controls.back .home{display:block}#controls.back .menu{display:none}
+#chapterName{font-size:clamp(13px,3.8cqw,20px);letter-spacing:.1em;color:var(--gold)}
+#chapterName:empty{display:none}
+#article{background:#f7edd8;color:#30271e;position:absolute;inset:1.5% 1%;z-index:6;display:flex;flex-direction:column;box-shadow:0 0 40px #0008;animation:enter .22s ease-out}
+#article header{padding:5px 14px 4px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ab8b5d}
+#article strong{font:700 17px var(--serif);letter-spacing:1px}
+#article strong:before{content:"";border-left:6px solid #962f21;margin-right:10px}
+#article button{color:#86321c}
+#reading{overflow:auto;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;flex:1;padding:18px 20px 32px;line-break:strict}
+#reading h1{font:800 24px/1.48 var(--serif);text-align:center;margin:10px 0 22px;text-wrap:balance}
+#reading small{display:block;text-align:center;font-size:14px;color:#893022;letter-spacing:2px}
+#reading p{font-size:18px;line-height:1.85;text-indent:2em;margin:0 0 .55em;text-align:justify}
+#reading aside{font-size:14px;line-height:1.65;margin-top:18px;color:#554535}#reading b{color:#8f3823;display:block;margin-bottom:4px}
+#reading button{margin:24px auto 0}
+@media(max-height:690px){#gate .foot{top:38.5cqh}#go{margin-top:3.6cqh}}
+@media(max-height:490px) and (orientation:landscape){#gate .foot{display:none}#go{font-size:14px;height:38px;width:75cqw}#silent{font-size:12px;margin:0}#resume button{width:42%;font-size:12px}.kicker{font-size:12px}#controls{top:0}#controls button{height:33px;min-height:33px}#controls svg{width:16px}#controls #chapterName{font-size:10px}#hotspots button{min-height:22px}#reading{padding:12px}#reading p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.expanded .shot{mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent),linear-gradient(#000 20%,transparent 27% 54%,#000 61%);mask-composite:intersect}
+@container (min-aspect-ratio: 47/100) and (max-aspect-ratio: 3/5){
+ #front{width:100%;height:100%}
+ #art{top:auto;height:216.666667cqw}
+ #app.finished #controls:not(.back){width:96%;top:max(24px,calc(env(safe-area-inset-top) + 22px))}
+ #app.finished #controls:not(.back) svg{visibility:visible}
+ #app.finished #controls:not(.back) #sound:after{display:none}
+ #mast{mask-image:linear-gradient(transparent 6.8%,black 9.5%)}
+ #app.finished #mast{mask-image:linear-gradient(transparent 6.8%,black 9.5%)!important}
+}
+/* 两端仍使用 v02 原入口与原定格。中途保留顶栏真实点击区。 */
+#dawn {pointer-events:none; opacity:0}
+#gate[inert]{pointer-events:none;animation:none}
+#app.dawning #controls:not(.back) {
+  width:var(--cw);left:50%;right:auto;transform:translateX(-50%);
+  top:calc(50% - var(--ch)*.451);height:0;color:#fff4db
+}
+#app.dawning #controls:not(.back) button:not(#chapterName){width:max(44px,calc(var(--cw)*.153))}
+#app.dawning #controls:not(.back) svg{stroke-width:1.18;width:calc(var(--cw)*.064)}
+#app.dawning #controls:not(.back) #menu svg{width:calc(var(--cw)*.061)}
+@container (min-aspect-ratio: 47/100) and (max-aspect-ratio: 3/5) {
+ #app.dawning #controls:not(.back){width:96%;top:max(24px,calc(env(safe-area-inset-top) + 22px))}
+ #app.dawning #controls:not(.back) svg,#app.dawning #controls:not(.back) #menu svg{width:clamp(20px,6cqw,30px);stroke-width:1.65}
+}
+.openingPines .directory{visibility:hidden}
+.openingPines .shot{mask-image:linear-gradient(black 52%,transparent 61%)}
+#pineIntro{position:absolute;inset:0;pointer-events:none;background:#101309}
+#pineIntro canvas{width:100%;height:100%;display:block}
+#pineIntro button{pointer-events:auto;position:absolute;right:4%;bottom:1%;min-height:44px;color:#e9c893;font:15px var(--sans);padding:0 10px}
+@keyframes scoreTurn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+ #sound svg{animation:scoreTurn 18s linear infinite paused}
+ #app.music-playing #sound svg{animation-play-state:running}
+}
+
+
+
+
+
+#strategy {
+  --ink:#0b0907;--iv:#f3ebdd;--ochre:#e3bd85;--red:#982d21;
+  --bottom:max(6px,var(--safe-bottom));--top:max(10px,var(--safe-top));
+  --pad:clamp(20px,5.8cqw,24px);
+  position:absolute;inset:0;z-index:8;isolation:isolate;overflow:hidden;color:var(--iv);
+  font:400 16px/1.6 "Source Han Sans SC","思源黑体",var(--sans);touch-action:pinch-zoom;
+}
+#strategy button{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+#strategy button:disabled{opacity:.5;cursor:default}
+#strategy svg{stroke-width:1.4}
+#stage,#view,#shade,#scene-ui,#veil{position:absolute;inset:0;width:100%;height:100%}
+#stage{pointer-events:none}
+#scene-ui{isolation:isolate}
+#shade{
+  background:linear-gradient(to bottom,var(--ink) 0,rgba(11,9,7,.93) calc(var(--top) + 36px),transparent 21%,transparent 68%,var(--ink) 89%);
+}
+#strategy header,#transport,#toc footer,#journal header div{display:flex;justify-content:space-between;align-items:center}
+#scene-ui>header{position:absolute;z-index:1;top:var(--top);left:3%;right:3%;text-align:center}
+#dateline,#inscription{pointer-events:none}
+#contents svg,#foley svg{width:25px;height:25px}
+#position{font:600 clamp(16px,4.55cqw,20px)/1.4 var(--serif);letter-spacing:.08em}
+#position b,#choices b{color:var(--ochre);font:500 .92em var(--sans);border-right:1px solid #c8a06aa8;padding-right:.7em;margin-right:.7em}
+#foley[aria-pressed=false] .on,#foley[aria-pressed=true] .off{display:none}
+#dateline,#inscription{position:absolute;left:0;right:0;text-align:center;color:#f4d4a1;letter-spacing:.12em;font-size:clamp(14px,3.95cqw,18px)}
+#dateline{top:calc(var(--top) + 49px)}
+#dateline:not(:empty),#inscription:not(:empty){isolation:isolate;padding:4px 0}
+#dateline:not(:empty):before,#inscription:not(:empty):before{
+  content:"";position:absolute;inset:-18px -12% -37px;z-index:-1;
+  background:linear-gradient(var(--ink) 0 57%,#0b0907bb 68%,transparent);
+  mask-image:radial-gradient(ellipse 66% 98% at 50% 10%,black 60%,transparent);
+}
+#inscription{top:calc(var(--top) + 55px);font-family:var(--serif);display:flex;justify-content:center;gap:4cqw;letter-spacing:.07em}
+#inscription span{transition:opacity .48s}
+#caption{
+  position:absolute;inset:auto 0 calc(var(--bottom) + clamp(94px,12cqh,118px));min-height:3.55em;
+  padding:0 var(--pad);display:flex;align-items:center;line-height:1.76;letter-spacing:.035em;
+  font-size:clamp(17px,4.8cqw,19px);line-break:strict;overflow-wrap:anywhere;text-wrap:pretty;
+  text-indent:2em;background:var(--ink);box-shadow:0 36px var(--ink),0 -12px var(--ink),0 -19px 19px 6px var(--ink);
+}
+#caption.continuation{text-indent:0}
+#caption>span{width:100%;text-wrap:balance}
+#caption .together{white-space:nowrap}
+#transport{position:absolute;bottom:var(--bottom);left:var(--pad);right:var(--pad);height:50px;color:var(--ochre)}
+#transport button{font-size:15px;letter-spacing:.04em;gap:3px}
+#openNote svg{width:19px}
+#pauseStory svg{width:19px}
+#steps{display:flex;position:relative}
+#steps:after{content:"";position:absolute;left:50%;top:14px;bottom:14px;width:1px;background:#fbe0ae80}
+#steps svg{width:20px}
+#steps button:disabled{opacity:.32}
+#goNext svg{width:17px;stroke-width:1.8}
+#seekBar{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--bottom) + 50px);height:44px;color:#cfb48b;
+  cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#seekBar:focus-visible{outline:1px solid var(--ochre);outline-offset:3px}
+.seekInfo{display:flex;justify-content:space-between;align-items:center;line-height:22px;letter-spacing:.04em;font-size:14px}
+#ordinal{font-variant-numeric:tabular-nums;color:#cfbfa9;white-space:nowrap}
+#timeline{position:relative;height:2px;top:8px;background:#c8a06a55}
+#timeline i,#paperProgress{display:block;height:100%;background:#c8a06a;transform-origin:left}
+#timeline b,#ticks em{position:absolute;left:var(--x);top:50%;background:#c8a06a;transform:translate(-50%,-50%) rotate(45deg)}
+#ticks em{width:4px;height:4px}
+#timeline b{width:8px;height:8px;background:#f9dca5;box-shadow:0 0 0 2px var(--ink),0 0 9px #e1aa5c80;transition:width .15s,height .15s}
+.selecting #timeline b{width:12px;height:12px}
+.selecting #ordinal,.atEnd #guide{color:#ffdb9e}
+.selecting #inscription span{transition:none}
+#cue{
+  position:absolute;top:52%;width:118px;height:84px;left:73%;margin:-42px 0 0 -59px;touch-action:none!important;
+  user-select:none;-webkit-user-select:none;color:#ffe0a2;font-size:14px;letter-spacing:.05em;
+}
+#cue:before,#cue:after{content:"";position:absolute;box-shadow:0 0 7px #513716;border:1px solid currentColor}
+#cue:before{width:9px;height:9px;transform:rotate(45deg);background:#ffebb7}
+#cue:after{width:30px;height:30px;border-radius:50%;animation:waterRing 2.6s ease-out infinite}
+@keyframes waterRing{0%{opacity:.15;transform:scale(.45)}28%{opacity:1}100%{opacity:0;transform:scale(1.68)}}
+#cue span{
+  position:absolute;top:calc(50% + 34px);right:5%;white-space:nowrap;background:#0b0907;
+  padding:3px 9px;box-shadow:0 0 17px 11px #0b0907;line-height:1.45
+}
+#cue.dragging{opacity:0}
+#cue.hold{left:50%;top:45%;width:78%;height:31%;margin:-15.5cqh 0 0 -39%}
+#cue.hold span{right:auto;top:auto;bottom:0}
+#cue.hold:before{background:none;width:6px;height:15px;border-width:0 2px;transform:none}
+#cue.hold:after{animation:none;width:39px;height:39px}
+#cue.paperEdge{width:122px;height:94px;top:49%;left:76%;margin:-47px 0 0 -61px;cursor:ew-resize}
+#cue.paperEdge:before{background:none;transform:rotate(45deg);border-width:0 0 2px 2px;width:12px;height:12px}
+#cue.paperEdge:after{animation:none;width:38px;height:38px;background:#33230f91;z-index:-1}
+#cue.paperEdge{isolation:isolate}
+#cue:active{transform:none;filter:none}
+#problem{position:absolute;top:36%;left:0;right:0;text-align:center;background:var(--ink);padding:15px;box-shadow:0 0 21px 15px var(--ink)}
+#problem button{margin:10px auto 0;color:var(--ochre)}
+#veil{background:#05040296}
+#toc,#journal{position:absolute;border-radius:3px;box-shadow:0 12px 48px #000a}
+#toc{
+  top:var(--top);left:3%;right:3%;max-height:calc(100% - var(--top) - var(--bottom));overflow:auto;
+  background:linear-gradient(#1f211e,#100e0b);padding:5px 5% 10px;outline:1px solid #b899645e;outline-offset:-6px
+}
+#toc header{border-bottom:1px solid #b899643d;padding:7px 0}
+#toc strong{font:600 22px var(--serif);letter-spacing:.16em}
+#toc footer{border-top:1px solid #b899643d;color:var(--ochre);font-size:clamp(15px,4cqw,17px);padding:16px 0 10px;gap:12px}
+#toc footer button{flex:1;min-height:48px;letter-spacing:.08em}
+#toc footer svg{display:none}
+#toc footer button:focus-visible{outline-offset:2px}
+#toc small{display:block;text-align:center;font-size:13px;color:#d7be98;margin:4px auto}
+#choices{padding:10px 0}
+#choices button{width:100%;justify-content:flex-start;font-size:clamp(16px,4.55cqw,20px);height:clamp(44px,7cqh,60px)}
+#choices button[aria-current=true]{color:#ffdb9e}
+#choices button.done:after{content:"已读";color:#e0b98b;font-size:13px;margin-left:auto}
+#quitToc,#quitNote{font-size:28px;font-weight:300}
+#journal{inset:max(1%,var(--top)) 1.6% var(--bottom);color:#2f2116;background:var(--iv);display:flex;flex-direction:column;overflow:hidden}
+#journal:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--paper) center/100% 100%;opacity:.76;mask-image:linear-gradient(to right,#000,transparent 5% 95%,#000),linear-gradient(#000,transparent 4% 96%,#000)}
+#journal header{padding:6px 8px 2px var(--pad);border-bottom:1px solid #b49b7c7a}
+#journal header strong{font:700 18px var(--serif);padding-left:10px;border-left:5px solid var(--red)}
+#journal button{color:var(--red)}
+#text{overflow:auto;flex:1;min-height:0;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;padding:0 var(--pad) 22px;line-break:strict;overflow-wrap:anywhere}
+#text figure{margin:0 calc(-1 * var(--pad));height:20cqh;background-size:cover;background-position:center 48%;mask-image:linear-gradient(black 74%,transparent)}
+#text small,#text aside b{display:block;color:#822a20;letter-spacing:.1em;font-size:14px}
+#text h1{font:700 clamp(23px,6.2cqw,27px)/1.42 var(--serif);margin:10px 0 22px;text-wrap:balance}
+#text p{margin:0 0 .55em;text-align:justify;line-height:1.85;font-size:var(--size,18px);text-indent:2em}
+#text aside{font-size:14px;line-height:1.65;margin:16px 0;color:#503923}
+#text button{margin:16px auto 0}
+#paperProgress{height:3px;background:var(--red)}
+#text .together{white-space:nowrap}
+@container (max-width:350px){
+  #toc footer{gap:9px}
+  #toc footer button{letter-spacing:.03em}
+}
+@media(max-height:675px){
+  #dateline,#inscription{top:calc(var(--top) + 42px)}
+  #transport button{font-size:14px;letter-spacing:0;gap:4px}
+  #caption{line-height:1.7;letter-spacing:0}
+  #cue span{top:calc(50% + 25px)}
+  #cue.hold span{top:auto}
+  #cue.hold{height:23%;margin-top:-11.5cqh}
+  #cue.hold{top:43%}
+  #cue.paperEdge{top:47%}
+}
+
+/* 复用启卷网页内嵌的纸纤维。总览「从头读」保留批准稿的完整原样。 */
+#app :is(.paper,#toc footer button,#transport>button,#steps,#problem button,#text button,#reading button){
+  position:relative;isolation:isolate;color:#faf2db;border:0;background:none;
+  font-family:var(--serif);font-weight:700;text-shadow:0 1px 1px #42220ec4;
+  filter:drop-shadow(0 2px 2px #160d0680);
+  transition:transform .19s cubic-bezier(.25,1.65,.52,1),filter .18s ease;
+}
+#app :is(.paper,#toc footer button,#transport>button,#steps,#problem button,#text button,#reading button)::before{
+  content:"";position:absolute;inset:var(--paper-pad,3px) 1px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,#a78562 0%,#ad8c64 37%,#ba9b71 74%,#ac865d),var(--paper) center/100% 100%;
+  background-blend-mode:multiply;
+  -webkit-mask:var(--paper) center/100% 100%;
+  mask:var(--paper) center/100% 100%;
+  box-shadow:inset 0 0 5px 1px #44250942;
+  filter:url(#deckle);
+}
+#app :is(.paper,#toc footer button,#transport>button,#problem button,#text button,#reading button):active,
+#steps:has(button:enabled:active){
+  transform:translateY(1px) scale(.95);filter:brightness(.84);transition-duration:.09s
+}
+#hotspots .begin:active{background:#1d10072e;clip-path:inset(12% 4%);border-radius:0}
+@media(hover:hover){
+  #app :is(.paper,#toc footer button,#transport>button,#problem button,#text button,#reading button):hover:not(:active){filter:brightness(1.12)}
+}
+#toc footer button{font-size:clamp(17px,4.7cqw,20px);--paper-pad:4px}
+#text button,#reading button,#problem button{width:clamp(134px,40cqw,190px);height:49px;letter-spacing:.09em;font-size:17px}
+#transport{gap:clamp(7px,2.2cqw,13px);--paper-pad:5px}
+#transport #pauseStory{flex:.85}
+#transport #openNote{flex:1.17}
+#transport #goNext,#steps{flex:1;min-width:88px}
+#steps button{flex:1}
+#steps button:disabled{opacity:.5}
+#transport svg{width:17px;flex-shrink:0}
+#transport #goNext svg{width:15px}
+@container (max-width:350px){
+  #transport{gap:6px}
+  #transport button{letter-spacing:0;gap:1px;font-size:14px}
+  #transport #openNote svg{width:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  #app :is(.paper,#toc footer button,#transport>button,#steps,#problem button,#text button,#reading button):active{transform:none}
+}
+/* 印面用同一套透明原稿，等比贴在题签右侧。短屏也按原画坐标对齐。 */
+.bookSeal,.catalogSeal{
+  position:absolute;display:block;pointer-events:none;user-select:none;
+  transform:translate(-50%,-50%) rotate(-3deg);
+  height:auto;aspect-ratio:1
+}
+.bookSeal{width:clamp(35px,10.5%,52px);left:16%;top:95%}
+.catalogSeal{width:clamp(30px,8.6%,47px);left:45.4%}
+.catalogSeal.waiting{visibility:hidden}
+#hotspots .chapter.stamped::after{
+  content:"";position:absolute;left:90%;width:31%;height:calc(var(--h)*.0708);
+  top:calc(50% + var(--row-offset)*max(0px,min(44px,var(--h)*.078) - var(--h)*.0708) - var(--h)*.0354)
+}
+@media(prefers-reduced-motion:no-preference){
+  .catalogSeal.impress{animation:stampIntoScroll .44s cubic-bezier(.2,.72,.27,1) both}
+  @keyframes stampIntoScroll{
+    0%{opacity:0;transform:translate(-50%,-58%) rotate(-8deg) scale(1.32)}
+    62%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(.96)}
+    100%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+  }
+}
+
+/* 与篇章大印同色。小记号只占题名和箭头间的留白，不改变原画和热区。 */
+#hotspots .storyRead{
+  position:absolute;pointer-events:none;user-select:none;
+  top:50%;left:calc(50% + var(--read-offset));transform:translate(-50%,-50%);
+  display:grid;place-items:center;width:clamp(29px,var(--read-width),42px);
+  height:clamp(19px,calc(var(--read-width)*.59),24px);
+  font:600 clamp(12px,calc(var(--read-width)*.41),15px)/1 var(--serif);
+  letter-spacing:.04em;padding-left:.04em;white-space:nowrap;
+  color:#fff0ce;background:#a02a1c;border-radius:2px;
+  box-shadow:inset 0 0 0 1px #e39966,0 1px 3px #11060282;
+}
+#caption,#text{user-select:text;-webkit-user-select:text}
+#strategy #cue:before,#strategy #cue:after{display:none}
+#strategy #cue{margin:0;transform:translateX(-50%);left:50%;top:calc(var(--top) + 44px);min-height:44px;height:auto;width:auto;min-width:132px;gap:6px;color:#f1cf94;font-size:clamp(16px,4.3cqw,18px);padding:0 12px;letter-spacing:.08em}
+#cue.pine{cursor:ew-resize}
+#cue.pine svg{width:31px;height:25px}
+#cue.year{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#d2aa6c8a}
+#cue.year[aria-pressed=true]{color:#fff4d2}
+#strategy #cue.drop{top:var(--water-y);left:var(--water-x);width:72px;min-width:72px;height:58px;transform:translate(-50%,-50%);border-radius:50%}
+#strategy:is([data-scene="23D"],[data-scene="23B"]) #shade{background:linear-gradient(#0b0907 calc(var(--top) + 88px),transparent calc(var(--top) + 142px),transparent 67%,#0b0907 88%)}
+#dateline{letter-spacing:.045em}
+#inscription:not(:empty){top:56%;font-size:clamp(21px,6cqw,28px);padding:8px 0;color:#e4c296}
+#inscription:not(:empty):before{inset:-35px -10%;background:linear-gradient(transparent,#0b0907 23% 77%,transparent);mask-image:radial-gradient(ellipse 68% 100%,black 54%,transparent 83%)}
+#caption.high{bottom:auto;top:calc(var(--top) + 47px);box-shadow:0 -18px var(--ink),0 10px var(--ink),0 19px 17px 4px var(--ink)}
+#caption.speech{line-height:1.55;font-size:clamp(18px,4.9cqw,20px);text-align:center;min-height:3.5em;padding-top:1.25em}
+#caption.speech:before{content:attr(data-role);font-size:15px;letter-spacing:.22em;color:#e9c187;position:absolute;top:0;left:0;right:0}
+#caption.single{letter-spacing:0;justify-content:center;text-align:center}
+#answer{position:absolute;bottom:calc(var(--bottom) + clamp(94px,12cqh,118px) + 3.55em + 25px);left:50%;transform:translateX(-50%);font:17px var(--serif);letter-spacing:.1em;min-height:46px;color:#f6d89e;padding:0 23px;background:#0b0907;box-shadow:0 0 20px 10px #0b0907;border-top:1px solid #d49e544c;border-bottom:1px solid #d49e544c}
+#strategy #answer:active{transform:translateX(-50%) scale(.96)}
+#strategy[data-scene="Y03"] #shade{background:linear-gradient(#0b0907,transparent 22%,transparent 78%,#0b0907 86%)}
+#strategy[data-scene="Y06"] #caption,#strategy[data-scene="Y08"] #caption{visibility:hidden}
+#strategy[data-story="25"] #text figure{background-position:center 30%}
+#strategy[data-story="24"] #text figure{background-position:center 24%}
+#strategy[data-story="23"] #text figure{background-position:center 22%}
+@container (max-width:350px){
+ #dateline{letter-spacing:0}
+ #inscription:not(:empty){top:53%}
+ .seekInfo{font-size:13px;letter-spacing:0}
+}
+@media(max-height:675px){
+ #strategy #cue{top:calc(var(--top) + 37px)}
+ #strategy #cue.drop{top:var(--water-y)}
+}
+
+/* 停帧只保留画内已有光区的微光，避免整幅离屏重绘。 */
+@media(prefers-reduced-motion:no-preference){
+ #strategy.atEnd #stage:after{content:"";position:absolute;inset:0;pointer-events:none;animation:residualLight 10s ease-in-out infinite;background:radial-gradient(ellipse 24% 5% at 27% 33%,#ffc87720,transparent)}
+ #strategy.atEnd[data-story="24"] #stage:after{background:radial-gradient(ellipse 34% 7% at 61% 27%,#ffd3941c,transparent)}
+ #strategy.atEnd[data-story="25"] #stage:after{background:radial-gradient(ellipse 33% 10% at 39% 19%,#ffd4942c,transparent)}
+ #strategy:has(#veil:not([hidden])) #stage:after{animation-play-state:paused}
+ @keyframes residualLight{0%,100%{opacity:0}50%{opacity:.76}}
+}
+
+/* 整页共享原有的墨色、纸纹、按钮按压与读屏焦点。 */
+.endingPreview #gate{inset:0;justify-content:flex-start;padding-top:68cqh;background:linear-gradient(transparent 46%,#0b0907 54%),var(--ridge) center 36% / cover}
+.endingPreview #gate .kicker{font-size:clamp(13px,3.7cqw,18px);letter-spacing:.28em}
+.endingPreview #gate:after{content:"";position:absolute;top:49.2%;width:72%;height:18%;background:var(--witness) center / contain no-repeat;filter:drop-shadow(0 2px 8px #100b05)}
+.endingPreview #gate .foot{top:auto;bottom:2.6cqh}
+.endingPreview #go{margin-top:2.1cqh}
+#ending{position:absolute;inset:0;z-index:100;background:#0b0907;color:#f3ebdd;text-align:center;isolation:isolate;touch-action:pinch-zoom;--gold:#e3bf83;--foot:max(1.8cqh,env(safe-area-inset-bottom))}
+#ending>*{position:absolute}
+#film{inset:0;width:100%;height:100%;pointer-events:none}
+#verse{isolation:isolate;left:0;right:0;bottom:14%;min-height:14%;display:grid;align-content:center;padding:12px 20px;white-space:pre-line;font-weight:400;font-size:clamp(17px,4.85cqw,23px);letter-spacing:.085em;line-height:1.84;user-select:text;color:#f3ebdd}
+#verse:before{content:"";position:absolute;z-index:-1;inset:-9cqh 0 -16cqh;background:linear-gradient(transparent,#0b0907 9cqh 100%)}
+#verse:empty{display:none}
+#filmTools,#shuttle{display:flex;align-items:center;gap:4px;padding-inline:3.8cqw;width:100%;transition:opacity .36s}
+#filmTools{top:0;padding-top:max(1.5cqh,env(safe-area-inset-top));padding-bottom:6cqh;background:linear-gradient(#090908b8,transparent)}
+#filmTools button{width:44px;height:44px}
+#filmTools svg{width:22px;height:22px;stroke-width:1.55;filter:drop-shadow(0 1px 2px #000)}
+#endPlay{margin-left:auto}
+#endPlay svg{width:19px;height:19px}
+#shuttle{bottom:0;padding-bottom:var(--foot);gap:5cqw;background:linear-gradient(transparent,#0b0907ba)}
+#filmTime{flex:1;appearance:none;width:0;height:44px;background:none;touch-action:none;cursor:pointer}
+#filmTime::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--gold) var(--now,0%),#c7b79966 0);height:2px}
+#filmTime::-webkit-slider-thumb{appearance:none;width:9px;height:9px;transform:rotate(45deg);margin-top:-3.5px;background:var(--gold)}
+#filmTime::-moz-range-track{background:#c7b79966;height:2px}
+#filmTime::-moz-range-thumb{background:var(--gold)}
+#endSkip,#sources{color:var(--gold);font-size:clamp(14px,3.76cqw,18px);letter-spacing:.08em;gap:4px}
+#sources svg,#endSkip svg{width:16px}
+#ending.clean #filmTools,#ending.clean #shuttle{opacity:0;pointer-events:none}
+#ending.clean #filmTools:focus-within,#ending.clean #shuttle:focus-within{opacity:1;pointer-events:auto}
+#signature{bottom:var(--foot);width:100%;font-size:clamp(13px,3.65cqw,18px);line-height:1.7;letter-spacing:.065em;color:#e7ddca}
+#sources{margin:0 auto;height:max(44px,6cqh)}
+#dedication{width:100%;top:62.5%;padding:0 5%;display:grid;justify-items:center}
+#footprint{color:var(--gold);font:600 clamp(15px,4.2cqw,22px) var(--serif);letter-spacing:.23em;display:flex;align-items:center;gap:12px}
+#footprint:before,#footprint:after{content:"";width:13cqw;height:1px;background:linear-gradient(90deg,transparent,#c8a06a)}
+#footprint:after{transform:rotate(180deg)}
+#totals{font-size:clamp(14px,3.85cqw,19px);line-height:2.45;letter-spacing:.02em}
+#totals b{color:#ffdb95;font:600 1.28em var(--serif);margin-inline:.3em}
+#totals i{display:inline-block;height:.9em;border-left:1px solid #ae814d;margin-inline:1.25em}
+#ending nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2.45cqw;width:100%;margin-top:1.8cqh}
+#ending .action{position:relative;isolation:isolate;flex-direction:column;gap:.66cqh;height:9.5cqh;min-height:58px;letter-spacing:.06em;font-size:clamp(15px,4.08cqw,21px);font-weight:550;text-shadow:0 1px 2px #29130590}
+#ending .action:before{content:"";position:absolute;inset:0;z-index:-1;mask:var(--fiber) center/100% 100%;background:linear-gradient(#876950,#664631),var(--fiber) center/100% 100%;background-blend-mode:multiply;box-shadow:inset 0 -3px 2px #341a0f86,inset 0 0 14px #23130244}
+#ending .action.share:before{background:linear-gradient(#b84430,#9a2f21),var(--fiber) center/100% 100%;background-blend-mode:multiply}
+#ending .action svg{width:clamp(21px,6.5cqw,30px);height:auto}
+#endOverlay{inset:0;display:flex;flex-direction:column;background:#0b0907;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
+#endOverlay>div:first-child{display:flex;justify-content:space-between;align-items:center;padding:max(8px,env(safe-area-inset-top)) 5% 8px 2%;font-size:15px}
+#overlayTitle{font-weight:500;color:var(--gold)}
+#credits{margin:0 4% 5%;background:#f3ebdd;color:#302419;padding:8% 7%;text-align:left;overflow:auto;line-height:1.85;user-select:text;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;mask:var(--fiber) center/100% 100%;font-size:17px}
+#credits h2,#credits h3{color:#8b2a1b;font-family:var(--serif);letter-spacing:.13em}
+#credits h2,#credits p{margin:0 0 .5em}
+#credits h3{margin:1.2em 0 .2em;font-size:1.04em}
+#endShare{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) 48px auto;gap:1.6cqh;justify-items:center;padding:0 5% max(20px,env(safe-area-inset-bottom))}
+#souvenir{width:100%;height:100%;object-fit:contain;-webkit-touch-callout:default;user-select:auto}
+#savePrint{width:56%;display:grid;place-items:center;text-decoration:none;letter-spacing:.13em}
+#posterTip{font-size:14px;color:#d6c5ab}
+@container (max-height:700px){
+ #dedication{top:58%}
+ #ending nav{margin-top:.55cqh}
+ #signature{font-size:13px;line-height:1.5;letter-spacing:.02em}
+ #totals{line-height:2}
+ #ending{--foot:max(.5cqh,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){#ending button:active{transform:none}#filmTools,#shuttle{transition:none}}
+
+
+#ending #filmTools{box-sizing:border-box}
+#ending.clean #filmTools:focus-within,#ending.clean #shuttle:focus-within{opacity:0;pointer-events:none}
+#ending.clean #filmTools:has(:focus-visible),#ending.clean #shuttle:has(:focus-visible){opacity:1;pointer-events:auto}
+#endingPreviewTitle{position:absolute}
+@container (max-height:700px){
+ .endingPreview #gate{padding-top:66cqh}
+ .endingPreview #gate:after{top:49%;height:16%}
+ .endingPreview #gate .foot{display:none}
+ .endingPreview #silent{margin-top:.4cqh}
+}
+
+</style>
+<link rel="icon" href="data:,"></head>
+<body>
+<main id="app" tabindex="-1">
+<section id="front" class="scene" aria-label="山河为卷">
+<div id="scene"><div class="fallback"></div><div id="art">
+<img id="empty" class="layer" alt="" src="media/9e81936392753eacf1011053.webp"><img id="people" class="layer" alt=""><img id="letter" class="layer" alt="山河为卷"><img id="ink2" class="layer" alt=""><img id="mast" class="layer" alt="庆祝长征胜利78周年，红军长征过云南。红色足迹，军民情深，薪火相传。云南财经大学传媒与设计艺术学院"><canvas class="layer" id="dawn" aria-hidden="true"></canvas><canvas id="haze" width="230" height="128"></canvas>
+</div><div id="night" class="layer"></div></div>
+<div id="wait" role="status">长卷载入中</div>
+<div id="error" hidden role="alert">山景暂未加载成功<button type="button" class="paper" id="retry">重新加载</button></div>
+<div id="gate" hidden>
+<div class="kicker">红军长征过云南</div>
+<button id="go" class="paper">轻触启卷<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M2 12H23M15 4l8 8-8 8"/></svg></button>
+<button id="silent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 6 9H2v6h4l5 5V4m5 5 6 6m0-6-6 6"/></svg>静音进入</button>
+<div class="foot">红色足迹<em>·</em>军民情深<em>·</em>薪火相传</div>
+</div>
+<button id="advance" aria-label="上滑，走进长卷" hidden></button>
+<div id="resume" hidden><button id="continue" class="paper">继续阅读</button><button class="paper muted" id="restart">目录</button></div>
+</section>
+<section id="pages" hidden><div id="hotspots"></div></section>
+<div id="controls" hidden>
+<button id="menu" aria-label="篇章总览"><svg viewBox="0 0 24 24"><path class="menu" d="M4 9h16M4 15h16"/><path class="home" d="m15 4-8 8 8 8"/></svg></button>
+<button id="chapterName"></button>
+<button id="sound" aria-label="翻纸声" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"/><path fill="currentColor" stroke="none" d="M12 5.5v9c-1.5-.7-4.3.4-4.3 2.3 0 2.7 5.5 1.5 5.5-1V8.4c2 1 3.1 1.8 3.6 3.8 1.2-3.3-2.6-4.8-4.8-6.7Z"/><path class="off" d="M5 5 19 19" stroke-width="1.4"/></svg></button>
+</div>
+<section role="dialog" aria-modal="true" id="article" hidden aria-label="历史手记"><header><strong>历史手记</strong><button id="closeRead" aria-label="关闭手记"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header><div id="reading" tabindex="0"></div></section>
+<section id="strategy" aria-label="本土英烈" hidden>
+  <div id="stage" aria-hidden="true">
+    <canvas id="view"></canvas>
+    <div id="shade"></div>
+    <div id="inscription"></div>
+  </div>
+  <div id="scene-ui">
+    <header>
+      <button id="contents" aria-label="故事目录" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 28 28"><path d="M4 10h20 M4 18h15"/></svg></button>
+      <span id="position"></span>
+      <button id="foley" aria-label="开启声音" aria-pressed="false"><svg viewBox="0 0 28 28"><path d="M4 11h5l6-5v16l-6-5H4z"/><path class="on" d="M19 10q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="m19 11 6 6m0-6-6 6"/></svg></button>
+    </header>
+    <div id="dateline"></div>
+    <div id="caption" aria-live="polite" aria-atomic="true"></div>
+    <button id="cue" hidden></button>
+    <button id="answer" hidden>回听问答</button>
+    <div id="seekBar" tabindex="0" role="slider" aria-label="按句选读" aria-valuemin="1" aria-orientation="horizontal">
+      <div class="seekInfo"><span id="guide"></span><span id="ordinal"></span></div>
+      <div id="timeline"><i></i><span id="ticks"></span><b></b></div>
+    </div>
+    <div id="transport">
+      <button id="pauseStory" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="2.8"/></svg></button>
+      <button id="openNote"><svg viewBox="0 0 24 24"><path d="M12 6C10 4 6 4 2 4v14c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2v14"/></svg>查看原文</button>
+      <div id="steps">
+        <button id="prevLine" aria-label="上一句"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+        <button id="nextLine" aria-label="下一句"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+      </div>
+      <button id="goNext" hidden><span></span><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+    </div>
+    <div id="problem" role="status" hidden><span></span><button>重新加载</button></div>
+  </div>
+<div id="veil" hidden></div>
+  <nav id="toc"  role="dialog" aria-label="故事目录" aria-modal="true" hidden>
+    <header><strong>本土英烈</strong><button id="quitToc" aria-label="关闭目录">×</button></header>
+    <div id="choices"></div>
+    <small>演绎插画 · 互动审阅</small>
+    <footer>
+      <button id="toBook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0 0 4h12M5 5v15M9 3v15m3-11h4m-4 4h3"/></svg>篇章封面</button>
+      <button id="toMap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17 9 6l4 6 3-4 6 9M5 20h14M7 10l2 1 2-1"/><circle cx="16" cy="4" r="1.6"/></svg>山河长卷</button>
+    </footer>
+  </nav>
+  <section id="journal" role="dialog" aria-modal="true" aria-label="历史手记" hidden>
+    <header><strong>历史手记</strong><div><button id="minus" aria-label="缩小字号">字−</button><button id="plus" aria-label="放大字号">字＋</button><button id="quitNote" aria-label="关闭手记">×</button></div></header>
+    <article id="text" tabindex="0"></article>
+    <div id="paperProgress"></div>
+  </section>
+</section>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+  <defs>
+    <!-- 仅作用于按钮底纸，文字和按区保持平直。 -->
+    <filter id="deckle" x="-6%" y="-15%" width="112%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".23 .34" numOctaves="3" seed="27" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="5" xChannelSelector="R" yChannelSelector="G" result="paperEdge"/>
+      <feColorMatrix in="grain" type="saturate" values="0" result="mono"/>
+      <feComposite in="mono" in2="paperEdge" operator="arithmetic" k2=".16" k3="1" k4="-.076" result="tooth"/>
+      <feComposite in="tooth" in2="paperEdge" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<section id="ending" tabindex="-1" aria-label="山河为证 · 结尾致敬" hidden>
+ <canvas id="film" role="img" aria-label="七篇回望"></canvas>
+ <div id="verse" aria-live="polite"></div>
+ <div id="dedication" hidden>
+  <div id="footprint"></div>
+  <div id="totals"></div>
+  <nav aria-label="卷尾操作">
+<button class="action" data-view="cover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.7v5.4H9M3.7 10.1a8.6 8.6 0 1 1 .55 6"/></svg>重温山河</button>
+<button class="action" data-view="chapters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 4.5Q7.3 3 12 6.4q4.8-3.4 9.8-1.9v14.2Q17 17.2 12 20.4q-5-3.2-9.8-1.7zM12 6.4v14"/></svg>篇章总览</button>
+<button class="action share" data-view="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="5.5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.1 10.5l7.3-4M8.1 13.5l7.3 4"/></svg>分享长卷</button>
+</nav>
+ </div>
+ <div id="signature" hidden>
+  云南财经大学传媒与设计艺术学院
+  <button id="sources">资料与制作 <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+ </div>
+ <div id="filmTools">
+  <button id="endBack" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+  <button id="endPlay" aria-label="暂停"></button>
+  <button id="endVolume" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/><path id="strike" d="m3 3 18 18"/></svg></button>
+ </div>
+ <div id="shuttle"><input id="filmTime" aria-label="致敬进度" type="range" min="0" max="60" step=".05" value="0"><button id="endSkip">跳至卷尾 <svg viewBox="0 0 24 24"><path d="m7 5 7 7-7 7m11-14v14"/></svg></button></div>
+ <div id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" hidden>
+  <div><button id="endClose"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg>返回卷尾</button><strong id="overlayTitle"></strong></div>
+  <article id="credits" hidden>
+   <h2>山河为卷</h2>
+   <p>红军长征过云南</p>
+   <h3>出品</h3><p>云南财经大学传媒与设计艺术学院</p>
+   <h3>寄语</h3><p id="originalWords"></p><p>——《红军长征过云南》故事汇编<br>封底，第 38 页</p>
+   <h3>画面与声音</h3><p>七篇原画与今日街巷为情境演绎。故事出处见各则历史手记。</p>
+   <p>配乐　Heart of Courage<br>Two Steps From Hell</p><p>本版供内部审阅，寄语配音与制作名单待补，素材公开使用范围待核。</p>
+  </article>
+  <div id="endShare" hidden><img id="souvenir" alt="长卷纪念海报"><a id="savePrint" download="山河为卷_纪念海报.jpg" class="paper">保存海报</a><small id="posterTip">可长按图片保存，正式分享链接待发布</small></div>
+ </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),root=$('app');
+const assets={"cover":"media/3f34c1cacdf35a99c7d93ad2.webp","catalog":"media/7e8c5cac423d7e25aa4f0187.webp","books":["media/2fce614fc50e042784cbfe88.webp","media/b1bda5d3cdc0b2718250ac01.webp","media/912f4be489af37236fd0dd03.webp","media/4df03e0d7b55fc8105e2d2be.webp","media/8a03d870d1de775e9b99528b.webp","media/bd97671ce82011ffc08faf5d.webp","media/b2bfdf26d343cfe64965bee3.webp"]},stories=[{"name":"龙街渡口佯渡金沙江，迷惑敌军的战略佯动","body":["1935年5月，按照中央军委部署，红一军团奔赴元谋龙街渡口，摆出要在此强渡金沙江的架势。战士们公开搬运木料，在石花滩河段搭建浮桥，故意让对岸敌机侦察发现，制造红军主力要从元谋渡江的假象，把国民党十几万追兵全部吸引到元谋方向。","就在敌军紧追至元谋之时，红一军团接到密令，连夜悄悄撤离龙街渡，赶赴皎平渡，掩护中央红军主力从皎平渡真正完成渡江。这场佯动，是巧渡金沙江当中极具智慧的一步棋，用一场“假渡江”换来了全军脱险的宝贵时间。"],"notes":[["原文出处","中央党史和文献研究院《中央红军巧渡金沙江》、人民网党史频道长征专题"]]},{"name":"佯攻昆明的行军要道，隐蔽掩护主力奔袭金沙江","body":["红一军团攻克嵩明县城之后，接到中央命令：摆出进攻昆明的姿态，把国民党滇军主力吸引在昆明周边，为中央军委纵队赶往皎平渡抢渡金沙江争取时间。","4月30日，红军兵分三路向西挺进，其中右路行军路线经过东村、西村、竹箐口进入寻甸，前往丹桂村和军委总部会合。","东村这条山间道路，是佯攻昆明战略布局中重要的行军通道。大部队白天在周边山头布置警戒，制造大军压向昆明的假象，夜间快速赶路，不恋战、不停留，靠行军调动敌人，保障巧渡金沙江整体计划顺利实施。"],"notes":[["原文出处","中央党史和文献研究院《红军巧渡金沙江到底“巧”在哪》"]]},{"name":"丹桂村军委会议，敲定巧渡金沙江作战方案","body":["1935年4月30日，中央红军摆脱敌军追击，军委总部进驻丹桂村何本恩家的四合院。当晚，毛泽东、周恩来、朱德、刘伯承在此召开紧急军事会议。","会议落实渡江北上的战略部署，任命刘伯承为渡江先遣司令，兵分三路奔赴金沙江各个渡口，明确皎平渡为核心渡江点，要求全军务必抢渡金沙江，摆脱几十万国民党军队的围追堵截。","会后，毛泽东提着马灯，步行一公里前往柯渡街，看望董必武、林伯渠、徐特立、谢觉哉四位老同志以及伤病员，叮嘱大家做好急行军渡江准备。","这场丹桂村会议，直接奠定了巧渡金沙江胜利的基础，是长征中一段关键的历史。"],"notes":[["原文出处","云南省人民政府《柯渡纪念馆——感受伟大长征精神》"]]},{"name":"三元宫会议——改变命运的一夜","body":["三元宫位于曲靖城西8公里处。1935年4月27日，红军先头部队在关下村截获了一辆国民党军车，车上装着云南省主席龙云派往准备送往贵阳的20多份云南军事地图以及云南白药等物资。","当晚，毛泽东、周恩来、朱德等中央领导人在三元宫召开重要会议，作出了西进北上、迅速抢渡金沙江、到川西建立苏区的重大战略决策。","那个三元宫灯火彻夜不熄的夜晚，在曲靖乃至中国革命史上都留下了不可磨灭的印记，为保存红军有生力量发挥了至关重要的作用。"],"notes":[["原文出处","曲靖市日报《三元宫：红军长征路上的重要战略决策地》"]]},{"name":"白酒坡阻击战，以少阻敌的断后之战","body":["1935年5月3日，红一军团二师六团三营留守白酒坡高地执行阻击任务。白酒坡地势居高临下，是通往元谋县城的交通要道。红军仅有一个营的兵力，依靠山坡险要地形，死死拖住尾随而来的滇军，战斗持续六个多小时，打退敌军多次冲锋。","此战毙伤敌军十余人，红军2名战士壮烈牺牲、4人负伤。完成阻滞追兵的任务后，部队才连夜撤出阵地，追赶大部队。这场短暂而激烈的阻击战，为主力部队转移渡江争取了极为关键的时间。"],"notes":[["原文出处","元谋县人民政府《元谋县文化和旅游局对县十八届人大三次会议第15号建议的答复》《老城乡村一日游：始祖圣地、古韵老城欢迎您！》"]]},{"name":"虎头山大战——红二六军团入滇规模最大一战","body":["这是红军长征在云南境内投入兵力最多的一场战斗，贺龙、任弼时、萧克、王震亲自在大坡山前沿阵地指挥。红二、六军团一共17000余人，计划先歼灭出城的滇军刘正富旅，顺势攻占宣威县城休整。3月23日清晨战斗打响，红军先是击溃敌军先头部队，一度冲到敌旅指挥所，旅长刘正富慌忙弃阵逃命。","就在战局向好发展之时，滇军孙渡纵队另外两个旅紧急赶来增援，国民党郭汝栋纵队也从后方逼近，敌军总兵力达到三万。战斗中，敌我兵力悬殊。红军顽强鏖战一整天，毙伤俘虏敌军近千人，缴获枪支400余支。300多名红军指战员壮烈牺牲，红二军团十二团钟子廷等指挥员血洒虎头山。","当夜，红军趁着夜色主动撤出战场，向东转移。此战狠狠打击了滇军的嚣张气焰，打乱了国民党的围堵计划，为后续抢渡金沙江争取了战略主动权。"],"notes":[["原文出处","中国共产党新闻网赵晓阳《红二、六军团来宾铺激战却敌》"]]},{"name":"华竹河畔——两名宁死不屈的掉队红军战士","body":["大部队连夜撤离元谋的时候，两名红军战士因为迷路掉队，走到华竹帕地村田坝，不幸被当地保长的武装抓捕。敌人对二人严刑拷打，用皮鞭反复抽打，逼迫他们交代红军行军路线与机密情报。两名战士始终咬紧牙关，没有吐露半句军情，一路高喊“打倒国民党”“红军万岁”的口号，最后被杀害于华竹河大弯箐口河滩。","直到牺牲，他们都没有向敌人屈服。当地百姓悄悄记住了这两位无名战士的事迹，代代相传，铭记红军战士坚贞不屈的信仰力量。"],"notes":[["原文出处","元谋县人民政府《元谋县文化和旅游局对县政协十届一次会议第130号提案的答复》"]]},{"name":"红九军团智取宣威城，分火腿接济穷苦百姓","body":["被周恩来称为“战略骑兵”的红九军团，承担着掩护中央红军主力巧渡金沙江的任务。1935年4月27日，罗炳辉率领红九军团不费一枪一弹开进宣威县城，守城民团听闻红军到来，连夜弃城逃走。","进城之后，红军打开监狱释放了被关押的贫苦百姓，没收了城里官僚资本家囤积的粮食与宣威火腿，沿街分发给食不果腹的群众。","当时百姓长期受国民党的造谣蛊惑，不敢靠近红军，红军战士便走上街头敲锣宣讲政策，告诉老百姓红军不拉夫、不抢东西，是打富济贫的队伍。","当地青年徐文烈（后来成为开国少将）主动找到红军，介绍宣威当地情况，还带动三百多名宣威青年报名参加红军，跟着队伍踏上了长征路。"],"notes":[["原文出处","央广网《长征经典战例：巧渡金沙江》"]]},{"name":"西瓜地里留铜板，严守群众纪律的佳话","body":["1935年5月，元谋天气酷热，行军路上的红军战士口干舌燥。行走到腊甸村附近一片西瓜地时，当地百姓听信国民党的谣言，全都躲进山里不敢回家。战士们饥渴难耐，临时摘下地里的西瓜解渴。","但吃完西瓜后，没有一走了之，战士们把一百多枚铜板小心放进掏空的瓜壳当中，盖上瓜皮压在瓜藤下，悄悄留下了买瓜的钱款。瓜农李自民回到瓜地，看到瓜壳里的铜板十分震惊。","这件事很快在附近村寨传开，当地百姓第一次真切地认识到，红军是一支绝不拿百姓一针一线的队伍，打破了国民党长期以来的造谣污蔑。"],"notes":[["原文出处","云南省监察委员会《【镜头看党史】红军长征过元谋革命火种播热坝》"]]},{"name":"十个兰花瓷碗，红军严守群众纪律","body":["1936年3月下旬，红二六军团途经宣威海岱冲田坝村休整，部分红军住进村民黄玉翠家中。红军借用他家的桌子搭建戏台开展群众宣传活动，用完后便完好无损送回。黄玉翠家祖传的十个兰花瓷碗被临时借到红军指挥部使用，没有当场送回，黄玉翠一家人十分焦急——这是代代相传的家传碗具，他们又不敢向红军讨要，只能悄悄在村子里四处打听。","等红军全部离开村子后，黄玉翠回到家中，惊喜地发现整套瓷碗整整齐齐摆放在自家灶台上。原来指挥部用完碗后，因行军匆忙来不及第一时间归还，临走前专门派人专程把碗送回了原处。这件事很快传遍了附近村寨，当地百姓亲眼看到红军守信守纪律，和旧时代的军队完全不一样。"],"notes":[["原文出处","云南网《【记者再走长征路】红军长征在宣威触摸那段血与火的历史》"]]},{"name":"严守群众纪律，露宿山野不扰民","body":["红军到达东村时，当地老百姓受国民党谣言恐吓，大多躲进山林，村庄里多数房屋都空无一人。红军严格执行三大纪律和八项注意，没有擅自破门入户居住。","即便长途行军后极度疲惫，战士们也只是在龙王庙周边空地、山林边角就地露宿，烧火做饭只用野外枯枝，绝不擅动老百姓家中的粮食器物；如果取用村民存放在屋外的柴草，都会把银元留在显眼位置。","躲在山上的村民悄悄观察，看到这支军队秋毫无犯，慢慢放下了恐惧，部分村民悄悄下山，为红军指路、提供饮用水，军民之间也慢慢建立起信任。"],"notes":[["原文出处","云南省人民政府《昆明市嵩明县：推进绿美乡村建设铺就乡村发展美好画卷》"]]},{"name":"八音钟的故事，严守群众纪律","body":["毛泽东当时居住在丹桂村乡绅杨家郎的宅院，深夜常常挑灯部署军务。警卫员看到宅院中有一座可以报时的八音钟，想着它可以提醒主席按时休息，便在随行军队伍出发时将八音钟带走了。","部队行至金沙江边后，毛泽东发现了这座钟，立刻严厉批评警卫员：红军绝不可以私自拿走群众财物。当时军情万分紧急，部队已经距离丹桂村一百多公里，无法立刻折返归还。","毛泽东便要求警卫员作出深刻检讨，之后专门安排人员返回丹桂村，将八音钟完整送回杨家，诚恳向主人致歉。","这件事成为红军严守三大纪律八项注意的典型事例，如今纪念馆内还陈列着这座八音钟的复制品，以此展示这段历史。"],"notes":[["原文出处","中国共产党新闻网吴义国《转战云南：丹桂香飘金沙江》"]]},{"name":"朱德总司令登门清真寺赔礼，尊重回族风俗","body":["丹桂村聚居着回族群众，红军干部团驻扎在丹桂清真寺。一名年轻战士不熟悉当地的民族习俗，将打土豪没收的非清真食品带入清真寺，引起了回族群众的不满。群众表示，这件事不是银元赔偿就能解决的，它关乎民族风俗的尊严。","事情上报红军总部后，朱德总司令立刻放下手头军务，带着犯错的小战士亲自来到清真寺，向阿訇金光明郑重道歉，向回族群众宣讲红军的民族政策，严令全军必须尊重当地宗教与风俗习惯。","之后红军宣传员在清真寺墙壁写下标语“红军绝对保护回家（回民）工农群众利益”，至今旧址仍留存相关遗迹。这件事打动了当地回族百姓，乡亲们主动为红军送粮、缝制草鞋，支援红军北上。"],"notes":[["原文出处","光明日报张勇《弥足珍贵的标语和红布幛》"]]},{"name":"丹桂清真寺标语：红军绝对不拉夫","body":["国民党军队经过地方，到处强抓壮丁、拉老百姓充当民夫，百姓苦不堪言。红军进驻丹桂村之后，坚决不抓壮丁、不强迫百姓干活，所有物资全部按价购买，借用物品用完一定归还。","陈赓、宋任穷率领的红军干部团驻扎丹桂清真寺，战士们在清真寺叫拜楼二层，用紫土写下标语“红军绝对不拉夫”。这句标语戳破了国民党对红军的造谣欺骗。当地百姓从门缝悄悄观察红军，看到战士宁愿露宿屋外，也不随意打扰老百姓生活，打消了内心的恐惧，主动接近红军，为红军当向导、传递消息。","标语实物遗存至今，是珍贵的长征文物。"],"notes":[["原文出处","中国新闻网《云南寻甸：丹桂清真寺九十年标语见证长征路上的民族团结》"]]},{"name":"回族青年踊跃参加红军，组建回民班","body":["红军在丹桂村宣传革命主张，告诉穷苦各族百姓要反抗压迫，争取翻身解放。红军尊重回族群众宗教习俗、秋毫无犯的行动，深深感召了当地回族青年。丹桂、回辉一带十二名回族贫苦青年自愿报名参加红军，组建起回民班。","战士们跟着大部队踏上长征路途，行军途中，红军专门照顾他们的饮食习俗。当地老百姓主动给红军捐粮食、衣物，很多群众冒着风险掩护掉队的红军伤病员。","回民班的故事，见证了长征路上各民族同心同德、各族人民拥护红军的真实历史。"],"notes":[["原文出处","昆明市纪委监委、昆明市融媒体中心《清风之声·曲润廉心|纪念红军长征胜利90周年——朱德登门道歉》"]]},{"name":"墙壁上不灭的红军标语，播撒革命火种","body":["红军途经元谋各村寨的时候，战士们拿起木炭、土颜料，在民居墙面、土墙上写下数十条宣传标语，“不当挨饿挨打的白军，大家当红军去！”“组织抗捐军，反对苛捐杂税！”“不替卖国贼军阀打仗，当红军打日本去！”等标语流传至今。","当时，红军停留时间很短，没有机会和百姓长时间宣讲道理，就用墙上的文字把抗日救国、反抗苛捐杂税的革命主张留在了元谋村寨。很多当地彝族、汉族百姓路过土墙，一遍遍读着标语，革命的火种悄悄埋在了元谋的土地上。","如今龙街、江边红军标语旧址已经作为省级文物保护单位被完整保护下来。"],"notes":[["原文出处","云南省文物考古研究所《“元谋红军长征革命遗迹”龙街村、江边村红军标语文物迁移保护工程》"]]},{"name":"宣威街头墙壁上不灭的长征标语，播撒革命火种","body":["红九军团、红二六军团先后两次途经宣威，虽然停留时间短暂，但战士们走到哪里就把革命宣传做到哪里。战士们用木炭、锅底黑灰、土颜料，在民房土墙、庙墙之上写下大量标语：“打富济贫”“不交租，不还债”“欢迎各族群众参加红军”等标语。在落水灰硐、倘塘等地的墙面上，不少标语留存至今。","红军在街上向百姓讲演，向彝族、汉族穷苦群众宣传抗日救国的道理。最开始村民一见到队伍就往山里躲藏，看到墙上的标语、亲眼看见红军公平买卖、不拿群众财物之后，越来越多村民愿意走出家门听红军讲话。这些写在土墙上的文字，把革命的火种留在了宣威大地，让当地百姓第一次了解了共产党和红军的主张。"],"notes":[["原文出处","云南网孙寅翔（责任编辑），记者：张雯、谭雅竹、蒋琼波、夏方海《【记者再走长征路】红军长征在宣威触摸那段血与火的历史》"],["校注","PDF 正文题为“宣威街头上不灭的长征标语，播撒革命火种”，目录题名多“墙壁”二字。"]]},{"name":"龙王庙书写土地革命标语，播撒革命火种","body":["1935年4月30日，红一军团一部从嵩明县城出发，行军途经东村龙王庙。战士们看到当地农民长期遭受地主压迫剥削，就在龙王庙厢房山墙上，从右至左写下楷书大字标语：农民起来实行土地革命。整幅标语长5.1米，宽0.7米，每个字约40宽50厘米。","红军没有留下落款，只用朴素的文字向山区百姓宣传打土豪、分田地的革命主张，随后部队便匆匆赶路，继续向寻甸方向前进。此后八十多年里，东村村民一代代自发守护这面墙壁，防止风雨侵蚀损毁，这条标语至今保存完好。"],"notes":[["原文出处","昆明市委党史研究室官网《嵩明县龙王庙红军标语》"]]},{"name":"天主堂墙壁留下不朽红军标语，点亮山村信仰火种","body":["1936年4月26日中午，红六军团行至三百户营村，队伍在村内的法式天主教堂（今五联小学原址）短暂休整。战士们找来红土泥浆，把捆扎好的扫帚当作笔，在教堂外墙上写下两条革命标语：一条是“拥护共产党”，另一条是“反对蒋介石法西斯蒂的教育，学生团结起来，打到卖国贼蒋介石！”起初村民听信国民党的谣言，全都躲进山林不敢露面，后来悄悄回村看到墙上的大字，才第一次直观了解到红军的革命主张。","这条标语历经近90年风雨留存至今，被列为市级文保单位，一代代村民自发守护墙面，叮嘱孩童不得随意触碰，成为村子里最鲜活的长征印记。"],"notes":[["原文出处","人民网云南频道《行进中国|墙头红字，心头明灯》徐前、祝鸿伟"]]},{"name":"重伤战士唐占云与宣威乡亲的生死情谊","body":["虎头山战斗当中，红军战士唐占云左肩、左腿被子弹击穿，身受重伤无法跟着大部队长途行军。红军首长一开始打算用团长的马驮着他转移，走到田坝红石岩陡坡时，因山路陡峭马匹无法通行。部队反复商议之后，决定把生命垂危的唐占云留在崔家村休养，红军收容队拿出六块大洋托付村民崔朝臣照料他。","崔朝臣冒着被国民党乡保武装抓捕杀头的风险，偷偷把唐占云藏在家中疗伤，乡亲们也轮流给他送草药、送粮食。","唐占云伤愈之后，留在宣威生活，一辈子都把崔家村乡亲当作自己的亲人，这段红军和当地百姓患难与共的往事，一代代在田坝当地流传下来。"],"notes":[["原文出处","今日头条转载自《掌上曲靖》，王光云《红军重伤员唐占云的“宣威弟兄”》"]]},{"name":"群众冒险救助掉队负伤红军战士","body":["大部队匆匆离开东村后，有两名红军战士因长途行军负伤、体力透支，无法跟上大部队主力，被迫留在东村附近的山林中。国民党追兵紧随红军之后进入嵩明，四处搜捕掉队红军。东村几位贫苦村民冒着被杀头的风险，偷偷给山林里的伤员送去粗粮、草药，把伤员藏在山洞和废弃窝棚中。","敌人多次进村盘查，村民都一口咬定没有见过红军。但后来敌人搜查不断加剧，两名战士最终不幸被抓捕杀害。当地百姓悄悄掩埋了烈士遗骸，默默记住红军的恩情，不敢公开悼念。"],"notes":[["原文出处","东村社区红色记忆收藏馆"]]},{"name":"红军过楼，青石板街上短暂的军民相逢","body":["村子里的过街楼后来被当地人命名为“红军过楼”，这条穿过门楼的老街就是今天的红军街。当年大部队行军途经门楼，长长的队伍沿着青石板街道有序行进，红军战士没有随意闯入百姓宅院，全部在街边空地上短暂歇脚。","据当年亲历的村民回忆，红军路过时秋毫无犯，休息时就席地坐在街边，不踩庄稼、不乱拿村民家中物品，还有部分战士向悄悄观望的村民宣讲抗日救国、打富济贫的道理。","这条街巷被完整保留下来，如今已经成为研学参观的核心地点，门楼之上“红军过楼”的题字，静静地记录下当年红军队伍过境的难忘场景。"],"notes":[["原文出处","曲靖市麒麟区红军长征过曲靖纪念馆"]]},{"name":"胡如瑛——识时归革命，碧血耀滇东","body":["胡如瑛是土生土长的嵩明东村人，1901年出生在这个小村庄。十五岁那年，他就跟随云南护国军奔赴四川作战，1922年退伍还乡后，在村里组织起一支保卫队。","1948年底，他拉起了一支五百多人的武装队伍，乡亲们亲切地叫他“胡支队”。他率领游击队转战滇东北，剿灭了当地最大的土匪头子。","1949年10月，在宣威的一次战斗中，胡如瑛冲锋在前，不幸中弹牺牲，时年四十八岁。他用生命换来了人民的解放，他的名字永远刻在东村人心中。","今天的东村，红军标语依然醒目，胡如瑛故居依然矗立，红色基因在这片土地上代代相传。"],"notes":[["原文出处","昆明市嵩明县东村胡如瑛故居展板"]]},{"name":"小英雄肖粉香","body":["肖粉香1922年出生在寻甸回族彝族自治县的一个贫苦家庭，父亲是个铜匠。为了帮家里还债，她从小就在地主家当使唤丫鬟，每天做饭、洗衣，还经常挨打受骂。","1935年4月29日，红军攻下了寻甸县城。伪县长李荆石见势不妙，偷偷溜出衙门想要逃跑，逃跑路上遇到了肖粉香。肖粉香一眼就认出了他，她假装帮李荆石藏进草垛，转身就跑去报告了红军，红军赶来活捉了李荆石。","红军走后，国民党卷土重来，抓走了年仅13岁的肖粉香。面对敌人的审判，她坚贞不屈，痛斥反动政府。1935年6月16日，小英雄在寻甸县城东门外英勇就义，家乡人亲切地称她为“寻甸的小刘胡兰”。"],"notes":[["原文出处","人民网转载《中国共产党新闻网》吴义国《转战云南：丹桂香飘金沙江》"]]},{"name":"叶琳——小脚走完长征路","body":["叶琳出生在曲靖三宝一个贫苦农民家庭，她八岁就被送到别人家当童养媳。一九三六年四月，红六军团经过曲靖，22岁的叶琳深受鼓舞，为挣脱封建压迫和包办婚姻的锁链，她不顾自己是“缠小脚”的女人，毅然要求参加红军。","指导员看着她被裹脚布磨出血泡的双脚，轻声问：“小同志，吃得了苦吗？”少女挺直脊梁回答：“再苦，苦不过当童养媳！”","从此，叶琳迈着“解放脚”随军踏上长征之路，成为曲靖唯一参加长征的女红军，用一双小脚丈量完了二万五千里的漫漫征途。"],"notes":[["原文出处","今日头条《曲靖红色文化第一村的“三个第一”——烽火岁月里的信仰之光》"],["校注","PDF 正文页眉重复标为“故事2”，按第 4 页目录列为第七篇故事3。"]]}];
+const chapters=['战略运筹','浴血奋战','纪律如铁','民族团结','革命火种','军民鱼水','本土英烈'],bounds=[1,5,9,13,16,20,23,26];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let page='load',last=-1,started=0,timer=0,moveId=0,ctx=null,gain=null,quiet=true,elapsed=0,readyCover=false,readId=0,held=0,cursor=null;
+const key='mountains:scroll:1';
+try{const s=JSON.parse(localStorage.getItem(key));if(s&&Number.isInteger(s.ch)&&s.ch>=0&&s.ch<7&&(!s.id||Number.isInteger(s.id)&&s.id>=bounds[s.ch]&&s.id<bounds[s.ch+1]))cursor=s}catch{}
+function remember(id=0,scroll=0){
+ if(last<0)return;cursor={ch:last,id,scroll};
+ try{localStorage.setItem(key,JSON.stringify(cursor))}catch{}
+}
+function show(id,s){$(id).hidden=!s}
+function updateSoundState(){
+  root.classList.toggle('music-playing',score.playing)
+  $('sound').setAttribute('aria-pressed',String(score.playing))
+ }
+ function mute(q){
+ quiet=q;
+ if(!q&&!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=.13;gain.connect(ctx.destination);ctx.addEventListener("statechange",updateSoundState)}catch{quiet=true}}
+ if(ctx&&gain){if(!quiet)ctx.resume().catch(()=>{});gain.gain.setTargetAtTime(quiet?0:.13,ctx.currentTime,.015)}
+ score.sync();updateSoundState();strategy.prelude.sound();
+}
+// 一次纸页摩擦，用宽带噪声模拟，不循环。
+function rustle(){
+ if(quiet||!ctx||!gain||document.hidden)return;
+ const rate=ctx.sampleRate,b=ctx.createBuffer(1,Math.round(rate*.47),rate),a=b.getChannelData(0);
+ let prev=0,amp=0;
+ for(let i=0;i<a.length;i++){
+ const sec=i/rate,n=Math.random()*2-1;
+ const env=.56*Math.exp(-Math.pow((sec-.09)/.052,2))+.85*Math.exp(-Math.pow((sec-.235)/.069,2))+.18*Math.exp(-Math.pow((sec-.355)/.04,2));
+ amp=.985*amp+.015*Math.random();a[i]=((n-prev)*.45+n*.2)*env*amp;prev=n
+ }
+ const node=ctx.createBufferSource(),filter=ctx.createBiquadFilter();
+ node.buffer=b;filter.type='lowpass';filter.frequency.value=5400;filter.frequency.exponentialRampToValueAtTime(1400,ctx.currentTime+.42);node.connect(filter).connect(gain);node.start()
+}
+const fog=$('haze'),brush=fog.getContext('2d');
+function mist(time){
+ if(reduce.matches||!brush){fog.style.opacity=0;return}
+ brush.clearRect(0,0,230,128);
+ const t=time*.001;
+ for(let i=0;i<43;i++){
+  const z=i%3,k=1+z*.3;
+  const x=(i*83+t*(2.2+z)+55)%340-55;
+  const y=53+z*12+11*Math.sin(.022*x+i*.85+t*.145);
+  brush.save();brush.translate(x,y);brush.rotate(.11*Math.cos(i+1));brush.scale(3.8*k,.7*k);
+  const g=brush.createRadialGradient(0,0,0,0,0,13);
+  g.addColorStop(0,'rgba(255,231,188,.14)');g.addColorStop(.53,'rgba(226,215,192,.048)');g.addColorStop(1,'rgba(230,215,195,0)');
+  brush.fillStyle=g;brush.fillRect(-14,-14,28,28);brush.restore();
+ }
+}
+function ramp(t,a,b){const f=Math.min(1,Math.max(0,(t-a)/(b-a)));return f*f*(3-2*f)}
+// 同一机位的两幅原画共用 852×1846 坐标。只在启卷过程中启用合成层。
+const openingSeconds=2.963;
+const W=852,H=1846,dawn=$('dawn'),g=dawn.getContext('2d');
+let planes,gateAlpha=1;
+const clamp=v=>Math.min(1,Math.max(0,v));
+const ease=(t,a,b)=>{const v=clamp((t-a)/(b-a));return v*v*v*(v*(v*6-15)+10)};
+function surface(w,h){
+ const canvas=document.createElement('canvas');
+ canvas.width=w;canvas.height=h;return canvas.getContext('2d')
+}
+function layer(w,h,paint){
+ const c=surface(w,h);
+ paint(c);
+ return c.canvas
+}
+function shade(c,y0,y1,stops){
+ const a=c.createLinearGradient(0,y0,0,y1);
+ for(const [x,k] of stops)a.addColorStop(x,'rgba(0,0,0,'+k+')');
+ c.globalCompositeOperation='destination-in';c.fillStyle=a;c.fillRect(0,0,c.canvas.width,c.canvas.height);
+ c.globalCompositeOperation='source-over';
+}
+// 确定性多尺度噪声。雾分远谷与近坡两层，沿山势同向漂移。
+function makeAir(){
+ let seed=1935;
+ function rnd(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+ const data=Float32Array.from({length:65536},rnd);
+ function noise(x,y){
+  const j=Math.floor(x),k=Math.floor(y);
+  let u=x-j,v=y-k;u=u*u*(3-2*u);v=v*v*(3-2*v);
+  let a=j&255,b=(j+1)&255,p=(k&255)*256,q=((k+1)&255)*256;
+  return (1-v)*(data[p+a]*(1-u)+data[p+b]*u)+v*(data[q+a]*(1-u)+data[q+b]*u)
+ }
+ function cloud(x,y){
+  let n=0;
+  for(let i=0,w=.54;i<6;i++,w*=.485){
+   n+=noise(x,y)*w;
+   const tx=x*1.64+y*1.26;
+   y=y*1.64-x*1.26;x=tx;
+  }return n
+ }
+ function bank(z){
+  const w=492,h=146,c=surface(w,h),map=c.createImageData(w,h),m=map.data;
+  for(let y=0,o=0;y<h;y++)for(let x=0;x<w;x++,o+=4){
+   const X=x/71+12*z,Y=y/45;
+   const eddy=noise(X*.91+12,Y*.8);
+   const v=cloud(X+eddy,Y+eddy*2.2);
+   const d=(y/h-.49)*2+.26*(noise(X*1.5,7)-.5);
+   const a=clamp((v-.18)*1.8)*Math.pow(clamp(1-d*d),2.4)*ramp(x,0,59)*(1-ramp(x,w-69,w));
+   const sun=Math.exp(-((x/w-.4)**2)*9);
+   const k=(1-v)*28+sun*32;
+   m[o]=(z?176:200)+k;m[o+1]=(z?158:176)+k*.81;m[o+2]=(z?135:146)+k*.61;
+   m[o+3]=Math.round(255*a);
+  }
+  c.putImageData(map,0,0);return c.canvas
+ }
+ // 云隙透光，明暗条带在光源处汇合，近地面自然消散。
+ const w=456,h=344,c=surface(w,h),map=c.createImageData(w,h),m=map.data;
+ for(let y=0,o=0;y<h;y++)for(let x=0;x<w;x++,o+=4){
+  const dx=x/w-.5,dy=y/h;
+  const a=dx/(dy+.18)*6;
+  const ribbon=.52*noise(10*a,30)+.30*noise(27*a,5)+.18*noise(62*a,19);
+  const v=ramp(ribbon,.21,.89)*(.38+.62*noise(2.8*a,47));
+  const strength=ramp(dy,.035,.234)*(1-ramp(dy,.21,.93))*Math.exp(-a*a*.18)*
+    (.35+noise(dx*9,dy*6)*.85)*(.69+.28*Math.sin(a*3.1+1));
+  m[o]=255;m[o+1]=192;m[o+2]=98;m[o+3]=255*strength*(.09+.86*v);
+ }
+ c.putImageData(map,0,0);
+ return {far:bank(0),near:bank(1),rays:c.canvas}
+}
+// 只按原字的颜料分布显色。笔锋经过的时刻由各笔画的折点决定。
+function traceTitle(art){
+ const y0=884,h=490,base=surface(W,h);
+ base.drawImage(art,0,-y0);
+ const glyph=base.getImageData(0,0,W,h),src=glyph.data;
+ const stroke=new Float32Array(W*h).fill(5),cost=new Float32Array(W*h).fill(1e6);
+ function path(t0,t1,r,...xy){
+  let length=0,run=0;
+  for(let j=2;j<xy.length;j+=2)length+=Math.hypot(xy[j]-xy[j-2],xy[j+1]-xy[j-1]);
+  for(let j=2;j<xy.length;j+=2){
+   const a=xy[j-2],b=xy[j-1]-324,dx=xy[j]-a,dy=xy[j+1]-324-b,L=Math.hypot(dx,dy);
+   const space=Math.ceil(2*r);
+   const xe=Math.min(W,Math.max(a,a+dx)+space),ye=Math.min(h,Math.max(b,b+dy)+space);
+   for(let y=Math.max(0,Math.min(b,b+dy)-space);y<ye;y++)
+    for(let x=Math.max(0,Math.min(a,a+dx)-space);x<xe;x++){
+     const f=clamp(((x-a)*dx+(y-b)*dy)/(L*L)),u=x-a-f*dx,v=y-b-f*dy;
+     const d=(u*u+v*v)/(r*r),i=y*W+x;
+     const time=t0+(t1-t0)*(run+f*L)/length;
+     if(d+time*.1<cost[i]){
+      cost[i]=d+time*.1;
+      stroke[i]=time+.033*Math.min(1,d)+.008*Math.sin((u+v)*1.2)+.007*Math.sin(y*.6+x*.31);
+     }
+    }
+   run+=L
+  }
+ }
+ // 山、河、为、卷。坐标从原题字的同一截面量取，不替换笔画与飞白。
+ path(1.27,1.405,34,214,342,236,384,218,482,214,503);
+ path(1.365,1.55,35,145,426,90,505,98,528,214,480,300,442);
+ path(1.51,1.63,32,298,410,311,470,248,537);
+ path(1.53,1.59,27,371,339,410,351,370,375);
+ path(1.58,1.71,24,367,397,387,423,366,503,434,398);
+ path(1.62,1.76,22,411,396,531,349,577,345);
+ path(1.72,1.82,21,436,437,480,408,475,446,447,464,438,426);
+ path(1.76,1.94,24,539,369,529,494,510,517,324,571);
+ path(1.79,1.87,22,343,608,360,633,393,597);
+ path(1.86,2.05,22,421,571,356,725,297,774,230,797);
+ path(1.91,2.12,26,311,688,406,648,462,638,472,669,432,771,398,747,389,708);
+ path(2.02,2.10,24,398,685,434,710);
+ path(1.99,2.07,22,547,570,567,600,674,529);
+ path(2.04,2.20,22,628,519,557,668,510,727,467,769);
+ path(2.08,2.18,21,540,636,657,585);
+ path(2.145,2.25,24,511,685,682,610);
+ path(2.20,2.37,26,619,636,719,698,828,713);
+ path(2.24,2.34,24,569,705,624,672,617,719,592,715);
+ path(2.31,2.47,23,586,690,575,764,612,780,675,763,699,722);
+ let indices=[];
+ for(let i=0;i<W*h;i++){
+  const o=4*i;
+  if(src[o]>64&&src[o+1]>50&&src[o+2]>36&&stroke[i]<4)indices.push(i)
+ }
+ const ids=Int32Array.from(indices),ink=surface(W,h),im=ink.createImageData(W,h),p=im.data;
+ return function draw(t){
+  if(t<1.22)return;
+  for(let j=0;j<ids.length;j++){
+   const i=ids[j],o=i*4,d=t-stroke[i];
+   if(d<-.036){p[o+3]=0;continue}
+   const a=1-ramp(d,0,.134);
+   p[o]=src[o];p[o+1]=src[o+1]*(1-a*.22);p[o+2]=src[o+2]*(1-a*.61);
+   p[o+3]=255*ramp(d,-.036,.042)
+  }
+  ink.putImageData(im,0,0);
+  const settle=1-ease(t,1.21,2.49),s=1+.037*settle;
+  g.drawImage(ink.canvas,W*.5*(1-s),y0+38*settle,W*s,h*s)
+ }
+}
+function prepareDawn(){
+ if(planes||!g)return;
+ const cover=$('mast'),empty=$('empty');
+ const sky=layer(W,960,c=>{
+  const edge=W*1.14,hh=empty.naturalHeight*edge/empty.naturalWidth;
+  c.drawImage(empty,(W-edge)/2,0,edge,hh);
+  shade(c,0,112,[[0,0],[.78,1]]);
+ });
+ const clean=layer(W,1240,c=>{
+  // 只取空镜的无人物山谷。雾层之间留出进深，不拉长山尖。
+  c.fillStyle='#706653';c.fillRect(0,576,W,664);
+  c.save();c.filter='blur(24px)';
+  c.drawImage(sky,0,456,W,225,-42,407,W+84,674);c.restore();
+  const s=surface(W,692);s.drawImage(sky,0,0);
+  shade(s,588,687,[[0,1],[1,0]]);
+  c.drawImage(s.canvas,0,0)
+ });
+ const hills=layer(W,610,c=>{
+  c.drawImage(cover,0,0);
+  shade(c,0,610,[[0,0],[.17,0],[.31,1],[.84,1],[.993,0]]);
+ });
+ const settled=layer(W,890,c=>{
+  c.drawImage(cover,0,0);
+  shade(c,0,890,[[0,0],[.121,0],[.24,1],[.945,1],[.993,0]])
+ });
+ function ridge(withPeople){
+  return layer(W,620,c=>{
+   // 山脊以下衔接暗部。山脚与人影共用同一近景平面。
+   c.drawImage(empty,-.07*W,-430,W*1.14,W*1.14*empty.naturalHeight/empty.naturalWidth);
+   if(withPeople){
+    const strip=surface(W,580);
+    strip.drawImage(cover,0,-430);
+    // 收边避开第一行题字。保留最右侧队员的落脚点。
+    shade(strip,410,451,[[0,1],[1,0]]);
+    c.drawImage(strip.canvas,0,0);
+    c.save();c.beginPath();c.moveTo(628,398);c.lineTo(W,398);
+    c.lineTo(W,545);c.lineTo(628,448);c.closePath();c.clip();
+    c.drawImage(cover,0,-430);c.restore()
+   }
+   const s=c.createLinearGradient(0,34,-19,148);
+   s.addColorStop(0,'transparent');s.addColorStop(1,'black');
+   c.globalCompositeOperation='destination-in';c.fillStyle=s;c.fillRect(0,0,W,620);
+   shade(c,0,620,[[0,1],[.78,1],[1,0]]);
+  })
+ }
+ const bare=ridge(false),march=ridge(true);
+ const sweep=surface(W,620);
+ const glow=layer(500,360,c=>{
+  c.translate(250,180);c.scale(1,.72);
+  const grad=c.createRadialGradient(0,0,0,0,0,249);
+  for(const [r,color] of [[0,'#ffdf92fc'],[.08,'#ffd175ea'],[.26,'#ffae47a6'],[.62,'#ff9f332b'],[1,'#ffa23500']])grad.addColorStop(r,color);
+  c.fillStyle=grad;c.fillRect(-250,-250,500,500)
+ });
+ const floor=layer(W,944,c=>{
+  c.fillStyle="#0d0e0a";c.fillRect(0,0,W,944);
+  c.drawImage(empty,-.07*W,-902,W*1.14,W*1.14*empty.naturalHeight/empty.naturalWidth);
+  shade(c,0,944,[[0,0],[.043,1],[.52,1],[.85,0]])
+ });
+ const air=makeAir();
+ dawn.width=W;dawn.height=H;
+ planes={clean,hills,settled,bare,march,glow,air,floor,sweep,write:traceTitle(cover)}
+}
+function renderDawn(t){
+ const {clean,hills,settled,bare,march,glow,air,floor,sweep,write}=planes;
+ const cover=$('mast');
+ const lift=ease(t,0,.94)*(1-ease(t,.78,2.24));
+ const valley=ease(t,.08,1.02)*(1-ease(t,.82,2.49));
+ const beam=ramp(t,.12,.846)*(1-ramp(t,.91,2.23));
+ const warmth=ramp(t,.04,.68)*(1-ramp(t,.76,1.78));
+ // 以云隙为纵深消失点。相机沿坡向红旗一侧靠近，再平稳让出整条山脊。
+ const horizon=338;
+ function project(z,tilt,draw,x=298){
+  g.save();g.translate(x+tilt*.12,horizon+tilt);g.scale(z,z);g.translate(-x,-horizon);
+  draw();g.restore()
+ }
+ function image(pic,a,...rect){
+  if(a<=0)return;
+  g.globalAlpha=Math.min(1,a);g.drawImage(pic,...rect);g.globalAlpha=1
+ }
+ function cloud(pic,x,y,w,h,a,angle){
+  g.save();g.translate(x,y);g.rotate(angle);image(pic,a,-w*.5,-h*.5,w,h);g.restore()
+ }
+ g.clearRect(0,0,W,H);
+ // 下部在文字完成前保持不透底，避免透出定格图中第二套字与箭头。
+ g.fillStyle='#0f100d';g.fillRect(0,1200,W,H-1200);
+ // 天际、山谷和前景分别按景深取景。
+ project(1+valley*.107,55*valley,()=>{
+  image(clean,1,0,0);
+  image(hills,ramp(t,.23,1.26),0,0);
+  g.globalCompositeOperation='screen';
+  image(glow,.77*warmth,274-435,353-232,870,464);
+  g.translate(274,345);g.rotate(-.04+.084*ramp(t,.18,1.91));
+  const spread=1140+355*ramp(t,.22,1.35);
+  image(air.rays,.85*beam,-spread*.50,-72,spread,602);
+ });
+ cloud(air.far,346+110*t,640+92*lift,1500,420,.7*beam,.17);
+ const near=1+.41*lift;
+ project(near,64*lift,()=>{
+  image(floor,1,0,902);
+  image(bare,1,0,430);
+  if(t>.43&&t<1.62){
+   // 火红的旗帜先透出晨雾，随后的队伍沿同一条山脊出现。
+   const x=-215+1360*ramp(t,.36,1.54);
+   const reveal=sweep.createLinearGradient(x-134,212,x+150,252);
+   reveal.addColorStop(0,'black');reveal.addColorStop(.48,'rgba(0,0,0,.64)');reveal.addColorStop(1,'transparent');
+   sweep.globalCompositeOperation='copy';sweep.drawImage(march,0,0);
+   sweep.globalCompositeOperation='destination-in';sweep.fillStyle=reveal;sweep.fillRect(0,0,W,620);
+   image(sweep.canvas,1,0,430)
+  }else if(t>=1.62)image(march,1,0,430);
+  g.globalCompositeOperation='screen';
+  image(glow,.21*beam,-35,512,700,307)
+ },94);
+ // 近雾掠过地面，不遮正文；远近雾层以不同速度顺坡散开。
+ const disperse=ramp(t,.23,1.68),fogLift=ramp(t,0,.69)*(1-ramp(t,.74,1.76));
+ cloud(air.near,295+435*disperse,827+219*lift+70*disperse,1650,525,.80*fogLift,.23);
+ cloud(air.far,110+690*disperse,685+244*lift+115*disperse,1220,310,.45*fogLift,.25);
+ // 减光后交还原画。保持文字、顶栏、行军图像独立，避免末帧突然叠加。
+ image(settled,ramp(t,2.04,2.49),0,0);
+ write(1.27+(t-1.42)*1.13);
+ const exact=ease(t,2.48,2.71);
+ if(exact>0)image(cover,exact,0,883,W,506,0,883,W,506);
+ for(const [top,bottom,start,end] of [[1389,1458,2.21,2.54],[1458,1548,2.27,2.62],[1548,1630,2.39,2.71],[1630,1708,2.49,2.84],[1708,H,2.6,2.84]]){
+  const phase=ramp(t,start,end);
+  image(cover,phase,0,top,W,bottom-top,0,top+11*(1-phase),W,bottom-top)
+ }
+}
+function resetStage(){
+ root.classList.remove('dawning');
+ $('gate').inert=false;
+ $('gate').style.opacity=$('gate').style.transform='';
+ $('controls').style.opacity='';
+ dawn.style.opacity='0'
+}
+function paint(t){
+ const end=t>=openingSeconds,entry=t<=0&&page!=='play';
+ const mast=$('mast');
+ if(end||entry){
+  resetStage();root.classList.toggle('finished',end);
+  mast.style.opacity=end?'1':'0';mast.style.maskImage='none';
+  $('night').style.opacity=end?'0':'.92';
+  fog.style.opacity=reduce.matches||end?'0':'.81';
+  if(end)show('gate',false);
+  return
+ }
+ if(!planes)return;
+ const fade=ramp(t,0,.45),release=ease(t,2.83,2.95);
+ root.classList.add('dawning');
+ $('gate').style.opacity=gateAlpha*(1-fade);
+ $('gate').style.transform='translateY('+(-12*fade)+'px)';
+ if(t>.45)show('gate',false);
+ $('controls').style.opacity=String(ramp(t,.38,1.08));
+ $('night').style.opacity=.92*(1-ease(t,0,.93));
+ fog.style.opacity=.81*(1-ramp(t,0,.48));
+ renderDawn(t);
+ dawn.style.opacity=ramp(t,0,.19)*(1-release);
+ mast.style.opacity=String(ramp(t,2.66,2.83));
+ root.classList.toggle('finished',release>.45)
+}
+function finish(){
+ page='cover';elapsed=openingSeconds;paint(elapsed);fitEdges();
+ show('resume',!!cursor);show('advance',!cursor);
+ if(cursor)$('continue').setAttribute('aria-label','继续阅读 · '+(cursor.id?stories[cursor.id-1].name:chapters[cursor.ch]));
+}
+function loop(now){
+ if(page!=='play'||document.hidden)return;
+ elapsed=Math.max(0,(now-started)/1000);
+ if(elapsed>=openingSeconds||reduce.matches||!planes){finish();return}
+ paint(elapsed);timer=requestAnimationFrame(loop)
+}
+const loaded=new Map();
+// 保留合成图的文字、人物和点击坐标，只用原画边缘的环境色补足屏幕余量。
+function extendEdges(parent,img,ratio,h=root.clientHeight){
+ const w=root.clientWidth;
+ if(!w||!h||!img?.naturalWidth)return;
+ const prior=parent.querySelector(':scope > .edges');
+ const vista=parent.querySelector('.vista');
+ parent.classList.toggle('expanded',w-h*ratio>=1&&parent!==$('front'));
+ if(Math.abs(w-h*ratio)<1||parent===$('front')&&w/h>=.47&&w/h<=.6){prior?.remove();vista?.remove();return}
+ const canvas=prior||document.createElement('canvas');
+ canvas.className='edges';canvas.setAttribute('aria-hidden','true');
+ canvas.width=w;canvas.height=h;
+ if(parent!==$('front'))canvas.style.height=h+'px';
+ const ctx=canvas.getContext('2d'),iw=img.naturalWidth,ih=img.naturalHeight;
+ const x=Math.max(0,(w-h*ratio)/2),y=Math.max(0,(h-w/ratio)/2);
+ if(x){
+  // 仅延续题头与落款两侧暗部，正中的人物和山河改为等比满宽取景。
+  const band=Math.ceil(x+h*ratio*.08);
+  ctx.filter='blur(5px)';
+  ctx.drawImage(img,0,0,iw*.024,ih,-8,-4,band+16,h+8);
+  ctx.drawImage(img,iw*.976,0,iw*.024,ih,w-band-8,-4,band+16,h+8);
+  if(parent!==$('front')){
+   const landscape=vista||img.cloneNode();
+   landscape.removeAttribute('id');landscape.alt='';landscape.className='vista';
+   const chapter=Number(parent.closest('.folio').dataset.chapter);
+   const offset=firstRow[chapter]===1326?Math.min(0,(h*.28-198)*.6):0;
+   landscape.style.setProperty('--mid','calc(40% + '+offset+'px)');
+   // 推近时让场景始终从副题下方显现，避免明亮天空覆盖金字。
+   const fades=chapter===5?[.205,.28,.60,.665]:[.205,.28,.533,.602];
+   fades.forEach((v,i)=>landscape.style.setProperty('--'+'abcd'[i],(40+((v-.4)*h-offset)*100*ratio/w)+'%'));
+   if(!vista)parent.append(landscape)
+  }
+ }else{
+  vista?.remove();
+  const band=Math.ceil(y)+1;
+  ctx.drawImage(img,0,0,iw,ih*.014,0,0,w,band);
+  ctx.drawImage(img,0,ih*.986,iw,ih*.014,0,h-band,w,band);
+ }
+ if(!prior)parent.prepend(canvas)
+}
+// 短屏保留完整题字与中景。按原图切出引言和目录行重新留白，避免按区互相挤占。
+function adjustSheet(sheet,ch,img){
+ const painting=img.parentElement;
+ const w=root.clientWidth,h=root.clientHeight;
+ if(ch<0){
+  painting.style.setProperty('--landscape','url("'+img.src+'")');
+  return
+ }
+ const css=getComputedStyle(root);
+ const top=Math.max(0,(parseFloat(css.getPropertyValue('--safe-top'))||0)-h*.02);
+ const bottom=Math.max(0,(parseFloat(css.getPropertyValue('--safe-bottom'))||0)-h*.03);
+ const available=h-top-bottom;
+ // 仅用无字画边补齐刘海与手势条背后，不下移中景或拉伸题字。
+ const bleed=sheet.querySelector('.bleed');
+ if(top+bottom>0){
+  const mat=bleed||document.createElement('canvas');
+  mat.className='bleed';mat.setAttribute('aria-hidden','true');
+  mat.width=w;mat.height=h;
+  const c=mat.getContext('2d'),iw=img.naturalWidth,ih=img.naturalHeight;
+  c.filter='blur(3px)';
+  c.drawImage(img,0,0,iw,24,-6,-6,w+12,top+16);
+  c.drawImage(img,0,ih-24,iw,24,-6,h-bottom-10,w+12,bottom+16);
+  if(!bleed)sheet.append(mat)
+ }else bleed?.remove();
+ extendEdges(painting,img,852/1846,available);
+ const height=Math.min(available,w*1846/852);
+ const original=img.naturalHeight,count=bounds[ch+1]-bounds[ch];
+ const scale=height/original;
+ const step=Math.max(rowStep*scale,Math.min(44,height*.08));
+ const first=Math.min(firstRow[ch]*scale,height*.95-Math.max(22,height*.03)-(count-.5)*step);
+ const centers=Array.from({length:count},(_,i)=>first+step*i);
+ const iw=img.naturalWidth;
+ const zoom=Math.min(w/iw,scale*1.24);
+ sheet.layout={centers:centers.map(y=>100*y/height),step:100*step/height,readOffset:(642-iw/2)*zoom,readWidth:80*zoom};
+ const prior=painting.querySelector('.directory');
+ if(step<=rowStep*scale+.01&&Math.abs(first-firstRow[ch]*scale)<.01&&w<=height*852/1846+1){
+  prior?.remove();return
+ }
+ const layer=prior||document.createElement('canvas');
+ layer.className='directory';layer.setAttribute('aria-hidden','true');
+ const density=Math.min(3,Math.max(2,devicePixelRatio));
+ layer.width=Math.round(w*density);layer.height=Math.round(height*density);
+ const ctx=layer.getContext('2d');
+ ctx.scale(layer.width/w,layer.height/height);
+ ctx.imageSmoothingQuality='high';
+
+ const left=(w-iw*zoom)/2;
+ // 引言下缘、前景柔化区、纸面无字区均在审定图中测量。
+ const quoteEnd=[1224,1242,1242,1266,1240,1380,1266][ch];
+ const end=Math.min(quoteEnd*scale,first-step*.62);
+ const cut=end-(ch===5?164:150)*zoom;
+ const low=height*.915;
+ const shade=ctx.createLinearGradient(0,cut,0,low);
+ shade.addColorStop(0,'transparent');shade.addColorStop(34*zoom/(low-cut),'black');
+ shade.addColorStop(.97,'black');shade.addColorStop(1,'transparent');
+ ctx.fillStyle=shade;ctx.fillRect(0,cut,w,low-cut);
+ ctx.globalCompositeOperation='source-in';
+ ctx.drawImage(img,0,1663,iw,50,0,cut,w,low-cut);
+ ctx.globalCompositeOperation='source-atop';
+ // 只在两行之间伸缩空白，用相邻原画像素连续衔接，保持字形和箭头等比。
+ let sy=quoteEnd,dy=end;
+ ctx.drawImage(img,0,0,iw,sy,left,end-sy*zoom,iw*zoom,sy*zoom);
+ function band(toY,bottom){
+  if(bottom>dy&&toY>sy)ctx.drawImage(img,0,sy,iw,toY-sy,left,dy,iw*zoom,bottom-dy);
+  sy=toY;dy=bottom
+ }
+ const half=Math.min(35,step/zoom*.42);
+ centers.forEach((y,i)=>{
+  const src=firstRow[ch]+i*rowStep;
+  band(src-half,y-half*zoom);
+  band(src+half,y+half*zoom)
+ });
+ band(original*.915,low);
+ if(!prior)painting.append(layer)
+}
+function fitEdges(){
+ extendEdges($('front'),root.classList.contains('finished')?$('mast'):$('empty'),852/1846);
+ for(const sheet of document.querySelectorAll('.folio')){
+  adjustSheet(sheet,Number(sheet.dataset.chapter),sheet.querySelector('.shot'))
+ }
+ if(!flight&&(page==='book'||page==='read')){bindSpots(last);strategy.mark(last)}
+}
+new ResizeObserver(fitEdges).observe(root);
+function preload(src){
+ if(!loaded.has(src)){
+ const pic=new Image();pic.src=src;
+ loaded.set(src,pic.decode().then(()=>pic).catch(e=>{loaded.delete(src);throw e}))
+ }
+ return loaded.get(src)
+}
+async function coverReady(){
+ const image=await preload(assets.cover);
+ $('mast').src=image.src;
+ await $('mast').decode();
+ if(!readyCover&&!reduce.matches)prepareDawn();
+ readyCover=true;
+ if(page==='cover')fitEdges()
+}
+async function init(){
+ try{
+ await $('empty').decode();show('wait',false);show('gate',true);page='gate';paint(0);mist(0);
+ fitEdges();
+ if(history.state?.scrollBook&&history.state.screen!=='gate'){
+  await coverReady();await restore(history.state)
+ }else{saveScreen('gate',true);coverReady().catch(()=>{})}
+ }catch{show('wait',false);show('error',true)}
+}
+async function begin(silent){
+ if(page!=='gate'||$('gate').inert)return;
+ const btn=$('gate');
+ gateAlpha=Number(getComputedStyle(btn).opacity);
+ btn.inert=true;
+ btn.style.opacity=gateAlpha;
+ mute(silent);rustle();
+ if(!readyCover){
+  try{await coverReady()}catch{
+   btn.inert=false;page='error';show('gate',false);show('error',true);return
+  }
+ }
+ if(page!=='gate'){btn.inert=false;return}
+ if(endingPreview){btn.inert=false;return strategy.finale.open()}
+ if(!reduce.matches)prepareDawn();
+ page='play';score.sync();saveScreen('cover');show('controls',true);
+ $('menu').focus({preventScroll:true});$('menu').blur();
+ started=performance.now();elapsed=0;
+ preload(assets.catalog).catch(()=>{});
+ loop(started)
+}
+$('retry').onclick=()=>location.reload();
+$('go').onclick=()=>begin(false);$('silent').onclick=()=>begin(true);
+$('sound').onclick=()=>{mute(!quiet);rustle()};
+function frameMode(){score.sync();
+ root.classList.toggle('inCatalog',page==='index');
+ $('controls').classList.toggle('back',page==='book'||page==='index');
+ $('menu').setAttribute('aria-label',page==='index'?'返回封面':page==='book'?'返回目录':'目录');
+ $('chapterName').textContent='';
+ $('chapterName').onclick=null;
+}
+function toCover(){strategy.prelude.stop();
+ ++moveId;target=last=-1;cancelAnimationFrame(timer);show('pages',false);show('front',true);finish();frameMode();loop(performance.now())
+}
+// 江谷晨光七行题签的中心。点击、键盘焦点和展开动画共用坐标。
+const labels=[478,597,715,834,952,1070,1189].map(y=>[227/941*100,y/1672*100]);
+// 新画中的渡口、残阳、瓜藤、对谈、墙字、灯火、山隙，按图宽高归一化。
+const focalPoints=[[.57,.425],[.78,.36],[.63,.49],[.47,.425],[.33,.385],[.23,.455],[.63,.36]];
+const firstRow=[1326,1326,1326,1368,1326,1449,1368];
+const rowStep=102;
+const pages=$('pages'),spots=$('hotspots');
+let target=-1,flight=null;
+function hit(label,x,y,action,cn){
+ const el=document.createElement('button');
+ el.setAttribute('aria-label',label);el.className=cn;el.style.left=x+'%';el.style.top=y+'%';el.onclick=action;spots.append(el);
+ return el
+}
+function bindSpots(ch){
+ spots.replaceChildren();
+ if(ch<0){
+  labels.forEach(([x,y],i)=>{
+   const button=hit(chapters[i],x,y,()=>route(i),'chapter');
+   // 极短屏围绕中行对称扩展按区，原画位置仍用于转场。
+   button.style.top='calc('+y+'% + '+(i-3)+' * max(0px,min(44px,7.8%) - 7.08%))'
+  });
+  hit('从头读',49.4,91.9,()=>route(0),'begin');
+  return
+ }
+ const {centers,step}=pages.firstElementChild.layout;
+ centers.forEach((y,i)=>{
+  const n=bounds[ch]+i;
+  hit(stories[n-1].name,50,y,()=>read(n),'row').style.height=step+'%'
+ });
+ if(ch+1<chapters.length)hit('下一篇 · '+chapters[ch+1],50,95,()=>route(ch+1),'next')
+}
+function makeSheet(ch,img){
+ const sheet=document.createElement('div'),frame=document.createElement('div');
+ sheet.dataset.chapter=ch;
+ sheet.className='folio'+(ch<0?' catalog':ch===chapters.length-1?' final':'');
+ frame.className='frame';img.removeAttribute('id');img.className='shot';img.draggable=false;
+ img.alt=ch<0?'山河长卷 · 选篇':chapters[ch]+' · 选篇预览';
+ const painting=document.createElement('div');painting.className='painting';
+ painting.append(img);frame.append(painting);sheet.append(frame);
+ adjustSheet(sheet,ch,img);
+ strategy.decorate(sheet,ch);
+ return sheet
+}
+// 新画先解码，再从所选题签下的景物展开。保留旧层，反向时沿当前进度退回。
+function transition(sheet,ch){
+ const from=pages.firstElementChild,scene=sheet.firstElementChild;
+ const radial=last<0&&ch>=0,turn=last>=0&&ch>=0;
+ const duration=reduce.matches?125:radial?920:turn?480:300;
+ const [x,y]=radial?labels[ch]:[50,50];
+ const area=pages.getBoundingClientRect(),art=from.firstElementChild.getBoundingClientRect();
+ const ox=art.left-area.left+art.width*x/100,oy=art.top-area.top+art.height*y/100;
+ const reach=Math.hypot(Math.max(ox,area.width-ox),Math.max(oy,area.height-oy));
+ const feather=Math.min(90,area.width*.19);
+ const direction=ch>last?1:-1;
+ const state={progress:0,reverse:false};
+ flight=state;
+ sheet.classList.add('incoming');sheet.setAttribute('aria-hidden','true');
+ pages.append(sheet);
+ const old=from.firstElementChild.firstElementChild;
+ const controls=$('controls'),startBar=controls.getBoundingClientRect();
+ const dest=scene.getBoundingClientRect();
+ const [fx,fy]=radial?focalPoints[ch]:[.5,.5];
+ if(radial)scene.style.transformOrigin=(fx*100)+'% '+(fy*100)+'%';
+ const safe=parseFloat(getComputedStyle(root).getPropertyValue('--safe-top'))||0;
+ const endY=Math.max(area.top+safe+Math.max(22,area.width*.06),dest.top+dest.height*(ch<0 ? .052 : .0417));
+ const endWidth=area.width;
+ old.style.transformOrigin=x+'% '+y+'%';
+ function render(t){
+  if(!turn&&!reduce.matches){
+   const shift=ramp(t,.1,.82);
+   controls.style.top=(startBar.top-area.top+(endY-startBar.top)*shift)+'px';
+   controls.style.width=(startBar.width+(endWidth-startBar.width)*shift)+'px';
+  }
+  if(reduce.matches||(!turn&&!radial)){sheet.style.opacity=ramp(t,0,1);return}
+  if(radial){
+   const travel=ramp(t,0,.97),focus=ramp(t,0,.69);
+   const r=(reach+feather)*travel;
+   const mask='radial-gradient(circle at '+ox+'px '+oy+'px,#000 '+Math.max(0,r-feather)+'px,transparent '+r+'px)';
+   sheet.style.webkitMaskImage=mask;sheet.style.maskImage=mask;
+   sheet.style.opacity=ramp(t,0,.19);
+   // 将新画中段先对准题签，边缘扩散时使近景、远景以不同速度归位。
+   const dx=(ox-(dest.left-area.left+dest.width*fx))*(1-focus);
+   const dy=(oy-(dest.top-area.top+dest.height*fy))*(1-focus);
+   scene.style.transform='translate('+dx+'px,'+dy+'px) scale('+(1+.32*(1-ramp(t,0,.98)))+')';
+   // 先让旧题签退入暗部，待新画主体停稳才放开上下两处题字。
+   const alpha=ramp(t,.49,.88);
+   const ink='rgba(0,0,0,'+alpha+')';
+   const textMask='linear-gradient('+ink+' 19%,black 29% 54%,'+ink+' 63%)';
+   scene.style.webkitMaskImage=textMask;scene.style.maskImage=textMask;
+   old.style.transform='scale('+(1+.095*ramp(t,0,.85))+')';
+   old.style.opacity=1-ramp(t,.11,.64);
+   old.style.filter='blur('+(3*ramp(t,.09,.46))+'px)'
+  }else{
+   const u=ramp(t,0,1);
+   const edge=128*u;
+   const mask='linear-gradient('+(direction>0?'0deg':'180deg')+',black '+(edge-28)+'%,transparent '+edge+'%)';
+   sheet.style.webkitMaskImage=mask;sheet.style.maskImage=mask;
+   scene.style.transform='translateY('+(direction*6*(1-u))+'%)';
+   old.style.transform='translateY('+(-direction*4*u)+'%)'
+  }
+ }
+ state.done=new Promise(resolve=>{
+  let prev=performance.now();
+  function tick(now){
+   const delta=Math.max(0,now-prev)/(state.reverse?Math.min(duration,320):duration);
+   prev=now;
+   state.progress=Math.max(0,Math.min(1,state.progress+(state.reverse?-delta:delta)));
+   render(state.progress);
+   if(state.reverse?state.progress>0:state.progress<1){requestAnimationFrame(tick);return}
+   old.removeAttribute('style');scene.removeAttribute('style');sheet.removeAttribute('style');
+   controls.style.top='';controls.style.width='';
+   if(state.reverse)sheet.remove();
+   flight=null;resolve(!state.reverse)
+  }
+  render(0);requestAnimationFrame(tick)
+ });
+ return state.done
+}
+async function route(ch=-1,restoring=false){strategy.prelude.stop();
+ if(!['cover','play','index','book'].includes(page)||ch< -1||ch>=chapters.length)return false;
+ const inPages=page==='book'||page==='index';
+ if(flight&&!flight.reverse&&target===ch)return false;
+ const serial=++moveId;
+ target=ch;
+ const prior=flight;
+ if(prior)prior.reverse=true;
+ $('chapterName').textContent='';
+ if(inPages&&ch===last){if(prior)await prior.done;if(serial===moveId&&ch>=0)mount(ch);return false}
+ let img;
+ try{
+  [img]=await Promise.all([preload(ch<0?assets.catalog:assets.books[ch]),prior?.done,prepareChapter(ch)])
+ }catch{
+  if(serial===moveId){target=last;$('chapterName').textContent='加载失败，点此重试';$('chapterName').onclick=()=>route(ch)}
+  return false
+ }
+ if(serial!==moveId)return false;
+ if(ch>=0)mount(ch);const sheet=makeSheet(ch,img);if(ch===6&&!restoring)strategy.prelude.cover(sheet);
+ if(inPages&&!(await transition(sheet,ch)))return false;
+ if(serial!==moveId)return false;
+ cancelAnimationFrame(timer);if(page==='play')resetStage();page=ch<0?'index':'book';last=ch;rustle();frameMode();
+ sheet.classList.remove('incoming');sheet.removeAttribute('aria-hidden');
+ pages.replaceChildren(sheet);img.id='navArt';sheet.firstElementChild.append(spots);
+ show('front',false);show('pages',true);
+ if(ch>=0&&!restoring)remember();
+ if(!restoring)saveScreen(page,inPages&&history.state?.screen==='book');
+ bindSpots(ch);
+ strategy.mark(ch);
+ if(ch===6)strategy.finale.loadWords();if(ch>0&&!restoring)strategy.prelude.start();
+ return true
+}
+let activeElement;
+function read(id,offset=0,restoring=false){
+ if(page!=='book'||target!==last||flight)return;
+ if(last>=0)return strategy.enter(id,restoring);
+ activeElement=document.activeElement;const story=stories[id-1],box=$('reading');
+ page='read';score.sync();readId=id;box.replaceChildren();rustle();
+ if(!restoring)saveScreen('read');
+ function add(tag,text){const el=document.createElement(tag);el.textContent=text;box.append(el);return el}
+ add('small',chapters[last]+'　｜　'+'壹贰叁肆'[id-bounds[last]]);
+ add('h1',story.name);
+ story.body.forEach(t=>add('p',t));
+ for(const note of story.notes){
+ const el=add('aside',note[1]),b=document.createElement('b');b.textContent=note[0];el.prepend(b)
+ }
+ add('button','返回篇章').onclick=()=>{strategy.readEnd(true);closeRead()};
+ $('controls').inert=true;$('pages').inert=true;show('article',true);box.scrollTop=Number(offset)||0;$('closeRead').focus({preventScroll:true});remember(id,box.scrollTop)
+}
+function closeRead(){
+ if(history.state?.screen==='read')history.back();else dismissRead()
+}
+function dismissRead(){
+ remember(readId,$('reading').scrollTop);page='book';score.sync();show('article',false);$('controls').inert=false;$('pages').inert=false;
+ if(activeElement?.isConnected)activeElement.focus({preventScroll:true})
+}
+$('closeRead').onclick=closeRead;
+// 使用浏览器自己的同文档历史。篇章横向同级，翻篇只更新本层。
+function saveScreen(screen,replace=false){
+ const prior=history.state;
+ const state={scrollBook:1,screen,ch:last,id:screen==='read'?readId:0,
+  parent:replace?prior?.parent:prior?.screen};
+ try{history[replace?'replaceState':'pushState'](state,'')}catch{}
+}
+let restoreId=0;
+async function restore(state){strategy.prelude.stop();
+ const token=++restoreId;
+ ++moveId;target=last;point=null;
+ if(flight){flight.reverse=true;await flight.done}
+ if(token!==restoreId)return;
+ if(page==='read')dismissRead();
+ const screen=state?.screen||'gate';
+ if(screen==='ending'){if(page==='story'&&active!==6)strategy.exit();mount(6);return strategy.finale.restore(state)}
+ if(page==='ending')strategy.finale.leave()
+
+ if(screen==='story'&&page==='story'&&state.ch===last)return strategy.restore(state);
+ strategy.exit();
+ if(screen==='gate'){
+  cancelAnimationFrame(timer);mute(true);last=target=-1;page='gate';elapsed=0;
+  show('pages',false);show('front',true);show('gate',true);show('controls',false);
+  show('resume',false);show('advance',false);paint(0);fitEdges();frameMode();return
+ }
+ show('gate',false);show('controls',true);
+ if(screen==='cover'){toCover();return}
+ if(page==='gate'||page==='play'){page='cover';finish()}
+ const ch=screen==='index'?-1:state.ch;
+ if(page!==(ch<0?'index':'book')||last!==ch){
+  if(!await route(ch,true))return
+ }
+ if(token===restoreId&&screen==='story')return strategy.restore(state);
+ if(token===restoreId&&screen==='read')read(state.id,cursor?.id===state.id?cursor.scroll:0,true)
+}
+window.addEventListener('popstate',event=>restore(event.state));
+$('reading').onscroll=()=>{if(page==='read'){remember(readId,$('reading').scrollTop);strategy.readEnd(false)}};
+$('menu').onclick=()=>{
+ if(page==='index'&&(flight||target!==-1))return route();
+ if(page==='index'||(page==='book'&&history.state?.parent==='index')){
+  if(history.state?.screen===page){history.back();return}
+  if(page==='index'){toCover();return}
+ }
+ route()
+};
+$('advance').onclick=$('restart').onclick=()=>route();
+$('continue').onclick=async()=>{const prev=cursor;if(prev&&await route(prev.ch)&&prev.id)read(prev.id,prev.scroll)};
+function swipe(forward){
+ if(page==='story')return strategy.swipe(forward);
+ if(page==='book'&&forward&&!flight&&target===last)return last===6?strategy.finale.open():read(bounds[last]);
+ if(page==='play'||page==='cover'){if(forward)route()}
+ else if(page==='index'){if(!forward)$('menu').click()}
+ else if(page==='book'&&target>=0){
+  const next=target+(forward?1:-1);
+  if(next>=0&&next<chapters.length)route(next)
+ }
+}
+let point=null,lastSlide=-1e4,suppressTap=false;
+root.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary){point=null;suppressTap=true;return}
+ suppressTap=false;
+ if(page!=='ending'&&page!=='read'&&page!=='story')point=[e.clientX,e.clientY,e.pointerId,e.target.closest('#hotspots button,#controls button,#resume button,#advance')]
+});
+root.addEventListener('pointermove',e=>{
+ if(point&&point[2]===e.pointerId&&Math.hypot(e.clientX-point[0],e.clientY-point[1])>10)suppressTap=true
+});
+root.addEventListener('pointercancel',()=>{point=null;suppressTap=true});
+root.addEventListener('pointerup',e=>{
+ if(!point||point[2]!==e.pointerId)return;
+ const dx=e.clientX-point[0],dy=e.clientY-point[1],button=point[3];point=null;
+ if(Math.hypot(dx,dy)>10)suppressTap=true;
+ if(Math.abs(dy)>48&&Math.abs(dy)>1.35*Math.abs(dx)){lastSlide=performance.now();swipe(dy<0);return}
+ // 快扫后浏览器可能省略下一次合成 click。触摸松开时只在原按区确认一次。
+ if(button&&e.pointerType==='touch'&&!suppressTap){
+  suppressTap=true;
+  if(button.contains(document.elementFromPoint(e.clientX,e.clientY)))button.click()
+ }
+});
+root.addEventListener('click',e=>{if(e.detail&&suppressTap){e.stopPropagation();e.preventDefault()}},true);
+root.addEventListener('wheel',e=>{if(page!=='story'&&page!=='read'&&Math.abs(e.deltaY)>17&&performance.now()-lastSlide>750){swipe(e.deltaY>0);lastSlide=performance.now()}},{passive:true});
+document.addEventListener('keydown',e=>{
+ if(e.repeat||page==='story'||page==='ending')return;
+ if(e.key==='Escape'){
+ if(page==='read')closeRead();else if(page==='index'||page==='book')$('menu').click();else if(page==='play')finish()
+ }else if(page==='read'){
+ if(e.key==='Tab'){
+ const items=[$('closeRead'),$('reading'),$('reading').querySelector('button')];
+ const i=items.indexOf(document.activeElement);items[(i+(e.shiftKey?2:1))%3].focus();e.preventDefault()
+ }
+ }else if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){e.preventDefault();swipe(e.key.endsWith('Down'))}
+});
+document.addEventListener('visibilitychange',()=>{
+ cancelAnimationFrame(timer);
+ if(document.hidden){held=performance.now();if(ctx)ctx.suspend().catch(()=>{})}
+ else{if(held&&page==='play')started+=performance.now()-held;held=0;if(ctx&&!quiet)ctx.resume().catch(()=>{});loop(performance.now())}
+});
+reduce.addEventListener?.('change',()=>{cancelAnimationFrame(timer);if(reduce.matches)fog.style.opacity='0';else if(page==='gate'||page==='cover')paint(elapsed);loop(performance.now())});
+const scoreData='media/90e2e9d6290549064fe5d481.mp3';
+// 仅适用于负责人上传的这一版录音。完整乐段不剪切，保留原本的尾声。
+function shapeMusic(buffer){
+  if(Math.abs(buffer.duration-117.395)>.15)throw Error('请核对配乐版本')
+  const points=[[0,0],[.24,.32],[10,.32],[16,.275],[26,.31],[32,.30],
+    [39,.25],[46,.237],[56,.222],[66,.20],[70,.145],[77,.14],[98,.14],
+    [100,.15],[102,.27],[107,.32],[114,.32],[buffer.duration,0]]
+  const channels=Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i))
+  for(let n=1;n<points.length;n++){
+    const [a,x]=points[n-1],[b,y]=points[n]
+    const first=Math.round(a*buffer.sampleRate),last=Math.round(b*buffer.sampleRate)
+    for(let i=first;i<last;i++){
+      const t=(i-first)/(last-first-1),factor=x+(y-x)*t*t*(3-2*t)
+      for(let c=0;c<channels.length;c++)channels[c][i]*=factor
+    }
+  }
+  return buffer
+}
+
+
+
+// 以处理后的旁白时轴为准。只在人声段之间留足时间时回升，短换气不抬音量。
+const musicBed=.39, musicOpen=.69
+function storyLevel(lines,t){
+  const id=lines[0].story,smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+  if(id==='25'){
+    const q=lines[7],a=lines[8]
+    if(t>=q.at-1.15&&t<=a.end+2.6){
+      const low=musicBed-.258*smooth((t-q.at+1.15)/1.17)
+      return low+(musicOpen-low)*smooth((t-a.end-.18)/2.42)
+    }
+  }
+  // 牺牲句与末尾年龄之间不让合唱抢入。
+  if(id==='24'&&t>=lines[8].at){
+    const hush=musicBed-.18*smooth((t-lines[8].at)/2.5)
+    return hush+.12*smooth((t-lines.at(-1).end)/1.5)
+  }
+  if(id==='23'&&t>=lines[6].at&&t<lines[8].onset)
+    return musicBed-.16*smooth((t-lines[6].at)/1.65)*smooth((lines[8].onset-t)/1.25)
+  const next=lines.findIndex(line=>line.end>t)
+  const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+  const lift=x=>musicBed+(musicOpen-musicBed)*x
+  if(next<0)return lift(ease((t-lines.at(-1).end-.10)/.95))
+  const until=lines[next].onset-t
+  if(until<=0)return musicBed
+  if(next===0)return lift(ease((until-.125)/.48))
+  const elapsed=t-lines[next-1].end
+  const gap=elapsed+until
+  const depth=ease((gap-.70)/.90)
+  return lift(depth*ease((elapsed-.10)/.78)*ease((until-.125)/.46))
+}
+// 由 Web Audio 时钟执行。只排入有变化的目标，恢复或跳句后从当下增益接续。
+function scheduleBed(param,lines,origin,now,duration){
+  const start=Math.max(0,now-origin)
+  param.cancelScheduledValues(now)
+  let previous
+  for(let n=0;n*.035<=duration-start;n++){
+    const value=storyLevel(lines,start+n*.035)
+    if(previous!==value)param.setTargetAtTime(value,now+n*.035,n===0&&value>musicBed?.16:.055)
+    previous=value
+  }
+}
+
+
+function roomLevel(id,t){
+ return id==='25'&&t>=23.5&&t<32?.001:id==='24'&&t>=27.3?.003:.01
+}
+
+ // 同一首曲贯穿所有章节。只改变一条音轨的增益，保留音头、余响和播放位置。
+const score=(()=>{
+let breeze,windJob,windBuffer
+  async function coverWind(){
+    if(!source||quiet||document.hidden||!['play','cover'].includes(page)){
+      if(breeze){
+        breeze.level.gain.setTargetAtTime(0,ctx.currentTime,.04)
+        breeze.node.stop(ctx.currentTime+.24)
+        breeze=null
+      }
+      return
+    }
+    if(breeze||windJob)return
+    if(!windBuffer){
+      try{
+        windJob=true
+        const data=await mediaBytes(windFile)
+        windBuffer=await ctx.decodeAudioData(data)
+      }catch{console.warn('封面风声未载入');return}
+      finally{windJob=false}
+      return coverWind()
+    }
+    const node=ctx.createBufferSource(),g=ctx.createGain()
+    node.buffer=windBuffer
+    node.loop=true
+    node.loopStart=1105/24000
+    node.loopEnd=node.loopStart+30
+    g.gain.value=0
+    node.connect(g).connect(level)
+    node.start(0,node.loopStart)
+    g.gain.setTargetAtTime(.19,ctx.currentTime,.95)
+    breeze={node,level:g}
+  }
+  
+  let source,level,loading=false,storyGain=musicOpen,target=0,voice=null,scheduled=null
+
+  function sync(){
+    if(!ctx)return
+    if(!quiet&&!source&&!loading)load();coverWind()
+
+    const next=quiet||document.hidden?0:page==='ending'?endingLevel:page==='story'?storyGain:page==='read'?.19:page==='book'?(root.classList.contains('introducing')?.37:.71):.88
+    if(!level)return
+    const active=!quiet&&!document.hidden&&page==='story'&&voice
+    if(active){
+      if(scheduled!==voice){
+        strategy.scheduleBed(level.gain,voice.lines,voice.origin,ctx.currentTime,voice.duration)
+        scheduled=voice
+      }
+      return
+    }
+    if(!scheduled&&next===target)return
+    scheduled=null
+    if(level.gain.cancelAndHoldAtTime)level.gain.cancelAndHoldAtTime(ctx.currentTime);else level.gain.cancelScheduledValues(ctx.currentTime)
+    const tau=quiet?.016:next===.19?.095:page==='story'?.36:.63
+    level.gain.setTargetAtTime(next,ctx.currentTime,tau)
+    target=next
+  }
+  async function load(){
+    loading=true
+    try{
+      const bytes=new Uint8Array(await mediaBytes(scoreData))
+      const buffer=await ctx.decodeAudioData(bytes.buffer)
+      shapeMusic(buffer)
+      source=ctx.createBufferSource()
+      level=ctx.createGain()
+      level.gain.value=0
+      source.buffer=buffer
+      source.loop=true
+      source.loopStart=0
+      source.loopEnd=buffer.duration
+      source.connect(level).connect(ctx.destination)
+      source.start(0,source.loopStart)
+      sync()
+    }catch(e){console.warn('配乐暂不可用',e);source=null}
+    finally{loading=false;updateSoundState()}
+  }
+  function scene(note,finished,playing=null,activeGain=musicOpen){
+    voice=note||finished?null:playing
+    storyGain=note?.19:activeGain
+    sync()
+  }
+  document.addEventListener('visibilitychange',sync)
+  return {sync,scene,get playing(){return !!source&&!quiet&&ctx?.state==='running'}}
+})()
+
+
+
+
+// 共用单一封面、总览、声音上下文与本机进度。切换时保留各审批播放器的闭包。
+let endingLevel=.69,active=-1,strategy,progressBook={}
+const directPreview=false,endingPreview=false,newSeals=new Set(),players=[],jobs=[]
+try{progressBook=JSON.parse(localStorage.getItem(key+':reels'))||{}}catch{}
+async function mediaBytes(url,signal){
+ const response=await fetch(url,{signal})
+ if(!response.ok)throw Error('加载失败 '+url)
+ return response.arrayBuffer()
+}
+function register(i,html,css,create){
+ players[i]={html,css:css||$('theme').textContent,create,node:html?null:$('strategy')}
+}
+function prepareChapter(i){
+ if(i<0||players[i])return
+ if(!jobs[i])jobs[i]=new Promise((resolve,reject)=>{
+   const tag=document.createElement('script')
+   tag.src='c'+(i+1)+'.js'
+   tag.onload=()=>players[i]?resolve():tag.onerror()
+   tag.onerror=()=>{jobs[i]=null;tag.remove();reject(Error('篇章加载失败'))}
+   document.head.append(tag)
+ })
+ return jobs[i]
+}
+function mount(i){
+ if(active===i)return
+ const p=players[i]
+ if(!p.node){
+   const template=document.createElement('template')
+   template.innerHTML=p.html
+   p.node=template.content.firstElementChild
+ }
+ if(active>=0){
+   players[active].intro?.remove()
+   players[active].node.replaceWith(p.node)
+   if(p.intro)root.append(p.intro)
+   $('theme').textContent=p.css
+ }
+ active=i
+ const listen=(obj,name,fn,opts)=>obj.addEventListener(name,function(...args){
+   if(active===i)return fn.apply(this,args)
+ },opts)
+ strategy=p.engine??=p.create(listen)
+ p.intro=$('battleIntro')
+}
+function advanceChapter(){
+ const ch=last+1
+ strategy.exit()
+ history.replaceState({scrollBook:1,screen:'book',ch:last},'')
+ route(ch)
+}
+
+register(6,null,null,function(listen){
+const musicBed=.39, musicOpen=.69
+function storyLevel(lines,t){
+  const id=lines[0].story,smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+  if(id==='25'){
+    const q=lines[7],a=lines[8]
+    if(t>=q.at-1.15&&t<=a.end+2.6){
+      const low=musicBed-.258*smooth((t-q.at+1.15)/1.17)
+      return low+(musicOpen-low)*smooth((t-a.end-.18)/2.42)
+    }
+  }
+  // 牺牲句与末尾年龄之间不让合唱抢入。
+  if(id==='24'&&t>=lines[8].at){
+    const hush=musicBed-.18*smooth((t-lines[8].at)/2.5)
+    return hush+.12*smooth((t-lines.at(-1).end)/1.5)
+  }
+  if(id==='23'&&t>=lines[6].at&&t<lines[8].onset)
+    return musicBed-.16*smooth((t-lines[6].at)/1.65)*smooth((lines[8].onset-t)/1.25)
+  const next=lines.findIndex(line=>line.end>t)
+  const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+  const lift=x=>musicBed+(musicOpen-musicBed)*x
+  if(next<0)return lift(ease((t-lines.at(-1).end-.10)/.95))
+  const until=lines[next].onset-t
+  if(until<=0)return musicBed
+  if(next===0)return lift(ease((until-.125)/.48))
+  const elapsed=t-lines[next-1].end
+  const gap=elapsed+until
+  const depth=ease((gap-.70)/.90)
+  return lift(depth*ease((elapsed-.10)/.78)*ease((until-.125)/.46))
+}
+// 由 Web Audio 时钟执行。只排入有变化的目标，恢复或跳句后从当下增益接续。
+function scheduleBed(param,lines,origin,now,duration){
+  const start=Math.max(0,now-origin)
+  param.cancelScheduledValues(now)
+  let previous
+  for(let n=0;n*.035<=duration-start;n++){
+    const value=storyLevel(lines,start+n*.035)
+    if(previous!==value)param.setTargetAtTime(value,now+n*.035,n===0&&value>musicBed?.16:.055)
+    previous=value
+  }
+}
+
+
+function roomLevel(id,t){
+ return id==='25'&&t>=23.5&&t<32?.001:id==='24'&&t>=27.3?.003:.01
+}
+
+ // 同一首曲贯穿所有章节。只改变一条音轨的增益，保留音头、余响和播放位置。
+
+const reels=[{"id":"23","title":"胡如瑛——识时归革命，碧血耀滇东","name":"胡如瑛","num":"壹","ch":6,"duration":33.5,"folio":"34","tags":[[0,6.641,"1901 年 · 嵩明东村"],[6.65,12.64,"1922 年"],[12.65,20.191,"1948 年底"],[20.2,27.24,"1949 年 10 月 · 宣威"],[27.25,33.5,"东村 · 情境演绎"]],"effects":[[2.945,"leaf",0.5],[6.85,"wood",0.19],[12.839,"leaf",0.5],[15.481,"step",0.25],[16.161,"step",0.2],[16.897,"step",0.17],[29.571,"wood",0.17]],"shots":[{"start":0,"end":6.65,"art":["23A"],"lines":["胡如瑛出生在东村。","十五岁那年，他随云南护国军去了四川。"],"cut":2.69,"original":[0,7]},{"start":6.65,"end":12.65,"art":["23B","23A"],"lines":["1922 年，胡如瑛退伍回乡，","在村里组织起一支保卫队。"],"cut":9.99,"original":[7,13]},{"start":12.65,"end":20.2,"art":["23D","23C","23E"],"lines":["到了 1948 年底，他带起一支五百多人的队伍。","乡亲们亲切地叫他“胡支队”。"],"cut":17.03,"original":[13,21]},{"start":20.2,"end":27.25,"art":["23F"],"lines":["后来，在宣威的一次战斗中，","胡如瑛牺牲了，年仅四十八岁。"],"cut":22.97,"original":[21,28]},{"start":27.25,"end":33.5,"art":["23A","23G"],"lines":["今天，回到东村，","还能看见他的故居。"],"cut":29.64,"original":[28,35]}],"cues":[{"at":0,"text":"胡如瑛出生在东村。","shot":0,"end":2.69},{"at":2.69,"text":"十五岁那年，他随云南护国军去了四川。","shot":0,"end":6.65},{"at":6.65,"text":"1922 年，胡如瑛退伍回乡，","shot":1,"end":9.99},{"at":9.99,"text":"在村里组织起一支保卫队。","shot":1,"end":12.65},{"at":12.65,"text":"到了 1948 年底，他带起一支五百多人的队伍。","shot":2,"end":17.03},{"at":17.03,"text":"乡亲们亲切地叫他“胡支队”。","shot":2,"end":20.2},{"at":20.2,"text":"后来，在宣威的一次战斗中，","shot":3,"end":22.97},{"at":22.97,"text":"胡如瑛牺牲了，年仅四十八岁。","shot":3,"end":27.25},{"at":27.25,"text":"今天，回到东村，","shot":4,"end":29.64},{"at":29.64,"text":"还能看见他的故居。","shot":4,"end":33.5}],"voice":{"lines":[{"text":"胡如瑛出生在东村。","story":"23","shot":0,"speaker":"旁白","source":[9.79,11.38],"at":0,"onset":0.72,"end":2.31},{"text":"十五岁那年，他随云南护国军去了四川。","story":"23","shot":0,"speaker":"旁白","source":[11.98,15.23],"at":2.69,"onset":2.93,"end":6.18},{"text":"1922 年，胡如瑛退伍回乡，","story":"23","shot":1,"speaker":"旁白","source":[16.15,18.74],"at":6.65,"onset":7.19,"end":9.78},{"text":"在村里组织起一支保卫队。","story":"23","shot":1,"speaker":"旁白","source":[19.01,20.97],"at":9.99,"onset":10.23,"end":12.19},{"text":"到了 1948 年底，他带起一支五百多人的队伍。","story":"23","shot":2,"speaker":"旁白","source":[21.84,25.28],"at":12.65,"onset":13.2,"end":16.64},{"text":"乡亲们亲切地叫他“胡支队”。","story":"23","shot":2,"speaker":"旁白","source":[25.82,28.21],"at":17.03,"onset":17.27,"end":19.66},{"text":"后来，在宣威的一次战斗中，","story":"23","shot":3,"speaker":"旁白","source":[29.16,31.29],"at":20.2,"onset":20.66,"end":22.79},{"text":"胡如瑛牺牲了，年仅四十八岁。","story":"23","shot":3,"speaker":"旁白","source":[31.55,34.18],"at":22.97,"onset":23.21,"end":25.84},{"text":"今天，回到东村，","story":"23","shot":4,"speaker":"旁白","source":[35.11,36.66],"at":27.25,"onset":27.86,"end":29.41},{"text":"还能看见他的故居。","story":"23","shot":4,"speaker":"旁白","source":[36.85,38.21],"at":29.64,"onset":29.88,"end":31.24}],"delay":0}},{"id":"24","title":"小英雄肖粉香","name":"肖粉香","num":"贰","ch":6,"duration":40,"folio":"35","tags":[[0.566,6.056,"1922 年 · 寻甸"],[13.5,20.261,"1935 年 4 月 29 日"],[33,40,"1935 年 6 月 16 日 · 寻甸县城东门外"]],"effects":[[3.57,"copper",0.6],[6.53,"wood",0.25],[10.38,"sheet",0.36],[21.54,"leaf",0.76],[22.66,"step",0.55],[23.15,"step",0.5],[23.57,"step",0.45],[23.95,"step",0.38],[24.25,"step",0.29],[24.36,"leaf",0.42]],"shots":[{"start":0,"end":6.1,"art":["24A","24B"],"lines":["肖粉香生在寻甸一个贫苦人家。","她的父亲是个铜匠。"],"cut":3.78,"original":[0,7]},{"start":6.1,"end":13.5,"art":["24C","24B"],"lines":["为了帮家里还债，她从小就在地主家干活，","做饭、洗衣，还常常挨打受骂。"],"cut":10.05,"original":[7,14]},{"start":13.5,"end":20.3,"art":["24D"],"lines":["红军攻下寻甸县城那天，","肖粉香认出了正在逃跑的县长李荆石。"],"cut":16.15,"original":[14,21]},{"start":20.3,"end":27.3,"art":["24E","24F"],"lines":["她假装帮他藏进草垛，转身去报告红军。","李荆石被赶来的红军抓住了。"],"cut":24.48,"original":[21,28]},{"start":27.3,"end":33,"art":["24G"],"lines":["红军离开后，肖粉香被捕。","面对审判，她没有屈服。"],"cut":30.29,"original":[28,34]},{"start":33,"end":40,"art":["24H"],"lines":["六月十六日，她在寻甸牺牲。","那年，她才十三岁。"],"cut":36.66,"original":[34,40]}],"cues":[{"at":0,"text":"肖粉香生在寻甸一个贫苦人家。","shot":0,"end":3.78},{"at":3.78,"text":"她的父亲是个铜匠。","shot":0,"end":6.1},{"at":6.1,"text":"为了帮家里还债，她从小就在地主家干活，","shot":1,"end":10.05},{"at":10.05,"text":"做饭、洗衣，还常常挨打受骂。","shot":1,"end":13.5},{"at":13.5,"text":"红军攻下寻甸县城那天，","shot":2,"end":16.15},{"at":16.15,"text":"肖粉香认出了正在逃跑的县长李荆石。","shot":2,"end":20.3},{"at":20.3,"text":"她假装帮他藏进草垛，转身去报告红军。","shot":3,"end":24.48},{"at":24.48,"text":"李荆石被赶来的红军抓住了。","shot":3,"end":27.3},{"at":27.3,"text":"红军离开后，肖粉香被捕。","shot":4,"end":30.29},{"at":30.29,"text":"面对审判，她没有屈服。","shot":4,"end":33},{"at":33,"text":"六月十六日，她在寻甸牺牲。","shot":5,"end":36.66},{"at":36.66,"text":"那年，她才十三岁。","shot":5,"end":40}],"water":{"start":4.1,"auto":5.12},"voice":{"lines":[{"text":"肖粉香生在寻甸一个贫苦人家。","story":"24","shot":0,"speaker":"旁白","source":[39.37,42.12],"at":0,"onset":0.69,"end":3.44},{"text":"她的父亲是个铜匠。","story":"24","shot":0,"speaker":"旁白","source":[42.72,44.14],"at":3.78,"onset":4.02,"end":5.44},{"text":"为了帮家里还债，她从小就在地主家干活，","story":"24","shot":1,"speaker":"旁白","source":[44.78,48.07],"at":6.1,"onset":6.58,"end":9.87},{"text":"做饭、洗衣，还常常挨打受骂。","story":"24","shot":1,"speaker":"旁白","source":[48.39,51.1],"at":10.05,"onset":10.29,"end":13},{"text":"红军攻下寻甸县城那天，","story":"24","shot":2,"speaker":"旁白","source":[51.97,53.94],"at":13.5,"onset":13.94,"end":15.91},{"text":"肖粉香认出了正在逃跑的县长李荆石。","story":"24","shot":2,"speaker":"旁白","source":[54.15,57.24],"at":16.15,"onset":16.39,"end":19.48},{"text":"她假装帮他藏进草垛，转身去报告红军。","story":"24","shot":3,"speaker":"旁白","source":[57.81,60.95],"at":20.3,"onset":20.81,"end":23.95},{"text":"李荆石被赶来的红军抓住了。","story":"24","shot":3,"speaker":"旁白","source":[61.68,63.72],"at":24.48,"onset":24.72,"end":26.76},{"text":"红军离开后，肖粉香被捕。","story":"24","shot":4,"speaker":"旁白","source":[64.37,66.46],"at":27.3,"onset":27.86,"end":29.95},{"text":"面对审判，她没有屈服。","story":"24","shot":4,"speaker":"旁白","source":[67.11,69.04],"at":30.29,"onset":30.53,"end":32.46},{"text":"六月十六日，她在寻甸牺牲。","story":"24","shot":5,"speaker":"旁白","source":[69.68,71.92],"at":33,"onset":33.63,"end":35.87},{"text":"那年，她才十三岁。","story":"24","shot":5,"speaker":"旁白","source":[72.57,74.26],"at":36.66,"onset":36.9,"end":38.59}],"delay":0}},{"id":"25","title":"叶琳——小脚走完长征路","name":"叶琳","num":"叁","ch":6,"duration":47,"folio":"36","tags":[[6.35,13.012,"1936 年 4 月 · 曲靖"]],"effects":[[0.561,"leaf",0.47],[6.541,"step",0.28],[7.345,"step",0.36],[8.044,"step",0.46],[8.752,"step",0.48],[13.395,"step",0.45],[27.47,"sheet",0.21],[32.68,"step",0.72],[35.334,"step",0.58],[36.082,"step",0.44],[36.967,"step",0.31],[37.95,"step",0.15],[41.002,"leaf",0.36]],"shots":[{"start":0,"end":6.35,"art":["Y01"],"lines":["叶琳出生在曲靖三宝。","八岁那年，她被送去做了童养媳。"],"cut":2.93,"original":[0,6]},{"start":6.35,"end":13.05,"art":["Y02"],"lines":["1936 年四月，红六军团经过曲靖。","那年，叶琳二十二岁。"],"cut":10.27,"original":[6,13]},{"start":13.05,"end":19.4,"art":["Y03"],"lines":["她想摆脱包办婚姻。","即使从小缠过脚，她也要参加红军。"],"cut":15.34,"original":[13,20]},{"start":19.4,"end":24.65,"art":["Y04"],"lines":["指导员看到，她的双脚已被裹脚布磨出了血泡。"],"cut":24.65,"original":[20,25]},{"start":24.65,"end":27,"role":"指导员","art":["Y05"],"lines":["“小同志，吃得了苦吗？”"],"cut":27,"original":[25,29]},{"start":27,"end":29,"art":["Y06"],"lines":[],"cut":29,"original":[29,31]},{"start":29,"end":32,"role":"叶琳","art":["Y07"],"lines":["“再苦，苦不过当童养媳！”"],"cut":32,"original":[31,35]},{"start":32,"end":35,"art":["Y08"],"lines":[],"cut":35,"original":[35,38]},{"start":35,"end":40.9,"art":["Y09"],"lines":["从此，叶琳迈着一双“解放脚”，","跟着队伍走上了长征路。"],"cut":38.11,"original":[38,44]},{"start":40.9,"end":47,"art":["Y10","25A"],"lines":["一步，又一步。","叶琳走完了长征。"],"cut":43.39,"original":[44,50]}],"cues":[{"at":0,"text":"叶琳出生在曲靖三宝。","shot":0,"end":2.93},{"at":2.93,"text":"八岁那年，她被送去做了童养媳。","shot":0,"end":6.35},{"at":6.35,"text":"1936 年四月，红六军团经过曲靖。","shot":1,"end":10.27},{"at":10.27,"text":"那年，叶琳二十二岁。","shot":1,"end":13.05},{"at":13.05,"text":"她想摆脱包办婚姻。","shot":2,"end":15.34},{"at":15.34,"text":"即使从小缠过脚，她也要参加红军。","shot":2,"end":19.4},{"at":19.4,"text":"指导员看到，她的双脚已被裹脚布磨出了血泡。","shot":3,"end":24.65},{"at":24.65,"text":"“小同志，吃得了苦吗？”","shot":4,"end":27},{"at":29,"text":"“再苦，苦不过当童养媳！”","shot":6,"end":32},{"at":35,"text":"从此，叶琳迈着一双“解放脚”，","shot":8,"end":38.11},{"at":38.11,"text":"跟着队伍走上了长征路。","shot":8,"end":40.9},{"at":40.9,"text":"一步，又一步。","shot":9,"end":43.39},{"at":43.39,"text":"叶琳走完了长征。","shot":9,"end":47}],"replay":{"start":24.15,"end":35},"voice":{"lines":[{"text":"叶琳出生在曲靖三宝。","story":"25","shot":0,"speaker":"旁白","source":[75.69,77.56],"at":0,"onset":0.7,"end":2.57},{"text":"八岁那年，她被送去做了童养媳。","story":"25","shot":0,"speaker":"旁白","source":[78.17,80.66],"at":2.93,"onset":3.17,"end":5.66},{"text":"1936 年四月，红六军团经过曲靖。","story":"25","shot":1,"speaker":"旁白","source":[81.52,84.58],"at":6.35,"onset":6.85,"end":9.91},{"text":"那年，叶琳二十二岁。","story":"25","shot":1,"speaker":"旁白","source":[85.21,86.93],"at":10.27,"onset":10.51,"end":12.23},{"text":"她想摆脱包办婚姻。","story":"25","shot":2,"speaker":"旁白","source":[87.54,88.96],"at":13.05,"onset":13.54,"end":14.96},{"text":"即使从小缠过脚，她也要参加红军。","story":"25","shot":2,"speaker":"旁白","source":[89.47,92.26],"at":15.34,"onset":15.58,"end":18.37},{"text":"指导员看到，她的双脚已被裹脚布磨出了血泡。","story":"25","shot":3,"speaker":"旁白","source":[93.12,96.68],"at":19.4,"onset":19.96,"end":23.52},{"text":"“小同志，吃得了苦吗？”","story":"25","shot":4,"speaker":"指导员","source":[0.07,2.06],"at":24.65,"onset":25.01,"end":27},{"text":"“再苦，苦不过当童养媳！”","story":"25","shot":6,"speaker":"叶琳","source":[0.59,3.12],"at":29,"onset":29,"end":31.53},{"text":"从此，叶琳迈着一双“解放脚”，","story":"25","shot":8,"speaker":"旁白","source":[97.38,99.79],"at":35,"onset":35.53,"end":37.94},{"text":"跟着队伍走上了长征路。","story":"25","shot":8,"speaker":"旁白","source":[100.01,101.74],"at":38.11,"onset":38.35,"end":40.08},{"text":"一步，又一步。","story":"25","shot":9,"speaker":"旁白","source":[102.45,103.74],"at":40.9,"onset":41.45,"end":42.74},{"text":"叶琳走完了长征。","story":"25","shot":9,"speaker":"旁白","source":[104.25,105.78],"at":43.39,"onset":43.63,"end":45.16}],"delay":0}}],urls={"S1":"media/e9e63873e86de1958449e8c1.webp","23A":"media/16cba13290bad8d9d6863303.webp","23B":"media/02e692647dd4b1ccf1134793.webp","23C":"media/d29b4ead22c75835de851ebe.webp","23D":"media/f0fb7834f548497ca12ca20a.webp","23E":"media/3ef9e560401ae08ac428b2c8.webp","23F":"media/42e6d5eef328c8ab13f9894b.webp","23G":"media/15ac514461743f7a81b37a1e.webp","24A":"media/f86d96eecfd591be68e26e14.webp","24B":"media/7b96a539d14e31279ca9a3c0.webp","24C":"media/11e32d4eb9087f529388fde9.webp","24D":"media/b9e2e607fe6f1e9470d79829.webp","24E":"media/0c4acc6b32b1de94f3bf87dd.webp","24F":"media/7e799492b411a6b4b4180ab8.webp","24G":"media/6061debeab5a12ff1c4a4e87.webp","24H":"media/f07d8ddf91a43379eea5a999.webp","25A":"media/21bc5be49f852c51449b2977.webp","R1":"media/96d10519061ebfa155cea903.webp","Y01":"media/d056e0176985d2d86e56bd3c.webp","Y02":"media/bad14bb39bb4733133ca7942.webp","Y03":"media/d0a09e17266d70388abed40e.webp","Y04":"media/78b113479d701ccf7cadecff.webp","Y05":"media/d4736089f1612a1b24b37936.webp","Y06":"media/133f78560c563cd3410c91d2.webp","Y07":"media/903cebddfdc0cb2d793f1781.webp","Y08":"media/5faabf7b17cd4af73f20eedb.webp","Y09":"media/d616f7e562fd6a526c98199b.webp","Y10":"media/34b05a32ee08655f25d02ddc.webp"};
+const seals={"革命火种":{"word":"星火燎原","src":"media/cf88d8adf750a87ebf217db4.webp"},"纪律如铁":{"word":"秋毫无犯","src":"media/8d8b84c9d1f8aaaee8b0fbb2.webp"},"战略运筹":{"word":"运筹帷幄","src":"media/8ad060ba13618471b1409342.webp"},"本土英烈":{"word":"英魂长存","src":"media/fb13c6274f23f4199fde256e.webp"},"民族团结":{"word":"同心相与","src":"media/97c8dc1f6d844892896aaf98.webp"},"浴血奋战":{"word":"浴血山河","src":"media/89cec9a5ca34019f8875373e.webp"},"军民鱼水":{"word":"鱼水情深","src":"media/90e7111cfdc2bb91241176ce.webp"}},embeddedVoice={"23":"media/42c067726e6db674572c8c09.wav","24":"media/2382bfb275a307ab2ed79be9.wav","25":"media/501a43ed33879f76b0f32aea.wav","intro":"media/7f3d1450a2fed7c86ceb09ff.wav"},openingPlan={"duration":13,"lines":[{"text":"故乡的路，通向了不同的年月。","story":"intro","shot":0,"speaker":"旁白","source":[0.05,2.68],"at":2.2,"onset":2.56,"end":5.19},{"text":"请记住这三个名字。","story":"intro","shot":0,"speaker":"旁白","source":[3.61,5.07],"at":5.94,"onset":6.3,"end":7.76},{"text":"胡如瑛，肖粉香，叶琳。","story":"intro","shot":0,"speaker":"旁白","source":[5.81,8.77],"at":8.19,"onset":8.55,"end":11.51}],"reveal":[2.2,3.3,5.94],"names":[8.19,9.32,10.6],"sha256":"7f3d1450a2fed7c86ceb09ffbb234441b6d84bf422b1e93598edebb9b63e4eff","rms":-19.86,"peak":-3.11};
+// 在已审篇封原坐标上分次露出引言、地点与姓名，保留下方原生目录的点击与键盘行为。
+const prelude=(()=>{
+ const box=document.createElement('section')
+ box.id='pineIntro';box.hidden=true
+ box.innerHTML='<canvas width="852" height="1846"></canvas><button>跳过序幕　›</button>'
+ const screen=box.firstChild,g=screen.getContext('2d')
+ let t=0,seen=false,running=false,lastTick,frame,sheet
+ const {duration:openingDuration,lines:openingLines,reveal:parts,names}=openingPlan
+ let job=0,player=null,buffer
+  function silence(){
+    ++job
+    if(!player)return
+    const {node,vol}=player;player=null
+    vol.gain.setTargetAtTime(0,ctx.currentTime,.016)
+    node.stop(ctx.currentTime+.085)
+  }
+  async function sound(){
+    silence()
+    if(!running||quiet||!ctx||document.hidden)return
+    const token=job
+    try{
+      if(!buffer){
+        const data=await narration.bytesFor({id:'intro',voice:{}},new AbortController().signal)
+        buffer=await ctx.decodeAudioData(data)
+      }
+      if(token!==job||!running||t>=openingDuration)return
+      const node=ctx.createBufferSource(),vol=ctx.createGain()
+      node.buffer=buffer;node.connect(vol).connect(ctx.destination)
+      player={node,vol,origin:ctx.currentTime-t};node.start(0,t)
+      node.onended=()=>{node.disconnect();vol.disconnect()}
+    }catch{if(running)box.lastChild.textContent='静读 · 跳过序幕　›'}
+  }
+ function cover(el){
+   if(seen)return
+   prepare('R1');prepare('S1')
+   el.classList.add('openingPines')
+ }
+ function stop(){
+   if(!running)return
+   running=false;silence();cancelAnimationFrame(frame)
+   box.hidden=true;box.remove()
+   sheet.classList.remove('openingPines')
+   root.classList.remove('introducing');score.sync()
+   cache.delete('R1');cache.delete('S1')
+ }
+ function render(now){
+   if(!running)return
+   if(page!=='book'||last!==6)return stop()
+   if(!document.hidden)t=player?Math.max(t,ctx.currentTime-player.origin):t+Math.min(.12,(now-lastTick)/1000)
+   lastTick=now
+   if(t>=openingDuration)return stop()
+   const still=reduce.matches,book=$('navArt')
+   const r=prepare('R1'),net=prepare('S1')
+   if(!r.ok||!net.ok){
+     if(t>.8)return stop()
+     frame=requestAnimationFrame(render);return
+   }
+   const motion=still?0:1-ramp(t,0,5.4)
+   g.drawImage(r.img,0,0,852,1846)
+   // 远山不动。近松和坡面在本身的暗部向外退，末段落回篇封。
+   if(motion){
+     // S1 的日光较低，仅从两侧松后取底。中间的山形、路折与落日沿用 R1。
+     const trees=[
+       ['M-80 120H170L379 285L500 496L308 576L92 596L234 765L125 846L164 1020L-80 1100Z',1],
+       ['M950 120H642L419 468L620 493L723 422L715 598L789 716L734 852L950 936Z',-1]
+     ]
+     if(!r.sides){
+       r.sides=trees.map(([path,side])=>{
+         const mat=document.createElement('canvas')
+         mat.width=852;mat.height=1200
+         const b=mat.getContext('2d')
+         b.filter='blur(25px)';b.fill(new Path2D(path));b.filter='none'
+         b.globalCompositeOperation='source-in'
+         b.drawImage(r.img,0,0)
+         return {mat,side}
+       })
+       const edge=document.createElement('canvas');edge.width=852;edge.height=1200
+       const b=edge.getContext('2d'),v=b.createLinearGradient(0,0,852,0)
+       for(const [at,color] of [[0,'black'],[.17,'transparent'],[.83,'transparent'],[1,'black']])v.addColorStop(at,color)
+       b.fillStyle=v;b.fillRect(0,0,852,1200);b.globalCompositeOperation='source-in'
+       b.drawImage(net.img,-33,-79,918,1828)
+       r.edge=edge
+     }
+     g.globalAlpha=motion*.6;g.drawImage(r.edge,0,0);g.globalAlpha=1
+     for(const {mat,side} of r.sides){
+       const dx=side*26*motion
+       g.drawImage(mat,dx,0)
+       g.save();g.translate(side>0?dx:1704+dx,0);g.scale(-1,1)
+       g.drawImage(mat,0,0);g.restore()
+     }
+   }
+   const light=[[212,1019],[479,708],[699,836]]
+   for(const [i,[x,y]] of light.entries()){
+     const amount=ramp(t,i*.86,i*.86+.84)
+     g.save();g.translate(x,y);g.scale(1,.61)
+     const grad=g.createRadialGradient(0,0,0,0,0,151)
+     grad.addColorStop(0,'rgba(8,12,10,'+.88*(1-amount)+')');grad.addColorStop(1,'#080c0a00')
+     g.fillStyle=grad;g.fillRect(-155,-155,310,310);g.restore()
+   }
+   function reveal(x,y,w,h,at){
+     g.globalAlpha=ramp(t,at,at+(still?.12:.56))
+     g.drawImage(book,x,y,w,h,x,y,w,h)
+     g.globalAlpha=1
+   }
+   reveal(0,0,852,375,.26)
+   reveal(90,1149,232,59,parts[0]);reveal(322,1149,455,59,parts[1]);reveal(90,1208,670,61,parts[2])
+   for(let i=0;i<3;i++){
+     const x=i===2?314:356,y=firstRow[6]+i*rowStep-43
+     reveal(x,y,165,86,parts[i]);reveal(70,y,x-70,86,names[i]);reveal(640,y,141,86,names[i])
+   }
+   box.style.opacity=1-ramp(t,openingDuration-.54,openingDuration)
+   sheet.classList.toggle('openingPines',t<openingDuration-.54)
+   frame=requestAnimationFrame(render)
+ }
+ function start(){
+   if(seen)return
+   sheet=pages.firstElementChild
+   sheet.querySelector('.frame').append(box)
+   seen=running=true;t=0;lastTick=performance.now()
+   screen.setAttribute("aria-label",openingLines.map(l=>l.text).join(""));box.hidden=false;root.classList.add('introducing');score.sync();sound();render(lastTick)
+ }
+ box.lastChild.onclick=stop
+ listen(document,'visibilitychange',()=>{if(running){lastTick=performance.now();sound()}})
+ return {start,stop,sound,cover,get running(){return running}}
+})()
+
+// 画面坐标归一化到原画。每镜保留整幅底图，仅在无人物交界处合回近景。
+const canvas=$('view'),c=canvas.getContext('2d',{alpha:false})
+const cache=new Map()
+let W,H,density,near=new WeakMap(),previousFrame=null
+const clamp=v=>Math.min(1,Math.max(0,v))
+const mix=(a,b,p)=>a+(b-a)*p
+const ease=p=>ramp(p,0,1)
+function fit(){
+  W=root.clientWidth;H=root.clientHeight;density=Math.min(2,devicePixelRatio||1)
+  canvas.width=Math.round(W*density);canvas.height=Math.round(H*density)
+  c.setTransform(density,0,0,density,0,0)
+}
+function prepare(name){
+  if(!cache.has(name)){
+    const img=new Image(),item={img,ok:false}
+    img.src=urls[name]
+    item.promise=img.decode().then(()=>item.ok=true,()=>false)
+    cache.set(name,item)
+  }
+  return cache.get(name)
+}
+function still(){
+  const result=document.createElement('canvas')
+  result.width=canvas.width;result.height=canvas.height
+  result.getContext('2d').drawImage(canvas,0,0)
+  return result
+}
+function glow(x,y,rx,ry,rgb,alpha){
+  c.save()
+  c.translate(x,y);c.scale(rx,ry)
+  const g=c.createRadialGradient(0,0,0,0,0,1)
+  g.addColorStop(0,'rgba('+rgb+','+alpha+')')
+  g.addColorStop(1,'rgba('+rgb+',0)')
+  c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
+}
+function required(r,i){return r.shots[i]?.art||[]}
+function warm(r,i){
+ const keep=new Set([i-1,i,i+1].flatMap(j=>required(r,j)))
+ for(const k of cache.keys())if(!keep.has(k))cache.delete(k)
+ for(const k of keep)prepare(k)
+}
+const photo=k=>cache.get(k).img
+// 以画幅中间为锚点，宽高同比缩放。宽幅原图的上下边缘由纸面暗部接住。
+function place(k,z=1,x=.5,y=.43,focus=.46){
+ const img=photo(k),w=W*z,h=w*img.naturalHeight/img.naturalWidth
+ return [(W-w)*x,H*y-h*focus,w,h]
+}
+function imageAt(k,rect,amount=1){
+ if(amount<=0)return
+ c.save();c.globalAlpha=amount;c.drawImage(photo(k),...rect);c.restore()
+}
+function shade(x,y,x2,y2,stops,rect){
+ const g=c.createLinearGradient(x,y,x2,y2)
+ for(const [p,color] of stops)g.addColorStop(p,color)
+ c.fillStyle=g;c.fillRect(...rect)
+}
+function edges(rect){
+ const [,top,,h]=rect
+ if(top>0)shade(0,top-1,0,top+H*.09,[[0,'#0b0907'],[1,'#0b090700']],[0,top-1,W,H*.1])
+ if(top+h<H)shade(0,top+h-H*.12,0,top+h+1,[[0,'#0b090700'],[1,'#0b0907']],[0,top+h-H*.12,W,H*.13])
+}
+function aim(k,z,x,y,focus){
+ const a=place(k,z,x,y,focus);imageAt(k,a);edges(a);return a
+}
+
+
+// 以图宽 415 为标尺。遮罩只做一次，按图片对象回收，保留人物及接触面。
+function matte(k,path,blur=1,keyed=false){
+ const img=photo(k)
+ let parts=near.get(img)
+ if(!parts){parts=new Map();near.set(img,parts)}
+ if(parts.has(path))return parts.get(path)
+ const m=document.createElement('canvas'),g=m.getContext('2d')
+ m.width=830;m.height=Math.round(img.height*830/img.width)
+ g.scale(2,2)
+ if('filter' in g)g.filter='blur('+blur*2+'px)'
+ g.fill(new Path2D(path));g.filter='none'
+ g.globalCompositeOperation='source-in'
+ g.drawImage(img,0,0,415,m.height/2)
+ if(keyed){
+   // 松针交错处按局部天色扣去枝间亮隙，树皮不作透明处理。
+   const buf=g.getImageData(0,0,432,353),d=buf.data
+   for(let i=0;i<d.length;i+=4){
+     const u=i/4%432/2,v=Math.floor(i/4/432)/2
+     if(u<52||u<95-v*.56)continue
+     const grey=d[i+1]*.62+d[i+2]*.38
+     const sky=44+v*.75
+     d[i+3]*=clamp((sky-grey)/Math.max(11,sky*.34))
+   }
+   g.putImageData(buf,0,0)
+ }
+ parts.set(path,m)
+ return m
+}
+function piece(k,r,path,dx=0,dy=0,zoom=1,blur=1,keyed=false){
+ const [x,y,w,h]=r,img=matte(k,path,blur,keyed)
+ c.drawImage(img,x+dx-w*(zoom-1)*.5,y+dy-h*(zoom-1)*.45,w*zoom,h*zoom)
+}
+function light(r,x,y,rx,ry,a){
+ const f=r[2]/415
+ glow(r[0]+x*f,r[1]+y*f,rx*f,ry*f,'255,191,101',a)
+}
+// 沿近处木柱或草茎的斜率遮切，两边独立取景，不叠化人像。
+function cross(progress,old,straw=false){
+ const p=progress,tilt=straw?.47:.028,v=W*(straw?.73:.295)
+ const x=mix(-v-H*tilt*.55,W+v+H*tilt*.55,p)
+ c.save()
+ c.translate(x,H*.46);c.transform(1,0,tilt,1,0,0)
+ c.beginPath();c.rect(0,-H,4*W,2*H);c.clip()
+ c.setTransform(density,0,0,density,0,0)
+ c.drawImage(old,0,0,W,H);c.restore()
+ c.save();c.translate(x,H*.46);c.transform(1,0,tilt,1,0,0)
+ const im=photo(straw?'24E':'23A'),f=im.width/415
+ shade(-v,0,v,0,[[0,'#0c090400'],[.33,'#100b07cf'],[.65,'#100b07e6'],[1,'#0c090400']],[-v,-H,2*v,2*H])
+ if(straw){
+   c.transform(1,0,-.42,1,0,0)
+   c.beginPath();c.moveTo(-v*.55-H*.25,-H*.55);c.lineTo(v*.48-H*.25,-H*.55)
+   for(let j=0;j<=44;j++)c.lineTo(v*(.48+.029*Math.sin(j*12.4+1.7))+H*(j/40-.49)*.45,H*(j/40-.49))
+   c.lineTo(-v*.53+H*.27,H*.61);c.closePath();c.clip()
+   c.drawImage(im,1*f,377*f,154*f,227*f,-v*.72,-H*.55,v*1.6,H*1.18)
+   c.fillStyle='#150f0699';c.fillRect(-W,-H,W*2,H*2)
+ }else{
+   c.drawImage(im,377*f,50*f,36*f,505*f,-v*.5,-H*.5,v,H*1.1)
+ }
+ c.restore()
+}
+function change(frame,p){
+ const {image,kind}=frame
+ if(kind==='door'||kind==='straw')return cross(p,image,kind==='straw')
+ c.save()
+ if(kind==='cut'||kind==='through'){
+   if(p<.5)c.drawImage(image,0,0,W,H)
+   c.fillStyle='rgba(16,15,12,'+((kind==='cut'?.29:.68)*Math.sin(Math.PI*p))+')'
+   c.fillRect(0,0,W,H)
+ }else{
+   c.globalAlpha=1-p
+   const size=kind==='drift'?1+.046*p:1
+   c.drawImage(image,W*(1-size)*.48,H*(1-size)*.39,W*size,H*size)
+ }
+ c.restore()
+}
+function draw(){
+ if(!ready||!reel||index<0)return
+ const s=reel.shots[index]
+ let k=s.art[0]
+ if(k==='23A'&&index===4&&time>=s.cut-.45)k='23G'
+ if(k==='24A'&&time>=s.cut+.14||k==='24C'&&time>=s.cut)k='24B'
+ if(k==='24E'&&time>=s.start+1.1&&time<s.cut-.47)k='24F'
+ if(k!==painted){
+   if(painted&&!seeking&&time>=instantUntil&&!paused){
+     const target=painted+'>'+k
+     const cut=['Y05','Y06','Y07','Y08'].includes(k)
+     let [kind,duration]=({
+       '23B':['door',.91],'23G':['door',.92],'23D':['drift',.68],'23F':['cut',.26],
+       '24F':['straw',.87],'24D':['cut',.36],'24C':['cut',.32],'24B':['fade',.24],
+       'Y02':['cut',.32],'Y03':['cut',.36],'Y04':['cut',.25],'Y09':['cut',.25],'Y10':['drift',.84]
+     })[k]||['drift',.69]
+     if(target==='24F>24E'){kind='straw';duration=.76}
+     if(reduce.matches){kind='fade';duration=.13}
+     previousFrame=cut?null:{image:still(),at:ambient,duration,kind}
+   }
+   painted=k
+ }
+ c.fillStyle='#0b0907';c.fillRect(0,0,W,H)
+ if(reel.id==='23')eastVillage(k)
+ if(reel.id==='24')xundian(k)
+ if(reel.id==='25')qujing(k)
+ if(previousFrame){
+   const p=ramp(ambient,previousFrame.at,previousFrame.at+previousFrame.duration)
+   if(p>=1)previousFrame=null
+   else change(previousFrame,p)
+ }
+}
+
+// 使用当前镜的归一化进度采样原分镜曲线，音频、字幕和触控仍用实录时钟。
+function motionTime(){
+ const {start,end,original:[a,b]}=reel.shots[index]
+ return mix(a,b,clamp((time-start)/(end-start)))
+}
+const move=(a,b)=>reduce.matches?.5:ramp(motionTime(),a,b)
+const shortView=()=>clamp((2.12-H/W)/.4)
+function eastVillage(k){
+ const short=shortView()
+ if(k==='23A'||k==='23G'){
+   const home=index===4
+   const u=home?move(28,34.75):move(0,6.96),z=home?1.24-.23*u:1.014+.21*u
+   const r=aim(k,z,home?.79:.23,.38,home?.467:.421)
+   const d=reduce.matches?0:home?u:1-ramp(motionTime(),2.35,5.9)
+   if(d){
+     // 门内向外，近柱先掠过。回望在门槛处收住。
+     piece(k,r,'M371 -15H450V670L361 614L368 401Z',-W*.092*d,0,1.027,1.6)
+     piece(k,r,'M-10 266L39 277L84 325L85 410L105 459L128 487L-25 537Z',.044*W*d,0,1.018,2.3)
+   }
+   light(r,111,367,70,32,.09)
+ }else if(k==='23B'){
+   const u=move(7,12.86)
+   const r=aim(k,1.005+.092*u,.29,.356+.014*short,.365-.06*short)
+   if(!reduce.matches)piece(k,r,'M-15 -20H29L39 342L45 532L71 762L-10 845Z',W*.063*(1-u),0,1.024,1.4)
+ }else if(k==='23D'){
+   const u=reduce.matches?1:viewpoint(),d=1-u
+   // 空山托住天空与雾。微移带人整坡，软边只落在队伍上方的山坳。
+   const sky=aim('23C',1.048,.5,.388,.402)
+   const ridge=place(k,1.013+.06*d,.49,.39-.018*d,.404)
+   piece(k,ridge,'M-100 240L525 362V960H-100Z',0,0,1,19)
+   if(!reduce.matches){
+     const a=(ambient%15)/15
+     glow((-.52+2*a)*W,.327*H,.55*W,.043*H,'223,207,180',.12*Math.sin(a*Math.PI))
+   }
+   const trunk='M-20 -10H186L150 24L218 39L212 86L125 70L82 57L69 84L91 98L163 73L168 112L118 116L163 134L155 162L111 151L113 179L54 166Q34 221 58 321L70 398L86 451L88 526L109 661L158 840H-20Z'
+   // 从完整树皮中间起镜，树后不取 23E 的第二组人影。
+   const width=1.51*W,tx=W*(-.122+.233*d)
+   const ty=sky[1]-.116*W
+   if(tx>0)c.drawImage(photo('23E'),1,0,22,photo('23E').height,0,ty,tx+1,width*804/415)
+   piece('23E',[tx,ty,width,width*804/415],trunk,0,0,1,.53,true)
+ }else{
+   const r=aim(k,1.085-.08*move(21.4,27.59),.61,.406,.43)
+   light(r,174,219,177,50,.065)
+ }
+}
+function basin(k){
+ const again=index===1,u=again?move(10.7,14):reduce.matches?.5:ramp(time,action.drop??reel.water.auto,reel.shots[0].end)
+ const r=aim(k,again?1.145-.13*u:1.08-.071*u,.18,.419,again?.447:.479)
+ const [x,y,w]=r,f=w/415
+ if(again)return
+ const cx=x+120*f,cy=y+453*f
+ cue.style.setProperty('--water-x',cx+'px');cue.style.setProperty('--water-y',cy+'px')
+ if(action.drop==null){
+   light(r,120,453,28,12,.26);return
+ }
+ const age=(time-action.drop)*1.45/Math.min(1.45,reel.shots[0].end-action.drop||1)
+ if(reduce.matches||age>=1.45)return
+ c.save();c.translate(cx,cy)
+ c.beginPath();c.ellipse(83*f,-11*f,178*f,73*f,.094,0,2*Math.PI);c.clip()
+ const p=age/1.45,strength=(1-p)**1.8
+ // 同一幅水面按波前环形裁切，轻移倒影。外缘不触衣袖、双手与木盆。
+ for(let j=0;j<3;j++){
+   const radius=(p*270-j*35)*f
+   if(radius<=0)continue
+   c.save();c.beginPath();c.ellipse(0,0,radius,.31*radius,.05,0,Math.PI*2)
+   c.strokeStyle='rgba(255,216,157,'+strength*(.72-j*.14)+')';c.lineWidth=1.24;c.stroke()
+   c.ellipse(0,0,radius*.89,.276*radius,.05,0,Math.PI*2,true)
+   c.clip('evenodd');c.drawImage(photo(k),x-cx,y-cy+2.75*strength,w,r[3]);c.restore()
+ }
+ c.restore()
+ light(r,120,453,39,16,.27*strength)
+}
+function xundian(k){
+ if(k==='24A'){
+   const u=move(0,4.14),r=aim(k,1.39-.20*u,.67,.419,.411)
+   light(r,148,342,46,19,.116+.12*u)
+ }else if(k==='24B')basin(k)
+ else if(k==='24C'){
+   const u=move(7,10.72),r=aim(k,1.1-.09*u,.62,.34,.31)
+   if(!reduce.matches)piece(k,r,'M-10 194L64 198L100 286L98 339L52 353L38 452L-10 502Z',.035*W*(1-u),0,1.025,4)
+   light(r,5,470,134,166,.12)
+ }else if(k==='24D'){
+   const u=move(14,20.82),r=aim(k,1.12-.11*u,.91,.39,.387)
+   // 近侧整个人物不拆动。焦点沿视线从辫梢移往道路。
+   if(!reduce.matches){
+     c.save()
+     const f=r[2]/415
+     c.translate(r[0],r[1]);c.scale(f,f)
+     if(!reduce.matches&&motionTime()<18.6&&'filter' in c){
+       const a=1-ramp(motionTime(),15.1,18.55)
+       c.beginPath();c.rect(0,178,203,394);c.clip()
+       c.filter='blur('+(a*2*density)+'px)'
+       c.globalAlpha=a;c.drawImage(photo(k),0,0,415,948)
+     }
+     c.restore()
+     piece(k,r,'M-10 -10H37L14 144L20 350L37 495L62 610L39 702H-20Z',.056*W*(1-u),0,1.02,2)
+   }
+ }else if(k==='24E'||k==='24F'){
+   const u=move(21,28)
+   const r=aim(k,1.026+.079*u,.68,.38+.011*shortView(),.424+.041*shortView())
+   if(!reduce.matches)piece(k,r,'M-16 164L19 216L71 313L125 357L165 459L238 596L182 630L130 670L71 680L-20 761Z',.068*(1-u)*W,0,1.012,3.2)
+ }else if(k==='24G'){
+   const u=move(28,33.52),r=aim(k,1.13-.116*u,.14,.39,.42)
+   c.save();c.translate(.73*W-.59*W*u,.431*H-.163*H*u);c.rotate(.58)
+   glow(0,0,.54*W,.081*W,'255,214,142',.18);c.restore()
+ }else{
+   const d=1-move(34,39.66),r=aim(k,1+.16*d,.41,.39,.44)
+   if(!reduce.matches)piece(k,r,'M-50 488Q161 423 482 563V920H-50Z',.046*W*d,0,1+.11*d,8)
+ }
+}
+function qujing(k){
+ const short=shortView()
+ if(k==='Y01'){
+   const d=1-move(0,6),r=aim(k,1+.13*d,.78,.401,.483)
+   if(!reduce.matches)piece(k,r,'M-20 -10H180L95 129L28 232L21 379L38 505L85 594L-10 638Z',.061*W*d,0,1+.09*d,4)
+ }else if(k==='Y02'){
+   const d=1-move(6,13),r=aim(k,1.012+.16*d,.94,.394,.412-.036*short)
+   if(!reduce.matches)piece(k,r,'M-10 0H63L39 99L20 203L12 298L-10 355Z',.052*W*d,0,1,1.3)
+ }else if(k==='Y03'){
+   const u=move(13,19.66)
+   // 上方字幕的下沿与人物头顶之间留出空间，双脚始终在时间线之上。
+   const z=Math.min(1.005+.024*u,(H-250)/(W*1.39))
+   const w=W*z,h=w*photo(k).height/photo(k).width
+   const rect=[(W-w)/2,H*.535-h*.515,w,h]
+   if(z<1){
+     const im=photo(k),m=rect[0]
+     c.drawImage(im,0,0,12,im.height,0,rect[1],m+1,h)
+     c.drawImage(im,im.width-38,0,38,im.height,W-m-1,rect[1],m+1,h)
+     for(const x of [0,W]){
+       const v=x? -1:1
+       shade(x,0,x+v*(m+6),0,[[0,'#0b0907'],[.66,'#0b0907c9'],[1,'#0b090700']],[x,0,v*(m+6),H])
+     }
+   }
+   imageAt(k,rect);edges(rect)
+ }else if(k==='Y04'){
+   const u=move(20,25)
+   aim(k,1.06+.123*u,.53,.422,.568-.083*u)
+ }else if(k==='Y05'){
+   aim(k,1+.037*move(25,28.6),.26,.355,.351-.031*short)
+ }else if(k==='Y06'||k==='Y07'){
+   aim(k,1.017,.54,.357,.331-.019*short)
+ }else if(k==='Y08'){
+   aim(k,1.013,.41,.422,.444)
+ }else if(k==='Y09'){
+   const d=1-move(38,44)
+   aim(k,1+.063*d,.6,.404,.507+.005*short)
+ }else{
+   const d=reduce.matches?0:1-ramp(motionTime(),44,49.9)
+   const r=place(k,1,.5,.39,.399)
+   if(d===0){imageAt(k,r);edges(r);return}
+   // 25A 与 Y10 的天光不完全重合。天空和江湾只留 Y10，25A 仅补坡后山谷。
+   const far=place(k,1+.115*d,.51,.39,.399)
+   imageAt(k,far)
+   const valley=place('25A',1.063+.114*d,.48,.39,.422)
+   piece('25A',valley,'M-70 340L105 344L207 352L500 323V950H-70Z',0,0,1,13)
+   const nearHill=place(k,1+.46*d,.51,.39+.069*d,.399)
+   piece(k,nearHill,'M-100 305L9 329L75 349L153 374L256 394L415 447L540 450V1040H-100Z',0,0,1,6)
+   if(d<.13)imageAt(k,r,1-ramp(d,.001,.13))
+   edges(far)
+ }
+}
+
+let action={},lastHint='',revisiting=false
+const held=()=>!!(gesture?.moveArt||action.lock)
+const inPines=()=>reel.id==='23'&&index===2
+const water=()=>reel.id==='24'&&time>=reel.water.start&&index===0
+function resetAction(){
+ action={lock:false,drop:null,from:0,manual:null}
+ lastHint='-'
+}
+function restoreAction(pos){
+ resetAction()
+ if(inPines()&&pos.pine!=null){action.manual=time;action.from=pos.pine}
+}
+function viewpoint(){
+ if(action.manual==null)return ramp(time,reel.shots[2].start+.2,reel.shots[2].cut-.36)
+ if(gesture?.moveArt)return action.from
+ return mix(action.from,1,ramp(time,action.manual,Math.min(reel.shots[2].end,action.quick?action.manual+1.12:Math.max(action.manual+1.38,reel.shots[2].cut-.36))))
+}
+function refreshHint(){
+ const pine=inPines(),year=reel.id==='23'&&index===1
+ const type=ready&&!seeking?(pine?'pine':year?'year':water()&&action.drop==null?'drop':''):''
+ const key=type+action.lock+paused+lineAt(time)
+ if(key!==lastHint){
+  lastHint=key;cue.hidden=!type;cue.className=type;panel.dataset.act=type
+  const label=pine?'1948 年底':year?'1922 年':''
+  cue.innerHTML=(pine?'<svg viewBox="0 0 42 28"><path d="M2 22Q18 20 36 6M10 20l3-12m-3 12 9-11m-2 8 3-13m-3 13 10-10m-5 7 10 3m-5-6 12-1M4 22l5-10M4 22l9 3"/></svg>':'')+label
+  cue.setAttribute('aria-label',pine?'1948 年底，左拖或轻点绕过近松':year?'1922 年，按住停看或轻点切换':'轻触水光')
+  if(year)cue.setAttribute('aria-pressed',String(action.lock))
+  else cue.removeAttribute('aria-pressed')
+  if(type==='year'||type==='pine')$('guide').textContent=pine?'左拖绕松 · 轻点看远山':action.lock?'再点年份续播':'按住年份停看 · 轻点锁定'
+ }
+ if(pine&&cue.dataset.fraction!==viewpoint().toFixed(4))cue.dataset.fraction=viewpoint().toFixed(4)
+}
+function drop(){
+ if(action.drop!=null||!water())return
+ action.drop=time
+ sounds.effect('drop',.9)
+ hint();draw()
+}
+function advanceAction(){
+ if(revisiting&&time>=reel.replay.end){
+   revisiting=false;time=reel.duration;previousFrame=null;painted=''
+   load(reel.shots.length-1);return true
+ }
+ if(water()&&time>=reel.water.auto&&action.drop==null)drop()
+ return false
+}
+function startArt(g){
+ g.snapshot={...action}
+ if(g.kind==='pine'){action.from=viewpoint();action.quick=false;action.manual=time;g.value=action.from}
+ g.moveArt=true
+ sounds.sync()
+}
+function moveArt(g,dx){
+ if(g.kind!=='pine')return
+ action.from=clamp(g.value-dx/(W*.45))
+ hint();draw()
+}
+function releaseArt(g,cancel){
+ if(cancel||g.max>=10&&(!g.axis||g.kind==='year'))action=g.snapshot
+ else if(g.max<10&&performance.now()-g.downAt<340)activate()
+ else if(g.kind==='pine')action.manual=time
+ if(ready&&page==='story'){record();titles();draw();run()}
+}
+function activate(){
+ if(!ready||modal||cue.hidden)return
+ if(cue.className==='drop')return drop()
+ if(cue.className==='year')action.lock=!action.lock
+ if(inPines()){
+   const start=viewpoint()
+   action.from=reduce.matches||paused?1:start
+   action.manual=time;action.quick=true
+ }
+ titles();draw();run()
+}
+$('answer').onclick=()=>{
+ if(!ready||!ended()||reel.id!=='25'||revisiting)return
+ revisiting=true;paused=false;time=reel.replay.start
+ previousFrame=null;painted='';resetAction()
+ load(reel.shots.findIndex(s=>time<s.end))
+}
+
+// 每则一条旁白，声音开启时用 Web Audio 的采样时钟驱动画面。
+// 解码、画面加载各自有失效机制，离开后不允许旧音轨接管下一则。
+const narration=(()=>{
+  let target=null,buffer=null,job=null,playing=null,failed=false,waiting=false
+  function bytesFor(story,signal){return mediaBytes(embeddedVoice[story.id],signal)}
+  function stop(){
+    if(!playing)return
+    const {source,level}=playing
+    playing=null
+    const now=ctx.currentTime
+    level.gain.cancelScheduledValues(now)
+    level.gain.setTargetAtTime(0,now,.005)
+    source.stop(now+.026)
+  }
+  function cancel(){
+    stop()
+    if(job){clearTimeout(job.timer);job.abort();job=null}
+    buffer=target=null
+    waiting=failed=false
+  }
+  function position(fallback){
+    return playing?Math.max(time,ctx.currentTime-playing.origin):fallback
+  }
+  function sync(){
+    if(!reel||page!=='story'||quiet||!ctx||ctx.state!=='running'||frozen()||held()||ended()){
+      stop();return
+    }
+    if(!buffer||target!==reel||playing)return
+    const source=ctx.createBufferSource(),level=ctx.createGain(),now=ctx.currentTime
+    source.buffer=buffer
+    source.connect(level).connect(ctx.destination)
+    level.gain.setValueAtTime(0,now)
+    level.gain.linearRampToValueAtTime(1,now+.015)
+    playing={source,level,origin:now-time,lines:reel.voice.lines,duration:reel.duration}
+    source.onended=()=>{source.disconnect();level.disconnect()}
+    // 回听即使主线程掉帧也不能越过旁白接回点。
+    const limit=revisiting?reel.replay.end:reel.duration
+    source.start(now,time+reel.voice.delay,Math.max(0,limit-time))
+  }
+  async function prepare(){
+    if(!ctx||quiet||!reel||page!=='story'||ended()||job||buffer)return
+    target=reel
+    failed=false
+    const request=job=new AbortController()
+    // 首次进故事给解码留一小段时间，慢网、损坏文件均不阻断无声阅读。
+    waiting=true
+    request.timer=setTimeout(()=>{
+      if(job!==request)return
+      waiting=false;run()
+    },1200)
+    try{
+      const data=await bytesFor(target,request.signal)
+      if(job!==request)return
+      const decoded=await ctx.decodeAudioData(data)
+      if(job!==request)return
+      if(Math.abs(decoded.duration-target.duration)>.2)throw Error('旁白时长不符')
+      const mix=decoded
+      if(job!==request)return
+      buffer=mix
+    }catch{
+      if(job!==request)return
+      failed=true
+    }finally{
+      clearTimeout(request.timer)
+      if(job===request){
+        job=null;waiting=false
+        if(ready)titles()
+        run()
+      }
+    }
+  }
+  return {prepare,sync,cancel,position,bytesFor,get active(){return playing},get waiting(){return waiting&&!quiet},
+    get failed(){return failed&&!quiet}}
+})()
+
+
+
+
+
+
+// 共用启卷时获得手势许可的 AudioContext。环境、拟音与配乐分别控制。
+const sounds=(()=>{
+  let buffer,actions,request=0,live=false,room=null
+  const playbacks=new Set()
+  const button=$('foley')
+  function connect(){
+    if(buffer||!ctx)return
+    buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*6),ctx.sampleRate)
+    const out=buffer.getChannelData(0)
+    for(let i=0;i<out.length;i++)out[i]=Math.random()*2-1
+    function track(){
+      const n=ctx.createGain();n.gain.value=0;n.connect(ctx.destination);return n
+    }
+    actions=track()
+    listen(ctx,'statechange',sync)
+  }
+  function source(track,hz,q,loop=false){
+    const n=ctx.createBufferSource(),f=ctx.createBiquadFilter()
+    n.buffer=buffer;n.loop=loop;f.frequency.value=hz;f.type='bandpass';f.Q.value=q
+    n.connect(f).connect(track);n.start(0,Math.random()*2)
+    return n
+  }
+  function fade(node,value,s=.045){
+    const g=node.gain
+    g.cancelScheduledValues(ctx.currentTime);g.setTargetAtTime(value,ctx.currentTime,s)
+  }
+  function stop(){
+    stopRoom();for(const node of playbacks)node.stop(ctx.currentTime+.09)
+    playbacks.clear()
+  }
+  function stopRoom(){
+    if(!room)return
+
+    if(room.source){
+      fade(room.gain,0,.023)
+      room.source.stop(ctx.currentTime+.14)
+    }
+    room=null
+  }
+  function environment(){
+    if(room)return
+    const g=ctx.createGain();g.gain.value=0;g.connect(ctx.destination)
+    const node=source(g,reel.id==='24'?470:reel.id==='23'?310:570,.84,true)
+    room={source:node,gain:g}
+    fade(g,roomLevel(reel.id,time),.15)
+  }
+  function sync(){
+    const enabled=!!ctx&&!quiet&&ctx.state==='running'
+    live=enabled&&page==='story'&&!frozen()
+    button.setAttribute('aria-pressed',String(enabled))
+    button.setAttribute('aria-label',(enabled?'关闭':'开启')+'人声、配乐和环境音效')
+    narration.sync()
+    score.scene(!!modal,!reel||ended(),narration.active,held()?.31:paused?.28:seeking?.36:musicOpen)
+    if(!buffer)return
+    if(live){
+      environment()
+      fade(actions,.36)
+    }else{
+      fade(actions,0,.019)
+      stop();stopRoom()
+    }
+  }
+  function effect(kind,amount=1){
+    if(!live)return
+    function burst(freq,q,peak,duration,attack=.006){
+      const env=ctx.createGain(),t=ctx.currentTime
+      env.connect(actions);env.gain.setValueAtTime(0,t)
+      env.gain.linearRampToValueAtTime(peak*amount,t+attack)
+      env.gain.exponentialRampToValueAtTime(.0001,t+duration)
+      const n=source(env,freq,q)
+      playbacks.add(n);n.stop(t+duration);n.onended=()=>playbacks.delete(n)
+    }
+    if(kind==='drop'||kind==='copper'){
+      const water=kind==='drop',t=ctx.currentTime
+      for(const [freq,gain,len] of water?[[535,.112,.18],[970,.034,.12]]:[[472,.072,1.35],[1128,.045,.87],[2133,.018,.48]]){
+        const n=ctx.createOscillator(),env=ctx.createGain()
+        n.frequency.value=freq
+        if(water)n.frequency.exponentialRampToValueAtTime(freq*1.82,t+.073)
+        env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(gain*amount,t+.007);env.gain.exponentialRampToValueAtTime(.0001,t+len)
+        n.connect(env).connect(actions);n.start(t);n.stop(t+len);playbacks.add(n);n.onended=()=>playbacks.delete(n)
+      }
+    }
+    if(kind==='leaf'){burst(1700,.7,.09,1.18,.28);burst(4010,2,.052,.82,.19)}
+    if(kind==='hinge'){burst(330,12,.155,.6,.19);burst(185,4,.26,.72,.13)}
+    if(kind==='wood'){burst(195,3,.82,.44);burst(554,1.3,.2,.17)}
+    if(kind==='step'){burst(162,.8,.49,.31);burst(1210,.55,.07,.33,.025)}
+    if(kind==='sheet')burst(2040,.7,.082,.58,.1)
+  }
+  button.onclick=async()=>{
+    const token=++request
+    mute(!quiet&&ctx?.state==='running')
+    shown=''
+    if(quiet){run();if(ready)titles();return}
+    try{
+      connect();narration.prepare();run()
+      await ctx.resume()
+    }catch{if(token===request)mute(true)}
+    if(token===request&&page==='story'){run();if(ready)titles()}
+  }
+  function advance(a,b){
+    if(!live)return
+    if(room&&Math.floor(a*5)!==Math.floor(b*5))fade(room.gain,roomLevel(reel.id,b),.32)
+    for(const [at,kind,level] of reel.effects)if(a<at&&b>=at)effect(kind,level)
+  }
+  return {connect,sync,effect,advance,stop}
+})()
+
+const panel=$('strategy'),cue=$('cue'),cap=$('caption'),text=$('text'),toggle=$('pauseStory')
+const memory=key+':reels'
+const book=progressBook
+let reel=null,index=-1,ready=false,time=0,ambient=0,painted='',paused=false
+let gesture=null,modal='',frame=0,tickAt=0,serial=0,pending=0,depth=0
+let savedLine='',lastMode='',scroll=0
+const save=()=>{try{localStorage.setItem(memory,JSON.stringify(book))}catch{}}
+function record(){
+  if(!reel||seeking||revisiting||!ready)return
+  const state=book[reel.id]??={}
+  state.time=ended()||!reel.shots[index]?.lines.length?time:lines[lineAt(time)]?.at??time;state.scroll=scroll
+  state.pine=inPines()&&action.manual!=null?viewpoint():null
+  save()
+}
+const ended=()=>time>=reel.duration
+const frozen=()=>paused||!ready||!!modal||!!seeking||document.hidden||page!=='story'||narration.waiting
+function buttons(){
+  const mode=ended()?'重播':paused||action.lock?'继续':'暂停'
+  if(lastMode===mode)return
+  lastMode=mode
+  toggle.setAttribute('aria-label',mode)
+  const d=ended()?'M4 9a8 8 0 1 1 1 8M4 3v6h6':paused||action.lock?'M6 4v16l13-8z':'M8 5v14m8-14v14'
+  toggle.innerHTML='<svg viewBox="0 0 24 24"><path stroke-width="2" d="'+d+'"/></svg>'+mode
+}
+function hint(){if(reel)refreshHint()}
+function typeset(el,copy){
+  // 让地名、姓名和职务整体折行，保留逐字一致的可选文本。
+  const groups=/(胡如瑛|东村|宣威|肖粉香|寻甸县城|李荆石|叶琳|指导员|红六军团|\d{4} ?年|童养媳|五百多人|护国军|胡支队)/g
+  copy.split(groups).forEach((part,i)=>{
+    if(i%2===0)el.append(part)
+    else{
+      const span=document.createElement('span')
+      span.className='together';span.textContent=part;el.append(span)
+    }
+  })
+}
+function titles(){
+  const s=reel.shots[index],split=s.cut
+  const second=s.lines.length>1&&time>=split,line=second?1:0
+  const value=revisiting&&index<4?'':s.lines[line]||''
+  const high=reel.id==='25'&&index===2
+  if(panel.dataset.scene!==s.art[0])panel.dataset.scene=s.art[0]
+  cap.classList.toggle('high',high)
+  cap.classList.toggle('speech',!!s.role)
+  if(cap.dataset.role!==(s.role||''))cap.dataset.role=s.role||''
+  const nickname=reel.id==='23'&&index===2&&second
+  cap.classList.toggle('single',nickname)
+  cap.classList.toggle('continuation',second||!!s.role)
+  if(savedLine!==value||!cap.firstChild){
+    savedLine=value
+    const piece=document.createElement('span')
+    typeset(piece,value)
+    cap.replaceChildren(piece);record()
+  }
+  const start=second?split:s.start,finish=s.lines.length===2&&!second?split:s.end
+  const instant=reduce.matches||ended()||paused||held()||seeking||time<instantUntil
+  const delay=start===0?.34:!second&&index>0&&!s.role?.14:0
+  cap.firstChild.style.opacity=instant||s.role?1:Math.min(ramp(time,start+delay,start+delay+.27),finish===reel.duration?1:1-ramp(time,finish-.18,finish))
+  const tag=reel.tags.find(([a,b])=>a<=time&&time<=b),label=reel.id==='23'&&(index===1||index===2)?'':tag?.[2]||''
+  if($('dateline').textContent!==label)$('dateline').textContent=label
+  if(tag)$('dateline').style.opacity=instant?1:Math.min(ramp(time,tag[0],tag[0]+.3),tag[1]===reel.duration?1:1-ramp(time,tag[1]-.3,tag[1]))
+  const endName=reel.id==='24'&&time>=reel.voice.lines.at(-1).end+.15?'肖粉香　十三岁':''
+  if($('inscription').textContent!==endName)$('inscription').textContent=endName
+  if(endName)$('inscription').style.opacity=instant?1:ramp(time,reel.voice.lines.at(-1).end+.15,reel.duration-.2)
+  progressUI()
+  if(reel.id==='25'&&time>=reel.replay.start&&time<reel.replay.end)$('guide').textContent=''
+
+  hint();buttons()
+}
+function run(){
+  cancelAnimationFrame(frame);tickAt=0
+  if(page!=='story')return
+  if(ready&&!ended()&&!seeking&&!narration.failed)narration.prepare()
+  buttons();hint();sounds.sync()
+  if(narration.failed)$('guide').textContent='人声未载入，可重新开声'
+  if(!frozen())frame=requestAnimationFrame(tick)
+}
+function tick(now){
+  if(frozen())return
+  if(ended()&&!previousFrame)return
+  const dt=tickAt?Math.min(.18,Math.max(0,(now-tickAt)/1000)):0
+  tickAt=now
+  const before=time,atEnd=ended()
+  ambient+=dt
+  time=Math.min(reel.duration,held()?time:narration.position(time+dt))
+  if(advanceAction())return
+  sounds.advance(before,time)
+  if(!atEnd&&ended()){sounds.sync();record();complete()}
+  if(!ended()&&time>=reel.shots[index].end){
+    cancelGesture()
+    load(reel.shots.findIndex(s=>time<s.end));return
+  }
+
+  if(!atEnd)titles()
+  draw()
+  if(!frozen()&&(!ended()||previousFrame))frame=requestAnimationFrame(tick)
+}
+async function load(i){
+  const token=++serial,data=required(reel,i)
+  const wait=data.some(n=>!prepare(n).ok)
+  clearTimeout(pending);show('problem',false)
+  if(wait){
+    ready=false;run()
+    pending=setTimeout(()=>{
+      $('problem').firstElementChild.textContent='正在展开画面…'
+      $('problem').lastElementChild.hidden=true;show('problem',true)
+    },300)
+    const success=await Promise.all(data.map(k=>prepare(k).promise))
+    if(token!==serial)return
+    clearTimeout(pending)
+    if(success.includes(false)){
+      $('problem').firstElementChild.textContent='画面暂未载入，演绎已暂停'
+      const retry=$('problem').lastElementChild
+      retry.hidden=false;retry.onclick=()=>{
+        for(const k of data)if(!cache.get(k)?.ok)cache.delete(k)
+        load(i)
+      }
+      show('problem',true);return
+    }
+  }
+  index=i;ready=true;show('problem',false)
+  warm(reel,i)
+  titles();draw()
+  if($('stage').hidden){
+    show('stage',true)
+    const anchor=['25% 54%','55% 38%','81% 44%'][reels.indexOf(reel)]
+    if(!reduce.matches)pages.animate([{transform:'scale(1)',transformOrigin:anchor},{transform:'scale(1.31)',transformOrigin:anchor}],{duration:690,easing:'cubic-bezier(.4,0,.2,1)'})
+    $('stage').animate([{opacity:0},{opacity:1}],{duration:reduce.matches?110:640,easing:'ease-in-out'})
+  }
+  run()
+}
+function push(replace=false){
+  const state={scrollBook:1,screen:'story',ch:reel.ch,id:+reel.id,modal,depth}
+  history[replace?'replaceState':'pushState'](state,'')
+}
+function enter(id,restoring=false,replay=false){
+  prelude.stop()
+  const next=reels.find(r=>+r.id===id)
+  if(!next)return
+  const active=page==='story',replace=!!modal
+  const leaving=active&&ready&&!replay&&!reduce.matches?still():null
+  if(active){cancelGesture();record();closePanel(true);sounds.stop();narration.cancel()}
+  else{
+    for(const anim of panel.getAnimations())anim.cancel()
+    page='story';show('strategy',true);pages.inert=true;$('controls').inert=true
+    show('stage',false);fit();depth=0
+  }
+  if(!restoring&&!replay)depth++
+  revisiting=false;reel=next;panel.dataset.story=reel.id;panel.setAttribute('aria-label',chapters[reel.ch]);$('toc').querySelector('strong').textContent=chapters[reel.ch];$('toc').querySelector('small').textContent='演绎插画 · 有声审阅';paused=false;ready=false;ambient=0;previousFrame=null
+  if(leaving)previousFrame={image:leaving,at:0,duration:.83,kind:'through'}
+  const pos=book[reel.id]||{}
+  painted=''
+  time=replay?0:Math.max(0,Math.min(Number(pos.time)||0,reel.duration))
+  scroll=pos.scroll||0;restoreAction(replay?{}:pos)
+  if(!restoring&&!replay)push(replace)
+  remember(id)
+  // 直达版没有启卷按钮，第一次点故事即为开声手势。已选择静音或刷新恢复时不触发。
+  if(!restoring&&!active&&!ctx&&directPreview)mute(false)
+
+  sounds.connect()
+  $('position').innerHTML='<b>'+reel.num+'</b>'+reel.name
+  prepareLines()
+  savedLine='';cap.replaceChildren();$('dateline').textContent='';$('inscription').replaceChildren()
+
+  const i=reel.shots.findIndex(s=>time<s.end)
+  load(i<0?reel.shots.length-1:i)
+}
+function exit(){
+  if(page!=='story')return
+  cancelGesture();record();closePanel(true)
+  serial++;clearTimeout(pending);cancelAnimationFrame(frame);page='book'
+  ready=false;narration.cancel();sounds.sync();cache.clear();near=new WeakMap()
+  previousFrame=null;painted='';reel=null
+  show('strategy',false);pages.inert=false;$('controls').inert=false
+  fitEdges();mark(last)
+}
+function restore(state){
+  if(page!=='story'||+reel.id!==state.id)enter(state.id,true)
+  depth=state.depth
+  if(!state.modal)closePanel()
+  else if(state.modal!==modal)openPanel(state.modal,true)
+}
+function swipe(forward){
+  if(modal||gesture||page!=='story'||!ready)return
+  if(!ended()||!forward)return stepLine(forward?1:-1)
+  if(+reel.id+1===bounds[reel.ch+1])return finale.open()
+  enter(+reel.id+1)
+}
+function rewind(){
+  cancelGesture()
+  if(ended()){enter(+reel.id,false,true);return}
+  if(action.lock){action.lock=false;paused=false}else paused=!paused
+  if(ready){
+    // 快速换则后立即暂停，不能把上一则的残帧和新句一起停住。
+    if(paused)previousFrame=null
+    titles();draw()
+  }
+  run()
+}
+$('goNext').onclick=()=>{if(ended())swipe(true)}
+toggle.onclick=rewind
+function cancelGesture(){
+ const g=gesture;gesture=null
+ if(g?.moveArt)releaseArt(g,true)
+ if(seeking)finishSeek(true)
+
+}
+for(const ev of ['pointercancel','lostpointercapture'])panel.addEventListener(ev,e=>{
+  if(gesture?.pointer===e.pointerId)cancelGesture()
+})
+cue.onclick=e=>{if(e.detail===0)activate()}
+// 浏览器可能吞掉快扫之后的第一下合成 click。触屏在原按钮内松开即确认，
+// 复用启卷层对后续合成事件的去重，鼠标与键盘仍走原生 click。
+let touchButton
+panel.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('button')
+  touchButton=e.isPrimary&&e.pointerType==='touch'&&el&&el!==cue?{el,x:e.clientX,y:e.clientY}:null
+})
+panel.addEventListener('pointercancel',()=>{touchButton=null})
+panel.addEventListener('pointerup',e=>{
+  if(!touchButton)return
+  const {el,x,y}=touchButton
+  touchButton=null;suppressTap=true
+  if(Math.hypot(e.clientX-x,e.clientY-y)<10&&el.contains(document.elementFromPoint(e.clientX,e.clientY)))el.click()
+})
+panel.addEventListener('contextmenu',e=>{if(!modal)e.preventDefault()})
+listen(document,'visibilitychange',()=>{
+  if(page!=='story')return
+  cancelGesture();record();run()
+})
+listen(window,'pagehide',record)
+listen(window,'pageshow',()=>{if(page==='story')run()})
+listen(window,'blur',cancelGesture)
+listen(reduce,'change',()=>{if(page==='story'){draw();run()}})
+new ResizeObserver(()=>{if(page==='story'&&ready){fit();draw()}}).observe(root)
+
+// 页内和总览只读同一份按书内编号保存的完成记录。章首和章尾由启卷页的 bounds 划分。
+const newlyFinished=newSeals
+const storyKey=n=>String(n).padStart(2,'0')
+function chapterComplete(ch){
+  for(let n=bounds[ch];n<bounds[ch+1];n++){
+    if(book[storyKey(n)]?.read!==true)return false
+  }
+  return true
+}
+function atEndOfNote(box,confirmed){
+  if(!box.clientHeight)return false
+  const max=box.scrollHeight-box.clientHeight
+  // 短文末尾可能只剩纸面下边距。按到正文和出处之后的返回键也视为读毕。
+  // 顶栏关闭按钮、打开手记或调整窗口本身都不能触发这条规则。
+  if(confirmed&&box.lastElementChild?.tagName==='BUTTON'){
+    const end=box.lastElementChild.getBoundingClientRect(),area=box.getBoundingClientRect()
+    if(end.top<area.bottom&&end.bottom>area.top)return true
+  }
+  return max>0&&box.scrollTop>=max-2
+}
+function readEnd(confirmed){
+  if(page==='read'&&atEndOfNote($('reading'),confirmed))complete(readId)
+}
+function complete(id=reel.id){
+  const ch=bounds.findIndex((start,k)=>Number(id)>=start&&Number(id)<bounds[k+1])
+  if(ch<0)return
+  const entry=book[storyKey(id)]??={}
+  if(entry.read===true)return
+  entry.read=true
+  save()
+  if(chapterComplete(ch))newlyFinished.add(ch)
+  if(last===ch)mark(ch)
+}
+function markStories(ch,layout){
+  // 切篇会移除转场图层的样式，标识跟随重新绑定的目录按区定位。
+  spots.style.setProperty('--read-offset',layout.readOffset+'px')
+  spots.style.setProperty('--read-width',layout.readWidth+'px')
+  // 标签由现有已读记录派生，仍由整行按钮负责点击、键盘聚焦与朗读。
+  spots.querySelectorAll('.row').forEach((button,i)=>{
+    const id=bounds[ch]+i
+    if(book[storyKey(id)]?.read!==true||button.querySelector('.storyRead'))return
+    const label=document.createElement('span')
+    label.className='storyRead'
+    label.textContent='已读'
+    label.setAttribute('aria-hidden','true')
+    button.append(label)
+    button.setAttribute('aria-label',stories[id-1].name+'，已读')
+  })
+}
+function stamp(ch,overview){
+  const image=new Image()
+  const {word,src}=seals[chapters[ch]]
+  image.src=src
+  image.draggable=false
+  image.className=overview?'catalogSeal':'bookSeal'
+  image.dataset.chapter=String(ch)
+  image.alt=chapters[ch]+'已读完，'+word
+  if(overview){
+    // 绑定原画上的篇名基线，不随短屏放大的按钮热区上下偏移。
+    image.style.top=labels[ch][1]+'%'
+    if(newlyFinished.has(ch))image.classList.add('waiting')
+  }else if(ch===0)image.id='strategySeal'
+  return image
+}
+// 转场前准备常驻印章。只有新完成的章节在总览就位后落印一次。
+function decorate(sheet,ch){
+  const frame=sheet.querySelector('.frame')
+  if(ch>=0){
+    if(chapterComplete(ch)&&!frame.querySelector('.bookSeal'))frame.append(stamp(ch,false))
+    return
+  }
+  for(let i=0;i<chapters.length;i++){
+    if(!chapterComplete(i)||frame.querySelector('.catalogSeal[data-chapter="'+i+'"]'))continue
+    frame.append(stamp(i,true))
+  }
+}
+function mark(ch){
+  const sheet=pages.firstElementChild
+  if(!sheet||+sheet.dataset.chapter!==ch)return
+  decorate(sheet,ch)
+  if(ch>=0)return markStories(ch,sheet.layout)
+  const buttons=spots.querySelectorAll('.chapter')
+  for(const image of sheet.querySelectorAll('.catalogSeal')){
+    const i=+image.dataset.chapter
+    const button=buttons[i]
+    button.classList.add('stamped')
+    button.style.setProperty('--row-offset',String(3-i))
+    button.setAttribute('aria-label',image.alt)
+    image.setAttribute('aria-hidden','true')
+    if(newlyFinished.delete(i)){
+      image.classList.remove('waiting')
+      if(!reduce.matches)image.classList.add('impress')
+    }
+  }
+}
+
+// 与播放共用台本的语义分句。所有定位只到句首，不直接设置完成状态。
+const bar=$('seekBar'),rail=$('timeline')
+let lines=[],seeking=null,instantUntil=0,shown=''
+function prepareLines(){
+  lines=reel.shots.flatMap((s,shot)=>s.lines.map((copy,i)=>({
+    shot,copy,art:s.byLine?s.art[i]:s.art[0],at:i===0?s.start:s.cut
+  })))
+  instantUntil=time>0?time+.32:0
+  shown=''
+  $('ticks').replaceChildren(...lines.slice(1).map(line=>{
+    const tick=document.createElement('em')
+    tick.style.setProperty('--x',100*line.at/reel.duration+'%')
+    return tick
+  }))
+  bar.setAttribute('aria-valuemax',lines.length)
+  progressUI()
+}
+function lineAt(t){
+  const next=lines.findIndex(line=>line.at>t)
+  return next<0?lines.length-1:Math.max(0,next-1)
+}
+function progressUI(){
+  const i=lineAt(time),p=time/reel.duration
+  rail.firstElementChild.style.transform='scaleX('+p+')'
+  rail.style.setProperty('--x',p*100+'%')
+  const key=[i,!!seeking,ended(),paused,action.lock,ready].join('/')
+  if(key===shown)return
+  shown=key
+  const last=+reel.id+1===bounds[reel.ch+1]
+  const ordinal='第 '+(i+1)+' / '+lines.length+' 句'
+  $('ordinal').textContent=ordinal
+  bar.setAttribute('aria-valuenow',i+1)
+  bar.setAttribute('aria-valuetext',ordinal+'，'+lines[i].copy)
+  panel.classList.toggle('atEnd',ended())
+  $('answer').textContent=quiet?'回看问答':'回听问答'
+  $('answer').hidden=!(ready&&ended()&&last)
+  $('steps').hidden=ended()
+  $('prevLine').disabled=i===0
+  $('nextLine').disabled=i===lines.length-1
+  $('goNext').hidden=!ready||!ended()
+  $('goNext').firstElementChild.textContent=last?'致敬':'下一则'
+  $('guide').textContent=seeking?(paused?'松手停在此句':'松手从此句播放'):
+    ended()?(last?'上滑进入致敬':'上滑进入《'+reels.find(r=>+r.id===+reel.id+1).name+'》'):'上滑下一句 · 下滑上一句'
+}
+function beginSeek(){
+  if(seeking)return
+  seeking={time,action:{...action},instantUntil,current:-1}
+
+  panel.classList.add('selecting')
+  cue.classList.remove('dragging')
+  run()
+}
+function previewLine(i){
+  if(seeking.current===i)return
+  seeking.current=i
+  const origin=i<0
+  const goal=origin?seeking.time:lines[i].at
+  const shot=origin?reel.shots.findIndex(s=>goal<s.end):lines[lineAt(goal)].shot
+
+  time=goal
+  // 回到互动句之前时恢复触点，可再次体验。取消滑动则原样恢复。
+  if(origin)action=seeking.action
+  else {
+    resetAction()
+
+  }
+  instantUntil=origin?seeking.instantUntil:time+.32
+  // 定位时直接显示目标句画面，暂停时也不会停在叠化的旧帧。
+  previousFrame=null;painted=''
+  progressUI()
+  load(shot<0?reel.shots.length-1:shot)
+}
+function finishSeek(cancel){
+  if(cancel)previewLine(-1)
+  else if(seeking.current>=0)revisiting=false
+  seeking=null
+  panel.classList.remove('selecting')
+  if(ready){titles();draw();record()}
+  progressUI();run()
+}
+function stepLine(delta){
+  // 连按时以最后请求的句子为准，旧图解码由 load 的序号作废。
+  if(modal||gesture||!reel||!lines.length||seeking)return
+  const i=lineAt(time)+delta
+  if(i<0||i>=lines.length)return
+  beginSeek();previewLine(i);finishSeek(false)
+}
+$('prevLine').onclick=()=>stepLine(-1)
+$('nextLine').onclick=()=>stepLine(1)
+
+function onTrack(x){
+  const r=rail.getBoundingClientRect()
+  const target=clamp((x-r.left)/r.width)*reel.duration
+  // 对齐最近的菱形刻度，细小的触点偏差不应选到前一句。
+  const i=lineAt(target)
+  return i+1<lines.length&&target-lines[i].at>lines[i+1].at-target?i+1:i
+}
+// 手指向上移动时，前进距离为正。
+function vertical(g,advance){
+  const distance=Math.abs(advance)
+  if(distance<28){if(seeking)previewLine(-1);return}
+  if(g.wasEnd&&advance>0){
+    if(seeking)previewLine(-1)
+    return
+  }
+  beginSeek()
+  const steps=1+Math.floor((distance-28)/Math.max(72,Math.min(H*.11,88)))
+  const i=Math.max(0,Math.min(lines.length-1,g.start+Math.sign(advance)*steps))
+  previewLine(i===g.start?-1:i)
+}
+panel.addEventListener('pointerdown',e=>{
+  if(modal||!e.isPrimary){cancelGesture();return}
+  if(e.button!==0||!ready||returning||e.target.closest('#problem'))return
+  const action=cue.contains(e.target)
+  if(!action&&e.target.closest('button'))return
+  const kind=bar.contains(e.target)?'track':action?cue.className:'stage'
+  gesture={pointer:e.pointerId,x:e.clientX,y:e.clientY,kind,downAt:performance.now(),max:0,start:lineAt(time),wasEnd:ended()}
+  // 始终由舞台持有指针。选句过程中旧触点可能会隐藏。
+  panel.setPointerCapture(e.pointerId)
+  if(kind==='pine'||kind==='year')startArt(gesture)
+})
+function moveGesture(g,e){
+  const dx=e.clientX-g.x,dy=e.clientY-g.y
+  g.max=Math.max(g.max,Math.hypot(dx,dy))
+  if(!g.axis&&g.max>=10){
+    if(Math.abs(dy)>Math.abs(dx)*1.22)g.axis='y'
+    else if(Math.abs(dx)>Math.abs(dy)*1.22)g.axis='x'
+  }
+  if(g.kind==='drop'&&g.axis!=='y')return
+  if(g.moveArt){
+    if(g.axis==='y'){
+      action=g.snapshot;g.moveArt=false;sounds.sync()
+    }else if(g.axis==='x'){moveArt(g,dx);return}
+  }
+  if(g.axis==='y'){
+    vertical(g,-dy)
+  }else if(g.axis==='x'&&g.kind==='track'){
+    beginSeek();previewLine(onTrack(e.clientX))
+  }
+}
+panel.addEventListener('pointermove',e=>{
+  if(gesture?.pointer===e.pointerId)moveGesture(gesture,e)
+})
+panel.addEventListener('pointerup',e=>{
+  const g=gesture
+  if(g?.pointer!==e.pointerId)return
+  moveGesture(g,e)
+  gesture=null
+  if(g.moveArt){releaseArt(g,false);return}
+  if(g.kind==='drop'&&!seeking){if(g.max<10){if(e.pointerType==='touch')suppressTap=true;activate()}return}
+  if(g.kind==='track'&&g.max<10){
+    beginSeek();previewLine(onTrack(e.clientX))
+  }
+  if(seeking){finishSeek(false);return}
+
+  // 必须在按下时就已播完。最后一句中起手、播完后松手也不能翻页。
+  if(g.wasEnd&&g.axis==='y'&&g.y-e.clientY>=48)swipe(true)
+})
+// 触控板的惯性事件属于同一次滚动，不能在最后一句尾部再次触发前进。
+let wheelTime=-Infinity,amount=0,wheelUsed=false
+panel.addEventListener('wheel',e=>{
+  if(modal||e.ctrlKey||!e.deltaY)return
+  e.preventDefault()
+  const now=performance.now()
+  if(now-wheelTime>210){amount=0;wheelUsed=false}
+  wheelTime=now
+  amount+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?H:1)
+  if(!wheelUsed&&Math.abs(amount)>=25){
+    wheelUsed=true;lastSlide=now;swipe(amount>0)
+  }
+},{passive:false})
+listen(document,'keydown',e=>{
+  if(page!=='story')return
+  if(e.key==='Escape'){if(!e.repeat)gesture?cancelGesture():history.back();return}
+  if(modal||gesture||e.repeat||e.altKey||e.metaKey||e.ctrlKey)return
+  if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){
+    e.preventDefault();swipe(e.key.endsWith('Down'))
+  }else if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+    e.preventDefault()
+    const i=lineAt(time)
+    stepLine(e.key==='Home'?-i:e.key==='End'?lines.length-1-i:e.key==='ArrowLeft'?-1:1)
+  }else if(e.code==='Space'&&!e.target.closest('button')){
+    e.preventDefault();rewind()
+  }
+})
+
+// 手记照录启卷版。题字排版和画面只作演绎。
+const annotations={'23':['画面说明','东村巷口为情境演绎，故居实景待核。'],'24':['画面说明','本篇采用演绎插画，未收录汇编所列油画。'],'25':['画面说明','本篇采用演绎插画，未附纪念馆展陈照片。']}
+const hero={'23':'23B','24':'24C','25':'Y07'}
+function note(){
+  const data=stories[+reel.id-1]
+  text.replaceChildren()
+  function put(tag,str){
+    const el=document.createElement(tag);el.textContent=str;text.append(el);return el
+  }
+  const pic=put('figure','')
+  pic.style.backgroundImage='url("'+urls[hero[reel.id]]+'")'
+  pic.setAttribute('aria-label','历史情境演绎插画')
+  put('small',chapters[reel.ch]+'　｜　'+reel.num)
+  const title=put('h1','')
+  const cut=data.name.includes('，')?data.name.indexOf('，')+1:data.name.indexOf('——')
+  const halves=cut>0?[data.name.slice(0,cut),data.name.slice(cut)]:[data.name]
+  halves.forEach((part,i)=>{
+    if(i)title.append(document.createElement('br'))
+    typeset(title,part)
+  })
+  data.body.forEach(p=>typeset(put('p',''),p))
+  const items=[...data.notes,['汇编页码','第 '+reel.folio+' 页']]
+  if(annotations[reel.id])items.push(annotations[reel.id])
+  else items.push(['画面说明','本篇采用演绎插画，原汇编资料照片未附。'])
+  for(const [head,copy] of items){
+    const el=put('aside',copy),label=document.createElement('b')
+    label.textContent=head;el.prepend(label)
+  }
+  put('button','返回故事').onclick=()=>{
+    if(atEndOfNote(text,true))complete()
+    history.back()
+  }
+  font(0);text.scrollTop=scroll;progress()
+}
+function font(delta){
+  const size=book.size=Math.max(16,Math.min(24,(book.size||18)+delta))
+  const node=Array.from(text.children).find(el=>el.offsetTop+el.offsetHeight>text.scrollTop)
+  const y=node?.offsetTop-text.scrollTop
+  text.style.setProperty('--size',size+'px')
+  if(node&&delta)text.scrollTop=node.offsetTop-y
+  $('minus').disabled=size===16;$('plus').disabled=size===24
+  if(delta){save();progress()}
+}
+function progress(){
+  if(modal!=='journal')return
+  scroll=text.scrollTop
+  const max=text.scrollHeight-text.clientHeight
+  $('paperProgress').style.transform='scaleX('+(max?clamp(scroll/max):1)+')'
+  if(atEndOfNote(text,false))complete()
+}
+text.onscroll=progress
+$('minus').onclick=()=>font(-2)
+$('plus').onclick=()=>font(2)
+function choices(){
+  $('choices').replaceChildren()
+  for(const entry of reels.filter(r=>r.ch===reel.ch)){
+    const b=document.createElement('button')
+    b.innerHTML='<b>'+entry.num+'</b>'+entry.name
+    b.classList.toggle('done',!!book[entry.id]?.read)
+    b.setAttribute('aria-current',String(entry===reel))
+    b.onclick=()=>entry===reel?history.back():enter(+entry.id)
+    $('choices').append(b)
+  }
+}
+let motion=null,shadeMotion=null,origin=null
+function openPanel(id,back=false){
+  if(modal)return
+  cancelGesture();modal=id;run()
+  const isNote=id==='journal',source=isNote?$('openNote'):$('contents'),box=$(id)
+  origin=source
+  if(!back)push()
+  show('veil',true);show(id,true)
+  $('scene-ui').inert=true;$('contents').setAttribute('aria-expanded',String(!isNote))
+  if(isNote)note();else choices()
+  if(motion?.effect.target===box&&motion.playbackRate<0){
+    motion.onfinish=null;motion.reverse();shadeMotion.reverse()
+  }else{
+    const a=source.getBoundingClientRect(),b=box.getBoundingClientRect()
+    const options={duration:reduce.matches?115:isNote?425:330,easing:'cubic-bezier(.28,.02,.22,1)',fill:'both'}
+    const closed={opacity:0}
+    if(!reduce.matches){
+      closed.clipPath='inset('+(a.top-b.top)+'px '+(b.right-a.right)+'px '+(b.bottom-a.bottom)+'px '+(a.left-b.left)+'px round 22px)'
+    }
+    motion=box.animate([closed,{opacity:1,clipPath:'inset(0px 0px 0px 0px round 3px)'}],options)
+    shadeMotion=$('veil').animate([{opacity:0},{opacity:1}],options)
+  }
+  $(isNote?'quitNote':'quitToc').focus({preventScroll:true})
+}
+function hidePanel(){
+  if(!motion)return
+  motion.onfinish=null;motion.effect.target.hidden=true
+  motion.cancel();shadeMotion.cancel();motion=shadeMotion=null;show('veil',false)
+}
+function closePanel(immediate=false){
+  if(!modal){if(immediate)hidePanel();return}
+  const resume=modal==='toc'&&!immediate&&!paused&&ready&&!ended()&&reel.shots[index].lines.length&&!revisiting&&!held()
+  record();modal='';$('scene-ui').inert=false
+  $('contents').setAttribute('aria-expanded','false')
+  if(immediate){hidePanel();return}
+  motion.onfinish=hidePanel;motion.reverse();shadeMotion.reverse()
+  origin.focus({preventScroll:true})
+  if(resume)stepLine(0);else run()
+}
+$('openNote').onclick=()=>openPanel('journal')
+$('contents').onclick=()=>openPanel('toc')
+for(const id of ['quitToc','quitNote','veil'])$(id).onclick=()=>{if(modal)history.back()}
+// 弹层在历史栈中另占一层。末帧、篇内直达与连续顺读共用同一条归途。
+let returning=false
+function returnToBook(){
+  if(returning||page!=='story')return
+  returning=true
+  record()
+  history.go(-(depth+(modal?1:0)))
+}
+listen(window,'popstate',()=>{returning=false})
+$('toBook').onclick=returnToBook
+$('toMap').onclick=()=>{
+  exit()
+  history.replaceState({scrollBook:1,screen:'book',ch:last},'')
+  route()
+}
+const finale=(()=>{
+const pictures={"river":"media/2f46143fff30d0385b228392.webp","hill":"media/f992a6ae4bb8233a1b02f391.webp","rind":"media/b74ba7aedc73e0ae5c68d8bc.webp","gate":"media/2b562be406706e1db05d98bd.webp","wall":"media/2792020d175c86a8ac15e9d1.webp","lane":"media/398abf0fb5f183cc6350bd9c.webp","trail":"media/c256c11f3b6478380bf42085.webp","now":"media/437b7bdaf8e575e978e0a350.webp","ridge":"media/222921a26397d3bfbd858b01.webp","money":"media/f5cc748395c865d97879ca81.webp","bowl":"media/df4876c2ad2e83baccc3d6d0.webp","food":"media/ce674fc9114c61a5371cbadc.webp","student":"media/0d94756bd4d81a1a4c24e69b.webp","scroll":"media/5b3be4e5bb82d8ef619cdcfc.webp","witness":"media/3e48dcf74585d4f0ad7a547a.webp","flame":"media/e9734225133db0488f64bd05.webp","paint":"media/5621d5954c97447dfe043196.webp","name":"media/0c5baf29191f2525612ec479.webp","fiber":"media/b43931e319399a413ecb5e73.webp"},speech=[{"a":21,"b":25,"role":"男","text":"山河为证，岁月为铭。"},{"a":25,"b":30,"role":"女","text":"红军的脚步曾踏遍云南的山川大地，"},{"a":30,"b":35,"role":"男","text":"留下了军民鱼水深情的动人故事，"},{"a":35,"b":40,"role":"女","text":"也留下了弥足珍贵的精神财富。"},{"a":40,"b":44,"role":"男","text":"让我们共同铭记这段历史，"},{"a":44,"b":50,"role":"女","text":"传承长征精神，汲取前行力量。"}]
+const poster=(()=>{// 读完演绎或手记的书内编号。按章核对，过滤重复和超出范围的编号。
+const chapters = [
+  ['战略运筹','运筹帷幄','巧布棋局，挥师北上',1,4],
+  ['浴血奋战','浴血山河','浴血山河，忠骨流芳',5,8],
+  ['纪律如铁','秋毫无犯','秋毫无犯，信义昭昭',9,12],
+  ['民族团结','同心相与','同心相与，共护山河',13,15],
+  ['革命火种','星火燎原','壁上宣言，星火燎原',16,19],
+  ['军民鱼水','鱼水情深','患难相护，血脉相连',20,22],
+  ['本土英烈','英魂长存','故土豪杰，以身赴义',23,25]
+];
+function reading(ids){
+ const done=new Set(ids.map(Number).filter(n=>Number.isInteger(n)&&n>0&&n<=25));
+ const seals=[];
+ chapters.forEach((c,i)=>{
+  for(let id=c[3];id<=c[4];id++) if(!done.has(id)) return;
+  seals.push(i);
+ });
+ return {read:done.size,seals,full:seals.length===7};
+}
+
+async function loadArt(url){
+ const im=new Image();im.src=url;await im.decode();return im;
+}
+async function loadAll(src){
+ const pieces=await Promise.all(Object.entries(src).map(async ([k,v])=>[k,await loadArt(v)]));
+ return Object.fromEntries(pieces);
+}
+// 1080 × 1920 设计坐标，预留右下方的可选二维码，未提供时居中署名。
+function drawPoster(art,ids,qr=null){
+ const state=reading(ids);
+ const {read,seals,full}=state;
+ const canvas=document.createElement('canvas');
+ canvas.width=1080; canvas.height=1920;
+ const g=canvas.getContext('2d');
+ const song='"Noto Serif SC","Songti SC","SimSun",serif';
+ const hei='"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+ const red='#922e1c',black='#31251b',gold='#e8c482',warm='#fff3d6';
+ function txt(s,x,y,size,family,color,w=500,space=0,align='center',max=990){
+  g.save();g.fillStyle=color;g.textBaseline='middle';g.textAlign=align;g.font=w+' '+size+'px '+family;
+  g.letterSpacing=space+'px';g.fillText(s,x+(align==='center'?space/2:0),y,max);g.restore()
+ }
+ function line(x,y,x2,c,w=1.8){g.fillStyle=c;g.fillRect(x,y,x2-x,w)}
+ function diamond(x,y,r,col){g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle=col;g.fillRect(-r,-r,2*r,2*r);g.restore()}
+ function ornament(y,gap,len,color){
+  for(let s of [-1,1]){
+   let x=540+s*gap; const grad=g.createLinearGradient(x,y,x+s*len,y);
+   grad.addColorStop(0,color);grad.addColorStop(1,color+'00');line(x,y,x+s*len,grad,2);
+   diamond(x,y,5,color);
+  }
+ }
+ function cover(im,x,y,w,h){
+ const ratio=Math.max(w/im.width,h/im.height);const sw=w/ratio,sh=h/ratio;
+ g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h)
+ }
+ g.fillStyle='#132021';g.fillRect(0,0,1080,1920);
+ cover(art.paint,0,0,1080,1440);
+ let sky=g.createLinearGradient(0,0,0,560);sky.addColorStop(0,'#09131075');sky.addColorStop(.5,'#08120e38');sky.addColorStop(1,'#07171100');g.fillStyle=sky;g.fillRect(0,0,1080,560);
+ const tw=858,th=art.name.height*tw/art.name.width;
+ g.drawImage(art.name,(1080-tw)/2,206-th/2,tw,th);
+ ornament(426,258,138,gold);
+ txt('红军长征过云南',540,423,48,song,warm,700,13);
+ // 下端的纸面沿细小的参差边缘与行军山脊衔接
+ g.save();g.beginPath();g.moveTo(0,1372);
+ let seed=5438;
+ for(let x=0;x<=1084;x+=4){seed=(seed*16807)%2147483647;g.lineTo(x,1370+Math.sin(x*.021)*3+Math.sin(x*.07)*1.2+seed/2147483647*5)}
+ g.lineTo(1080,1920);g.lineTo(0,1920);g.closePath();g.clip();
+ g.fillStyle='#f1e4cc';g.fillRect(0,1360,1080,580);
+ g.globalAlpha=.68;cover(art.fiber,-26,1360,1132,600);g.globalAlpha=1;
+ const shade=g.createLinearGradient(0,1370,0,1920);shade.addColorStop(0,'#70390030');shade.addColorStop(.055,'#fff7de25');shade.addColorStop(.75,'#fff7de38');shade.addColorStop(1,'#bd804218');
+ g.fillStyle=shade;g.fillRect(0,1360,1080,580);g.restore();
+ ornament(1459,162,183,'#ab7640');
+ txt(full?'全卷读毕':'阅读足迹',540,1455,55,song,red,800,9);
+ const report='已读 '+read+' 则故事　·　读完 '+seals.length+' 篇';
+ txt(report,540,1542,40,hei,black,500,2);
+ function imprint(index,cx,y,dia){
+   g.save();g.translate(cx,y);g.rotate([-3,2,-3,2,-2,3,-2][index]*Math.PI/180);
+   g.drawImage(art['s'+index],-dia/2,-dia/2,dia,dia);g.restore()
+ }
+ if(seals.length>1){
+   const step=Math.min(162,929/seals.length);
+   seals.forEach((n,k)=>imprint(n,540+(k-(seals.length-1)/2)*step,1659,115));
+ }else if(seals.length===1){
+   const n=seals[0];imprint(n,281,1655,117);
+   txt(chapters[n][2],585,1655,42,song,'#513620',700,2);
+ }else{
+   txt('山河为证，岁月为铭。',540,1652,50,song,'#573d2a',700,4);
+ }
+ line(87,1754,993,'#ab815782',2);
+ const mid=qr?439:540;
+ txt('云南财经大学传媒与设计艺术学院',mid,1812,33,hei,'#473526',500,2);
+ if(qr){
+  g.save();g.imageSmoothingEnabled=false;g.fillStyle='#fff';g.fillRect(808,1730,180,180);g.drawImage(qr,820,1742,156,156);g.restore()
+ }
+ return {canvas,state,report};
+}
+
+
+ return {drawPoster,reading}
+})()
+const film=$('film'),g=film.getContext('2d',{alpha:false}),endBox=$('ending'),verse=$('verse')
+const art=new Map(),stamps=[],maskCache=new Map()
+let w=0,h=0,dpr=1,backdrop,transition,fromStory=false
+const curve=(t,a,b)=>ramp(t,a,b),mixAt=(a,b,t)=>a+(b-a)*t
+const scenes=[
+ [0,'river',1.085,1.015,.48,.46],[2,'hill',1.01,1.066,.35,.46],
+ [4,'rind',1.085,1.17,.55,.39],[5.5,'gate',1.07,1.15,.5,.43],
+ [7,'wall',1.045,1.105,.32,.41],[9,'lane',1.125,1.06,.72,.39],
+ [11,'trail',1.14,1.015,.42,.406],[13,'lane',1.075,1,.61,.39],
+ [21,'trail',1.03,1.12,.53,.39],[25,'ridge',1.22,1.008,.45,.36],
+ [30,'money',1.035,1.115,.47,.48],[31.5,'bowl',1.105,1.045,.55,.415],
+ [33,'food',1.06,1.14,.41,.39],[35,'wall',1.095,1.005,.52,.4],
+ [40,'scroll',1.56,1,.48,.44],[56,'ridge',1.107,1,.45,.39]
+]
+const moments=[0,2,4,5.5,7,9,11,13,19,21,25,30,31.5,33,35,37.5,40,44,50,56,60]
+const points=[[.77,.252],[.238,.31],[.81,.405],[.224,.483],[.76,.544],[.288,.641],[.71,.719]]
+function fetchArt(key,url=pictures[key]){
+ if(!art.has(key)){
+  const img=new Image()
+  img.src=url
+  const item={img,ok:false}
+  item.ready=img.decode().then(()=>{item.ok=true;return img})
+  art.set(key,item)
+ }
+ return art.get(key)
+}
+function resources(i){
+ const k=scenes[i]?.[1]
+ if(!k)return []
+ const keys=[k]
+ if(i===7)keys.push('now')
+ if(i===13)keys.push('student')
+ if(i===8)keys.push('witness')
+ if(i>=14)keys.push('flame')
+ if(i===14)for(const j of state.seals)keys.push('s'+j)
+ return keys
+}
+function size(){
+ w=root.clientWidth;h=root.clientHeight;dpr=Math.min(devicePixelRatio||1,2)
+ film.width=Math.round(w*dpr);film.height=Math.round(h*dpr)
+ g.setTransform(dpr,0,0,dpr,0,0)
+ backdrop=document.createElement('canvas')
+ backdrop.width=film.width;backdrop.height=film.height
+ transition=backdrop.getContext('2d')
+}
+function veil(y0,y1,color='#0b0907'){
+ const grad=g.createLinearGradient(0,h*y0,0,h*y1)
+ grad.addColorStop(0,color+'00');grad.addColorStop(.55,color+'99');grad.addColorStop(1,color)
+ g.fillStyle=grad;g.fillRect(0,0,w,h)
+}
+function glowAt(x,y,a,b,opacity,colour='255,213,144'){
+ g.save();g.translate(w*x,h*y);g.scale(w*a,h*b)
+ const grad=g.createRadialGradient(0,0,0,0,0,1)
+ grad.addColorStop(0,'rgba('+colour+','+opacity+')');grad.addColorStop(1,'rgba('+colour+',0)')
+ g.fillStyle=grad;g.fillRect(-1,-1,2,2);g.restore()
+}
+// 仅提取有余量的近景边缘。主体与脚下山脊共用同一景深，切勿拆开人物。
+const mattes={
+ river:['M0 437 L75 445 136 477 216 501 300 514 400 555 V900H0Z',-.045,.015],
+ gate:['M0 0H400V58L220 134 101 153 67 239 34 452 0 530Z',-.052,0],
+ trail:['M0 0H400V48L215 105 143 97 83 160 36 178 0 214Z',-.046,-.015],
+ ridge:['M0 330 L400 418V900H0Z',.028,.016],
+ scroll:['M0 783L112 767 192 741 264 690 335 660 400 646V930H0Z',.02,.028]
+}
+function foreground(k,rect,amount){
+ if(!mattes[k]||reduce.matches||!amount)return
+ const [path,dx,dy]=mattes[k],im=art.get(k).img
+ if(!maskCache.has(k)){
+  const layer=document.createElement('canvas')
+  layer.width=im.width;layer.height=im.height
+  const ct=layer.getContext('2d')
+  ct.scale(im.width/400,im.width/400);ct.filter='blur(19px)';ct.fill(new Path2D(path));ct.filter='none'
+  ct.globalCompositeOperation='source-in';ct.drawImage(im,0,0,400,400*im.height/im.width)
+  maskCache.set(k,layer)
+ }
+ const [x,y,r,s]=rect
+ g.drawImage(maskCache.get(k),x+dx*r*amount,y+dy*r*amount,r,s)
+}
+// 今昔同机位。在一张离屏画布中让日光从门缝漫向屋檐和石街。
+// 先过花枝，再到行人。红墙的交接沿旧墙阴影掠过，使两组人物错开。
+function daylight(k,rect,p){
+ if(p<=0)return
+ const image=art.get(k).img
+ if(p>=1){g.drawImage(image,...rect);return}
+ if(reduce.matches){g.globalAlpha=curve(p,.43,.57);g.drawImage(image,...rect);g.globalAlpha=1;return}
+ const c=transition
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h)
+ c.drawImage(image,...rect)
+ c.globalCompositeOperation='destination-in'
+ const street=k==='now',u=street?.31:.16
+ const x=rect[0]+rect[2]*u,y=rect[1]+rect[3]*(street?.31:.36)
+ c.save();c.translate(x,y);c.scale(1,1.56)
+ const radius=mixAt(-.32,1.19,p)*w
+ const grad=c.createRadialGradient(0,0,Math.max(0,radius),0,0,Math.max(.01,radius+.32*w))
+ grad.addColorStop(0,'rgba(0,0,0,'+Math.min(1,p*6)+')');grad.addColorStop(1,'transparent')
+ c.fillStyle=grad;c.fillRect(-w,-h,2*w,2*h);c.restore()
+ c.globalCompositeOperation='source-over'
+ g.drawImage(backdrop,0,0,w,h)
+}
+function drawWord(k,cx,cy,maxWidth,maxHeight,alpha,reveal=1){
+ if(alpha<=0)return
+ const im=art.get(k).img,scale=Math.min(maxWidth*w/im.width,maxHeight*h/im.height)
+ const W=scale*im.width,H=scale*im.height,X=cx*w-W/2,Y=cy*h-H/2
+ g.save();g.globalAlpha=alpha
+ if(reveal<1&&!reduce.matches){
+  // 分行沿着笔锋亮起，透明边与纸上原字保留。
+  const c=transition
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h)
+  c.drawImage(im,X,Y,W,H);c.globalCompositeOperation='destination-in'
+  const rows=k==='witness'?2:1
+  for(let i=0;i<rows;i++){
+    const f=curve(reveal,i*.39,rows===1?1:.61+i*.39),tx=X+W*(f*1.35-.35)
+    const grad=c.createLinearGradient(tx,0,tx+.35*W,0)
+    grad.addColorStop(0,'black');grad.addColorStop(1,'transparent')
+    c.save();c.beginPath();c.rect(0,Math.round(Y+i*H/rows),w,Math.round(Y+(i+1)*H/rows)-Math.round(Y+i*H/rows));c.clip()
+    c.fillStyle=grad;c.fillRect(0,0,w,h);c.restore()
+  }
+  c.globalCompositeOperation='source-over';g.drawImage(backdrop,0,0,w,h)
+ }else g.drawImage(im,X,Y,W,H)
+ g.restore()
+}
+function shot(i,t){
+ const [start,k,z0,z1,ax,ay]=scenes[i],end=scenes[i+1]?.[0]??60
+ const p=curve(t,start,Math.min(end,i===14?44:i===7?18:end))
+ const im=art.get(k).img,z=reduce.matches?1:mixAt(z0,z1,p)
+ let W=Math.max(w,h*im.width/im.height)*z,H=W*im.height/im.width
+ let x=(w-W)*ax,y=(h-H)*ay
+ if(k==='scroll'){W=w*z;H=W*im.height/im.width;x=(w-W)*.5;y=(h-H)*.47}
+ if(k==='ridge'&&i===15){
+  W=Math.max(w,h*.46)*z;H=W*im.height/im.width
+  x=(w-W)/2;y=h*(h<=700?.416:.465)-H*.47
+ }
+ const rect=[x,y,W,H]
+ g.fillStyle='#0b0907';g.fillRect(0,0,w,h)
+ g.drawImage(im,...rect)
+ if(i===7)daylight('now',rect,curve(t,14.35,19))
+ if(i===13)daylight('student',rect,curve(t,36.3,38.85))
+ if(!reduce.matches){
+  if(i===7)glowAt(.25+.55*curve(t,14,18),.39,.4,.45,.155*Math.sin(Math.PI*curve(t,14,19)))
+  if(['river','hill','ridge','trail','scroll'].includes(k)){
+    const shift=curve(t,start,end)
+    const fogY=k==='trail'?.342:k==='scroll'?.504:.36
+    glowAt(-.46+1.96*shift,fogY,.6,.034,.12*Math.sin(shift*Math.PI),'245,230,203')
+  }
+  if(k==='river'||k==='scroll'||k==='trail')glowAt(k==='river'?.44:.52,k==='river'?.49:.32,.26,.027,.115*Math.sin(p*Math.PI))
+  foreground(k,rect,1-p)
+ }
+ if(k==='scroll'){
+  g.globalAlpha=curve(t,43.4,44.4);veil(.254,.159);g.globalAlpha=1
+  if(t>=49.45){
+   const dim=curve(t,49.45,50.18)
+   g.globalAlpha=dim;veil(.717,.816);g.globalAlpha=1
+   state.seals.forEach((j,n)=>{
+    const [rx,ry]=points[j],at=50.06+.55*n
+    if(t<at)return
+    const a=curve(t,at,at+.34),sz=Math.min(w*.121,h*.06)*(reduce.matches?1:1+.36*(1-a))
+    g.save();g.translate(x+W*rx,y+H*ry);g.rotate([-.06,.03,-.04,.025,-.04,.04,-.035][j])
+    g.globalAlpha=a;g.drawImage(art.get('s'+j).img,-sz/2,-sz/2,sz,sz);g.restore()
+   })
+  }
+ }
+ if(i===8){
+  veil(.48,.637)
+  drawWord('witness',.5,.721,.82,.226,curve(t,21,21.48)*(1-curve(t,24.62,25)),curve(t,21,22.92))
+ }
+ if(i===15)veil(h<=700?.41:.46,h<=700?.514:.55)
+}
+const breaks=[0,5,3,4,3,7]
+function paintFilm(t,i){
+ const short=h<=700,still=reduce.matches,start=scenes[i][0]
+ const duration=still?.15:i===15?1.55:i===14?1.04:[2,3,10,11,12].includes(i)?.38:.74
+ const blend=curve(t,start,start+duration)
+ shot(i,t)
+ if(blend<1&&i>0){
+  const c=transition
+  // 先存新景，画旧景，再按同一缓动曲线揭开。无须取屏幕像素。
+  c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='copy';c.drawImage(film,0,0);c.globalCompositeOperation='source-over'
+  // 旧景结尾的题字和今昔画面已完成，不再占用离屏蒙版。
+  shot(i-1,start)
+  g.globalAlpha=blend;g.drawImage(backdrop,0,0,w,h);g.globalAlpha=1
+ }else if(i===0&&blend<1&&fromStory){g.globalAlpha=1-blend;g.drawImage(canvas,0,0,w,h);g.globalAlpha=1}
+ if(t>=44){
+  const u=still?curve(t,56.7,56.9):curve(t,56,57.8)
+  const titleY=mixAt(.119,short?.509:.554,u)
+  const fade=1-.92*Math.sin(Math.PI*u)
+  drawWord('flame',.5,titleY,mixAt(.77,.701,u),.123,curve(t,44,44.52)*fade,curve(t,44,45.9))
+ }
+ const j=speech.findIndex(l=>t>=l.a&&t<l.b),l=speech[j]
+ if(verse.dataset.index!==String(j)){
+   verse.dataset.index=j+''
+   verse.textContent=j>0?l.text.slice(0,breaks[j])+'\n'+l.text.slice(breaks[j]):''
+   if(j===0)film.setAttribute('aria-label',l.text)
+   else film.setAttribute('aria-label',j===5?'薪火相传':'山河为卷')
+ }
+ if(j>0)verse.style.opacity=Math.min(curve(t,l.a,l.a+.43),1-curve(t,l.b-.32,l.b))
+ const sig=$('signature'),footer=$('dedication')
+ sig.hidden=t<50;footer.hidden=t<57.42
+ if(!sig.hidden)sig.style.opacity=curve(t,50.15,51.31)
+ if(!footer.hidden)footer.style.opacity=curve(t,57.42,58.78)
+}
+
+
+let wordsPCM,wordsJob;function loadWords(){if(!wordsJob)wordsJob=mediaBytes('media/5e7ee40b5959acf8dbae2105.pcm').then(b=>wordsPCM=new Int16Array(b)).catch(()=>{wordsJob=null;console.warn('寄语暂未载入')});return wordsJob}
+// 仅一条非循环的寄语轨。拖动、暂停和返回时让上一条短淡出。
+let wordsBuffer=null,spoken=null
+function stopWords(){
+ if(!spoken)return
+ const {src,level}=spoken,now=ctx.currentTime
+ spoken=null
+ level.gain.cancelScheduledValues(now)
+ level.gain.setTargetAtTime(0,now,.004)
+ src.stop(now+.024)
+}
+function syncWords(t,playing){
+ if(!playing||t<20.8||t>=50){stopWords();return}
+ const now=ctx.currentTime
+ if(spoken&&Math.abs(now-spoken.origin-t)<.12)return
+ stopWords()
+ if(!wordsBuffer){
+   if(!wordsPCM){loadWords();return}
+   const bytes=wordsPCM
+   wordsBuffer=ctx.createBuffer(1,bytes.length,24000)
+   const data=wordsBuffer.getChannelData(0)
+   for(let i=0;i<data.length;i++)data[i]=bytes[i]/32768
+ }
+ const src=ctx.createBufferSource(),level=ctx.createGain()
+ src.buffer=wordsBuffer
+ src.connect(level).connect(ctx.destination)
+ level.gain.value=0
+ level.gain.setTargetAtTime(1,now,.004)
+ spoken={src,level,origin:now-t}
+ src.onended=()=>{src.disconnect();level.disconnect();if(spoken?.src===src)spoken=null}
+ src.start(now+Math.max(0,21-t),Math.max(0,t-21))
+}
+
+// 同一首配乐续播。山风与脚步共用短噪声源，但各自独立淡出。
+let wind=null,noise=null,sealPlayed=false
+function haltAir(){
+ if(!wind)return
+ const now=ctx.currentTime
+ wind.g.gain.setTargetAtTime(0,now,.024)
+ wind.src.stop(now+.18);wind=null
+}
+function foleyAt(freq,level,len){
+ if(!noise||quiet||!gain||document.hidden||pausedFilm||overlay)return
+ const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),v=ctx.createGain(),now=ctx.currentTime
+ src.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8
+ src.connect(f).connect(v).connect(gain)
+ v.gain.setValueAtTime(.00001,now);v.gain.linearRampToValueAtTime(level,now+.01)
+ v.gain.exponentialRampToValueAtTime(.00001,now+len)
+ src.start(now,1);src.stop(now+len)
+}
+function audioFilm(t,prior=t){
+ const enabled=page==='ending'&&!quiet&&!document.hidden&&ctx?.state==='running'
+ const playing=enabled&&!pausedFilm&&!overlay&&!drag&&!waiting
+ syncWords(t,playing)
+ const volume=overlay?.19:pausedFilm||drag?.28:t<13?.67:t<21?.68-.5*curve(t,13,19):t<49?.18+.16*curve(t,21,23):.34+.33*curve(t,49,54)
+ if(Math.abs(volume-endingLevel)>.008){endingLevel=volume;score.sync()}
+ $('endVolume').setAttribute('aria-pressed',String(!!(enabled&&(score.playing||wind||spoken))))
+ $('strike').style.display=enabled&&(score.playing||wind||spoken)?'none':''
+ if(!playing||t>=22){haltAir()}
+ if(!playing)return
+ if(!noise){
+  noise=ctx.createBuffer(1,ctx.sampleRate*6,ctx.sampleRate)
+  const x=noise.getChannelData(0)
+  for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1
+ }
+ if(t<22&&!wind){
+  const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),v=ctx.createGain()
+  src.buffer=noise;src.loop=true;f.type='bandpass';f.frequency.value=393;f.Q.value=.81
+  v.gain.value=0;src.connect(f).connect(v).connect(gain);src.start();wind={src,g:v}
+ }
+ if(wind&&(!wind.next||t>=wind.next||t<prior)){
+  const intensity=(.058+.045*curve(t,9,15))*(1-.77*curve(t,17,19))*(1-curve(t,21,22))
+  wind.g.gain.setTargetAtTime(intensity,ctx.currentTime,.19);wind.next=t+.12
+ }
+ if(t-prior>.3)return
+ for(const [s,k] of [[.54,.59],[1.3,.46],[2.11,.31],[11.51,.36],[12.26,.26],[13.12,.17],[14.1,.09]])if(prior<s&&t>=s)foleyAt(164,k,.36)
+ if(!sealPlayed&&state.seals.length&&prior<50.28&&t>=50.28){
+   sealPlayed=true;foleyAt(187,.81,.37);foleyAt(730,.17,.22)
+ }
+}
+
+let state,ids,frameId,lastAt,clockTime=0,pausedFilm=false,drag=null,waiting=false,overlay='',startPoint=null,token=0,fadeTimer,posterToken=0
+const knob=$('filmTime'),play=$('endPlay'),close=$('endClose'),sheet=$('endOverlay')
+function preview(){
+ $('gate').style.setProperty('--ridge','url('+pictures.ridge+')')
+ $('gate').style.setProperty('--witness','url('+pictures.witness+')')
+}
+function progress(){
+ ids=stories.flatMap((_,i)=>book[storyKey(i+1)]?.read===true?[i+1]:[])
+ state=poster.reading(ids)
+ $('footprint').textContent=state.full?'全卷读毕':'阅读足迹'
+ $('totals').innerHTML='已读 <b>'+state.read+'</b> / '+stories.length+' 则<i></i>读完 <b>'+state.seals.length+'</b> / '+chapters.length+' 篇'
+}
+function controls(){
+ endBox.classList.remove('clean');clearTimeout(fadeTimer)
+ $('shuttle').hidden=clockTime>=50
+ const mode=clockTime>=60?'重播':pausedFilm?'播放':'暂停'
+ play.setAttribute('aria-label',mode)
+ const d=mode==='重播'?'M4 9a8 8 0 1 1 1 8M4 3v6h6':pausedFilm?'M6 4v16l13-8z':'M8 5v14m8-14v14'
+ play.innerHTML='<svg viewBox="0 0 24 24"><path stroke-width="2" d="'+d+'"/></svg>'
+ if(!pausedFilm&&!drag&&!overlay&&clockTime<50)fadeTimer=setTimeout(()=>{
+   if(clockTime<50&&!pausedFilm&&!drag&&!overlay)endBox.classList.add('clean')
+ },2350)
+}
+function mirror(){
+ knob.value=clockTime
+ knob.style.setProperty('--now',clockTime/60*100+'%')
+ knob.setAttribute('aria-valuetext',Math.floor(clockTime)+' 秒，共 60 秒')
+ const done=clockTime>=60
+ if($('shuttle').hidden!==(clockTime>=50)||done!==(play.getAttribute('aria-label')==='重播'))controls()
+}
+function indexAt(t){let i=scenes.length-1;while(i&&scenes[i][0]>t)i--;return i}
+function redraw(){
+ if(page!=='ending')return
+ const i=indexAt(clockTime),request=++token
+ const needed=new Set([...resources(i),...resources(i-1)])
+ const busy=Array.from(needed,k=>fetchArt(k)).filter(x=>!x.ok)
+ if(busy.length){
+   waiting=true;audioFilm(clockTime)
+   Promise.all(busy.map(x=>x.ready)).then(()=>{
+    if(request===token){waiting=false;lastAt=performance.now();redraw();schedule()}
+   }).catch(()=>{if(request===token){waiting=false;pausedFilm=true;verse.textContent='画面加载失败，请轻触播放重试';for(const k of needed)if(!art.get(k)?.ok)art.delete(k);controls()}})
+   return
+ }
+ waiting=false
+ for(const k of resources(i+1)){needed.add(k);fetchArt(k).ready.catch(()=>{})}
+ for(const k of art.keys())if(!needed.has(k)&&!k.startsWith('s')&&k!=='flame'&&k!=='witness'){art.delete(k);maskCache.delete(k)}
+ paintFilm(clockTime,i);mirror()
+}
+function schedule(){
+ cancelAnimationFrame(frameId)
+ if(page!=='ending')return
+ audioFilm(clockTime)
+ if(!pausedFilm&&!overlay&&!document.hidden&&!drag&&!waiting&&clockTime<60)frameId=requestAnimationFrame(tickFilm)
+}
+function tickFilm(now){
+ if(page!=='ending'||pausedFilm||document.hidden||drag||overlay||waiting)return
+ const old=clockTime
+ clockTime=Math.min(60,clockTime+Math.min(.2,Math.max(0,(now-lastAt)/1000)));lastAt=now
+ redraw();audioFilm(clockTime,old)
+ if(!waiting&&clockTime<60)frameId=requestAnimationFrame(tickFilm)
+}
+function jump(t){
+ if(page!=='ending'||overlay)return
+ stopWords()
+ clockTime=Math.max(0,Math.min(60,t));lastAt=performance.now()
+ if(clockTime===0)sealPlayed=false
+ redraw();controls();schedule()
+}
+function pause(){
+ if(overlay)return
+ if(clockTime>=60){pausedFilm=false;return jump(0)}
+ pausedFilm=!pausedFilm
+ if(!pausedFilm&&verse.textContent.includes('加载失败')){delete verse.dataset.index;redraw()}
+ lastAt=performance.now();controls();schedule()
+}
+function step(delta){
+ const dest=delta>0?moments.find(t=>t>clockTime+.06):[...moments].reverse().find(t=>t<clockTime-.38)
+ if(dest===undefined){if(delta<0)history.back();return}
+ jump(dest)
+}
+function open(restoring=false){
+ if(page==='ending')return
+ loadWords()
+ if(page==='book'){prelude.stop();show('pages',false);show('controls',false)}
+ fromStory=page==='story'
+ if(fromStory){exit();save();show('answer',false);show('goNext',false)}
+ if(page==='read')dismissRead()
+ cancelAnimationFrame(timer);point=null
+ page='ending';progress(); $('signature').style.opacity='0'
+ if(!restoring)history.pushState({scrollBook:1,screen:'ending'},'')
+ show('gate',false);show('ending',true)
+ for(const node of root.children)if(node!==endBox)node.inert=true
+ endBox.focus();endBox.style.setProperty('--fiber','url('+pictures.fiber+')')
+ $('originalWords').textContent=speech.map(l=>l.text).join('')
+ for(const j of state.seals)fetchArt('s'+j,seals[chapters[j]].src).ready.catch(()=>{})
+ size()
+ if(fromStory)g.drawImage(canvas,0,0,w,h)
+ else endBox.animate([{opacity:0},{opacity:1}],{duration:reduce.matches?130:560,fill:'none'})
+ pausedFilm=false;clockTime=0;overlay='';sealPlayed=false;drag=null
+ sheet.hidden=true;verse.textContent='';delete verse.dataset.index;show('signature',false);show('dedication',false)
+ score.sync();jump(restoring?60:0)
+}
+function leave(){
+ ++token;++posterToken;cancelAnimationFrame(frameId);clearTimeout(fadeTimer);haltAir();stopWords()
+ for(const e of endBox.children)e.inert=false
+ overlay='';drag=null;startPoint=null;sheet.hidden=true;endBox.hidden=true
+ for(const node of root.children)node.inert=false
+ page='cover';show('controls',true);show('front',true);show('pages',false)
+ toCover();score.sync()
+ art.clear();maskCache.clear();transition=backdrop=null
+}
+function restore(s){
+ if(page!=='ending')open(true)
+ if(s.panel)showOverlay(s.panel,true)
+ else if(overlay)hideOverlay()
+}
+async function destination(name){
+ if(name==='share')return showOverlay(name)
+ if(!readyCover)await coverReady()
+ if(page!=='ending'||overlay)return
+ leave()
+ if(name==='chapters')await route(-1)
+ else saveScreen('cover')
+}
+function showOverlay(mode,back=false){
+ if(overlay||page!=='ending')return
+ overlay=mode
+ if(!back)history.pushState({scrollBook:1,screen:'ending',panel:mode},'')
+ schedule()
+ const share=mode==='share',ticket=++posterToken
+ $('overlayTitle').textContent=share?'分享长卷':'资料与制作'
+ $('endShare').hidden=!share;$('credits').hidden=share
+ for(const e of endBox.children)if(e!==sheet)e.inert=true
+ sheet.hidden=false;close.focus()
+ $('credits').scrollTop=0
+ if(!reduce.matches)sheet.animate([{opacity:0,transform:'translateY(4%)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'})
+ if(!share)return
+ const image=$('souvenir'),save=$('savePrint')
+ save.hidden=true;image.hidden=true
+ $('posterTip').textContent='正在绘制纪念海报…'
+ const keys=['paint','name','fiber',...state.seals.map(j=>'s'+j)]
+ Promise.all(keys.map(k=>fetchArt(k).ready)).then(images=>{
+  if(ticket!==posterToken)return
+  const data=Object.fromEntries(keys.map((k,j)=>[k,images[j]]))
+  const result=poster.drawPoster(data,ids)
+  image.alt=result.report
+  image.src=save.href=result.canvas.toDataURL('image/jpeg',.94)
+  image.hidden=save.hidden=false
+  $('posterTip').textContent='可长按图片保存，正式分享链接待发布'
+ }).catch(()=>{if(ticket===posterToken)$('posterTip').textContent='海报加载失败，请返回后重试'})
+}
+function hideOverlay(){
+ const origin=overlay==='share'?endBox.querySelector('[data-view=share]'):$('sources')
+ ++posterToken;sheet.hidden=true;overlay=''
+ for(const e of endBox.children)e.inert=false
+ origin.focus();lastAt=performance.now();controls();schedule()
+}
+$('endBack').onclick=()=>history.back()
+$('endSkip').onclick=()=>jump(60)
+$('sources').onclick=()=>showOverlay('info')
+close.onclick=()=>history.back()
+for(const b of endBox.querySelectorAll('[data-view]'))b.onclick=()=>destination(b.dataset.view)
+play.onclick=()=>{pause();if(!pausedFilm)play.blur()}
+$('endVolume').onclick=()=>{
+ mute(!quiet&&ctx?.state==='running')
+ if(ctx&&!ctx.endingBound){ctx.endingBound=true;listen(ctx,'statechange',()=>{if(page==='ending')audioFilm(clockTime)})}
+ $('endVolume').blur();controls();schedule()
+}
+knob.onpointerdown=e=>{drag={t:clockTime};knob.setPointerCapture(e.pointerId);schedule()}
+knob.oninput=()=>jump(+knob.value)
+knob.onpointerup=()=>{drag=null;knob.blur();lastAt=performance.now();controls();schedule()}
+knob.onpointercancel=()=>{if(drag){const t=drag.t;drag=null;jump(t)}}
+// 刚上滑换页时浏览器可能省掉第一次合成 click，沿用故事页的触摸去重。
+let pressedEnd=null
+endBox.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('button')
+ pressedEnd=e.isPrimary&&e.pointerType==='touch'&&b?{b,x:e.clientX,y:e.clientY,id:e.pointerId}:null
+})
+endBox.addEventListener('pointercancel',()=>{pressedEnd=null})
+endBox.addEventListener('pointerup',e=>{
+ const a=pressedEnd;pressedEnd=null
+ if(!a||a.id!==e.pointerId)return
+ suppressTap=true
+ if(Math.hypot(e.clientX-a.x,e.clientY-a.y)<10&&a.b.contains(document.elementFromPoint(e.clientX,e.clientY)))a.b.click()
+})
+endBox.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||overlay||e.target.closest('button,input,a')){startPoint=null;return}
+ startPoint=[e.clientX,e.clientY]
+})
+endBox.addEventListener('pointercancel',()=>startPoint=null)
+endBox.addEventListener('pointerup',e=>{
+ if(!startPoint||overlay)return
+ const dx=e.clientX-startPoint[0],dy=e.clientY-startPoint[1];startPoint=null
+ if(Math.abs(dy)>46&&Math.abs(dy)>Math.abs(dx)*1.35)step(dy<0?1:-1)
+ else if(Math.hypot(dx,dy)<10)controls()
+})
+listen(document,'keydown',e=>{
+ if(page!=='ending'||e.repeat)return
+ if(e.key==='Escape'){e.preventDefault();history.back();return}
+ if(overlay){
+  if(e.key==='Tab'){
+    e.preventDefault()
+    const save=$('savePrint')
+    if(overlay==='share'&&!save.hidden&&document.activeElement===close)save.focus()
+    else close.focus()
+  }
+  return
+ }
+ if(e.target===knob)return
+ if(e.key==='End')jump(60)
+ else if(e.key==='Home')jump(0)
+ else if(['ArrowRight','ArrowDown','ArrowUp','ArrowLeft'].includes(e.key))step(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)
+ else if(e.code==='Space'&&!e.target.closest('button,a'))pause()
+ else if(e.key==='Tab'){controls();return}
+ else return
+ e.preventDefault()
+})
+let wheelAt=0
+endBox.addEventListener('wheel',e=>{
+ if(overlay||Math.abs(e.deltaY)<24||performance.now()-wheelAt<550)return
+ wheelAt=performance.now();step(Math.sign(e.deltaY))
+})
+listen(document,'visibilitychange',()=>{
+ if(page!=='ending')return
+ lastAt=performance.now();schedule()
+})
+new ResizeObserver(()=>{if(page==='ending'){size();redraw()}}).observe(root)
+return {open,restore,leave,preview,loadWords}
+
+
+})()
+return {scheduleBed,finale,prelude,enter,restore,exit,swipe,mark,decorate,readEnd}
+
+
+})
+
+const windFile='media/011abb75d8c121a7d0a70e32.mp3';mount(6);init();
+</script></body></html>
