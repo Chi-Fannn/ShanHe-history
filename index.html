@@ -2131,7 +2131,8 @@ function startScoreLoop(context, buffer, output, crossfadeSeconds = 2) {
 
 // 共用单一封面、总览、声音上下文与本机进度。切换时保留各审批播放器的闭包。
 let endingLevel=.69,active=-1,strategy,progressBook={}
-const directPreview=false,endingPreview=false,newSeals=new Set(),players=[],jobs=[]
+const endingPreview=location.hostname==='127.0.0.1'&&location.search==='?preview=ending'
+const directPreview=false,newSeals=new Set(),players=[],jobs=[]
 try{progressBook=JSON.parse(localStorage.getItem(key+':reels'))||{}}catch{}
 async function mediaBytes(url,signal){
  const response=await fetch(url,{signal})
@@ -2172,6 +2173,12 @@ function mount(i){
  },opts)
  strategy=p.engine??=p.create(listen)
  p.intro=$('battleIntro')
+ if(endingPreview&&i===6){
+   root.classList.add('endingPreview')
+   strategy.finale.preview()
+   $('gate').querySelector('.kicker').textContent='卷尾致敬'
+   $('go').firstChild.nodeValue='轻触试看'
+ }
 }
 function advanceChapter(){
  const ch=last+1
@@ -3767,7 +3774,15 @@ const scenes=[
  [33,'food',1.06,1.14,.41,.39],[35,'wall',1.095,1.005,.52,.4],
  [40,'scroll',1.56,1,.48,.44],[56,'ridge',1.107,1,.45,.39]
 ]
-const moments=[0,2,4,5.5,7,9,11,13,19,21,25,30,31.5,33,35,37.5,40,44,50,56,60]
+const cues=[[0,0,0.56],[1.9,1,0.4],[3.15,2,0.32],[4.25,3,0.34],[5.5,7,0.48],[9,8],[13,9],[18,10],[19.5,11],[21,12],[23,13],[28,14],[44,15]]
+const moments=[0,1.9,3.15,4.25,5.5,8.15,9,13,18,19.5,21,23,25.5,28,32,38,44,48]
+const filmLength=moments[moments.length-1],trim=12
+// 进度条和手势使用成片秒数。画布仍按各镜原时码取景，保留每一镜完整的运镜幅度。
+function sourceTime(time,cut=indexAt(time)){
+ if(time>=9)return time+trim
+ const [at,i]=cues[cut]
+ return mixAt(scenes[i][0],scenes[i+1][0],(time-at)/(cues[cut+1][0]-at))
+}
 const points=[[.77,.252],[.238,.31],[.81,.405],[.224,.483],[.76,.544],[.288,.641],[.71,.719]]
 function fetchArt(key,url=pictures[key]){
  if(!art.has(key)){
@@ -3780,7 +3795,8 @@ function fetchArt(key,url=pictures[key]){
  }
  return art.get(key)
 }
-function resources(i){
+function resources(cut){
+ const i=cues[cut]?.[1]
  const k=scenes[i]?.[1]
  if(!k)return []
  const keys=[k]
@@ -3970,17 +3986,19 @@ function shot(i,t){
  if(i===15)veil(h<=700?.41:.46,h<=700?.514:.55)
 }
 const breaks=[0,5,3,4,3,7]
-function paintFilm(t,i){
+function paintFilm(time,cut){
+ const [at,i,fade]=cues[cut],t=sourceTime(time,cut)
  const short=h<=700,still=reduce.matches,start=scenes[i][0]
  const duration=still?.15:i===15?1.55:i===14?1.04:[2,3,10,11,12].includes(i)?.38:.74
- const blend=curve(t,start,start+duration)
+ const blend=curve(time,at,at+(still?duration:fade??duration))
  shot(i,t)
  if(blend<1&&i>0){
   const c=transition
   // 先存新景，画旧景，再按同一缓动曲线揭开。无须取屏幕像素。
   c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='copy';c.drawImage(film,0,0);c.globalCompositeOperation='source-over'
   // 旧景结尾的题字和今昔画面已完成，不再占用离屏蒙版。
-  shot(i-1,start)
+  const previous=cues[cut-1][1]
+  shot(previous,scenes[previous+1][0])
   g.globalAlpha=blend;g.drawImage(backdrop,0,0,w,h);g.globalAlpha=1
  }else if(i===0&&blend<1&&fromStory){g.globalAlpha=1-blend;g.drawImage(canvas,0,0,w,h);g.globalAlpha=1}
  if(t>=44){
@@ -4054,10 +4072,11 @@ function foleyAt(freq,level,len){
  v.gain.exponentialRampToValueAtTime(.00001,now+len)
  src.start(now,1);src.stop(now+len)
 }
-function audioFilm(t,prior=t){
+function audioFilm(time,last=time){
+ const t=sourceTime(time),prior=sourceTime(last)
  const enabled=page==='ending'&&!quiet&&!document.hidden&&ctx?.state==='running'
  const playing=enabled&&!pausedFilm&&!overlay&&!drag&&!waiting
- syncWords(t,playing)
+ syncWords(time+trim,playing)
  const volume=overlay?.19:pausedFilm||drag?.28:t<13?.67:t<21?.68-.5*curve(t,13,19):t<49?.18+.16*curve(t,21,23):.34+.33*curve(t,49,54)
  if(Math.abs(volume-endingLevel)>.008){endingLevel=volume;score.sync()}
  $('endVolume').setAttribute('aria-pressed',String(!!(enabled&&(score.playing||wind||spoken))))
@@ -4078,8 +4097,8 @@ function audioFilm(t,prior=t){
   const intensity=(.058+.045*curve(t,9,15))*(1-.77*curve(t,17,19))*(1-curve(t,21,22))
   wind.g.gain.setTargetAtTime(intensity,ctx.currentTime,.19);wind.next=t+.12
  }
- if(t-prior>.3)return
- for(const [s,k] of [[.54,.59],[1.3,.46],[2.11,.31],[11.51,.36],[12.26,.26],[13.12,.17],[14.1,.09]])if(prior<s&&t>=s)foleyAt(164,k,.36)
+ if(time-last>.3)return
+ for(const [s,k] of [[.54,.59],[1.3,.46],[2.06,.31],[4.65,.30],[5.41,.18],[6.17,.09]])if(last<s&&time>=s)foleyAt(164,k,.36)
  if(!sealPlayed&&state.seals.length&&prior<sealContact&&t>=sealContact){
    sealPlayed=true;foleyAt(146,1.02,.43);foleyAt(550,.20,.16)
  }
@@ -4087,6 +4106,7 @@ function audioFilm(t,prior=t){
 
 let state,ids,frameId,lastAt,clockTime=0,pausedFilm=false,drag=null,waiting=false,overlay='',startPoint=null,token=0,fadeTimer,posterToken=0
 const knob=$('filmTime'),play=$('endPlay'),close=$('endClose'),sheet=$('endOverlay')
+knob.max=filmLength
 function preview(){
  $('gate').style.setProperty('--ridge','url('+pictures.ridge+')')
  $('gate').style.setProperty('--witness','url('+pictures.witness+')')
@@ -4099,23 +4119,23 @@ function progress(){
 }
 function controls(){
  endBox.classList.remove('clean');clearTimeout(fadeTimer)
- $('shuttle').hidden=clockTime>=50
- const mode=clockTime>=60?'重播':pausedFilm?'播放':'暂停'
+ $('shuttle').hidden=clockTime>=50-trim
+ const mode=clockTime>=filmLength?'重播':pausedFilm?'播放':'暂停'
  play.setAttribute('aria-label',mode)
  const d=mode==='重播'?'M4 9a8 8 0 1 1 1 8M4 3v6h6':pausedFilm?'M6 4v16l13-8z':'M8 5v14m8-14v14'
  play.innerHTML='<svg viewBox="0 0 24 24"><path stroke-width="2" d="'+d+'"/></svg>'
- if(!pausedFilm&&!drag&&!overlay&&clockTime<50)fadeTimer=setTimeout(()=>{
-   if(clockTime<50&&!pausedFilm&&!drag&&!overlay)endBox.classList.add('clean')
+ if(!pausedFilm&&!drag&&!overlay&&clockTime<50-trim)fadeTimer=setTimeout(()=>{
+   if(clockTime<50-trim&&!pausedFilm&&!drag&&!overlay)endBox.classList.add('clean')
  },2350)
 }
 function mirror(){
  knob.value=clockTime
- knob.style.setProperty('--now',clockTime/60*100+'%')
- knob.setAttribute('aria-valuetext',Math.floor(clockTime)+' 秒，共 60 秒')
- const done=clockTime>=60
- if($('shuttle').hidden!==(clockTime>=50)||done!==(play.getAttribute('aria-label')==='重播'))controls()
+ knob.style.setProperty('--now',clockTime/filmLength*100+'%')
+ knob.setAttribute('aria-valuetext',Math.floor(clockTime)+' 秒，共 '+filmLength+' 秒')
+ const done=clockTime>=filmLength
+ if($('shuttle').hidden!==(clockTime>=50-trim)||done!==(play.getAttribute('aria-label')==='重播'))controls()
 }
-function indexAt(t){let i=scenes.length-1;while(i&&scenes[i][0]>t)i--;return i}
+function indexAt(t){let i=cues.length-1;while(i&&cues[i][0]>t)i--;return i}
 function redraw(){
  if(page!=='ending')return
  const i=indexAt(clockTime),request=++token
@@ -4137,26 +4157,26 @@ function schedule(){
  cancelAnimationFrame(frameId)
  if(page!=='ending')return
  audioFilm(clockTime)
- if(!pausedFilm&&!overlay&&!document.hidden&&!drag&&!waiting&&clockTime<60)frameId=requestAnimationFrame(tickFilm)
+ if(!pausedFilm&&!overlay&&!document.hidden&&!drag&&!waiting&&clockTime<filmLength)frameId=requestAnimationFrame(tickFilm)
 }
 function tickFilm(now){
  if(page!=='ending'||pausedFilm||document.hidden||drag||overlay||waiting)return
  const old=clockTime
- clockTime=Math.min(60,clockTime+Math.min(.2,Math.max(0,(now-lastAt)/1000)));lastAt=now
+ clockTime=Math.min(filmLength,clockTime+Math.min(.2,Math.max(0,(now-lastAt)/1000)));lastAt=now
  redraw();audioFilm(clockTime,old)
- if(!waiting&&clockTime<60)frameId=requestAnimationFrame(tickFilm)
+ if(!waiting&&clockTime<filmLength)frameId=requestAnimationFrame(tickFilm)
 }
 function jump(t){
  if(page!=='ending'||overlay)return
  stopWords()
- clockTime=Math.max(0,Math.min(60,t));lastAt=performance.now()
- if(clockTime<60&&!wordsJob)loadWords()
+ clockTime=Math.max(0,Math.min(filmLength,t));lastAt=performance.now()
+ if(clockTime<filmLength&&!wordsJob)loadWords()
  if(clockTime===0)sealPlayed=false
  redraw();controls();schedule()
 }
 function pause(){
  if(overlay)return
- if(clockTime>=60){pausedFilm=false;return jump(0)}
+ if(clockTime>=filmLength){pausedFilm=false;return jump(0)}
  pausedFilm=!pausedFilm
  if(!pausedFilm&&verse.textContent.includes('加载失败')){delete verse.dataset.index;redraw()}
  lastAt=performance.now();controls();schedule()
@@ -4186,7 +4206,7 @@ function open(restoring=false){
  else endBox.animate([{opacity:0},{opacity:1}],{duration:reduce.matches?130:560,fill:'none'})
  pausedFilm=false;clockTime=0;overlay='';sealPlayed=false;drag=null
  sheet.hidden=true;verse.textContent='';delete verse.dataset.index;show('signature',false);show('dedication',false)
- score.sync();jump(atEnd?60:0)
+ score.sync();jump(atEnd?filmLength:0)
 }
 function leave(){
  ++token;++posterToken;cancelAnimationFrame(frameId);clearTimeout(fadeTimer);haltAir();stopWords()
@@ -4244,7 +4264,7 @@ function hideOverlay(){
  origin.focus();lastAt=performance.now();controls();schedule()
 }
 $('endBack').onclick=()=>history.back()
-$('endSkip').onclick=()=>jump(60)
+$('endSkip').onclick=()=>jump(filmLength)
 $('sources').onclick=()=>showOverlay('info')
 close.onclick=()=>history.back()
 const shareLink='https://chi-fannn.github.io/ShanHe-history/'
@@ -4314,7 +4334,7 @@ listen(document,'keydown',e=>{
   return
  }
  if(e.target===knob)return
- if(e.key==='End')jump(60)
+ if(e.key==='End')jump(filmLength)
  else if(e.key==='Home')jump(0)
  else if(['ArrowRight','ArrowDown','ArrowUp','ArrowLeft'].includes(e.key))step(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)
  else if(e.code==='Space'&&!e.target.closest('button,a'))pause()
