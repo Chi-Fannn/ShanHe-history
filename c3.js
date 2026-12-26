@@ -253,7 +253,7 @@ function draw(){
  if(reel.id==='09'){
   const above=index>=3&&index<=5
   const z=index===7?1.22-.22*p:1.01+.082*p
-  const rect=aim(index===4&&coins?.phase==='after'?'M6':key,z,.24+.58*p,above?.48:.422,index===6?.45:.46)
+  const rect=aim(index===4&&coins?.phase==='after'?'M6':key,z,.24+.58*p,above?.405:.422,index===6?.45:.46)
   if(index===4)$('coinArt').style.opacity=reduced||time>=23.5?1:ramp(time,23,23.5)
   if([0,1,2,7].includes(index)){
    // 贴近地面的近景层，与山脊的运动量不同。交界羽化以保留叶缘。
@@ -356,7 +356,7 @@ function fit(){
   const h=w*1684/934
   plane.style.width=w+'px'
   plane.style.height=h+'px'
-  plane.style.top='-5%'
+  plane.style.top=Math.min(-.05*main.clientHeight,$('caption').offsetTop-26-h*.73)+'px'
 }
 const layout=new ResizeObserver(fit)
 layout.observe(main)

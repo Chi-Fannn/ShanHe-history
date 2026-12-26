@@ -498,7 +498,124 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;strok
 }
 
 </style>
-<link rel="icon" href="data:,"></head>
+<style>
+/* 过渡画层只在封面和总览之间挂载，按钮仍使用原有无障碍节点。 */
+#crossArt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#app.crossing.finished #controls:not(.back),#app.crossing #controls.back{width:100%;height:0;left:0;right:0;transform:none;top:var(--bridgeTop)}
+#app.crossing #controls button:not(#chapterName){width:max(44px,15cqw)}
+#app.crossing #controls #menu svg,#app.crossing #controls #sound svg{visibility:visible;stroke-width:1.15}
+#app.crossing.finished #controls:not(.back) #sound[aria-pressed=false]:after{display:none}
+#app.crossing #controls .menu{display:none}
+#app.crossing #controls .home{display:block}
+#app.crossing #controls.forward .home{display:none}
+#app.crossing #controls.forward .menu{display:block}
+#app.crossing #controls{opacity:var(--bridgeOpacity,1)}
+</style>
+<link rel="icon" href="data:,"><style>
+/* 篇章播放器会替换 #theme。独立保留全卷的两行字幕区，始终以进度条为下沿基准。 */
+#app #strategy #caption {
+  top:auto;
+  bottom:calc(var(--bottom) + clamp(99px,12cqh,118px));
+  --size:clamp(17px,4.8cqw,19px);
+  min-height:calc(3.55 * var(--size));
+  padding:0 var(--pad);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  text-indent:0;
+  font:400 var(--size)/1.72 "Source Han Sans SC","思源黑体",var(--sans);
+  color:var(--iv);
+  letter-spacing:.025em;
+  background:var(--ink);
+  box-shadow:0 45px var(--ink),0 -10px var(--ink),0 -19px 20px 5px var(--ink);
+  user-select:text;
+  -webkit-user-select:text;
+}
+#strategy #caption > span {
+  width:100%;
+  min-width:0;
+  white-space:normal;
+  line-break:strict;
+  word-break:normal;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+/* 对白保留角色名和金色层级，沿用同一字幕区。 */
+#app #strategy #caption.speech {
+  font-size:clamp(18px,4.9cqw,20px);
+  line-height:1.55;
+  gap:3px;
+}
+#app #strategy #caption.speech::before {
+  position:static;
+  line-height:1.35;
+  padding-left:.22em;
+}
+/* 投币时将提示放在篇名下方，留出拖动路径。 */
+#app #strategy #assist {
+  top:calc(var(--top) + 45px);
+  bottom:auto;
+  z-index:2;
+  box-shadow:0 -8px var(--ink),0 10px 18px 5px var(--ink);
+}
+#strategy.upper #shade {
+  background:linear-gradient(var(--ink) calc(var(--top) + 38px),transparent 25% 60%,var(--ink) 88%);
+}
+#strategy[data-scene="Y03"] #shade {
+  background:linear-gradient(var(--ink) calc(var(--top) + 35px),transparent calc(var(--top) + 82px) 65%,var(--ink) 88%);
+}
+/* 横读的释文、按钮和字幕各占一行，避免按钮的暗边覆盖字幕。 */
+#strategy[data-act=trace] #readingTools {
+  bottom:calc(var(--base) + 78px);
+}
+#strategy[data-act=trace] #verse {
+  bottom:calc(var(--base) + 126px);
+}
+
+/* 目录底部与原画中的「从头读」同轴。纸面小于触摸区，保留按钮间的空隙。 */
+#hotspots .catalogTribute{
+ width:38%;height:6%;min-height:min(44px,8%);padding:0;isolation:isolate;
+ font:700 clamp(15px,min(4.75cqw,2.6cqh),21px) var(--serif);
+ white-space:nowrap;letter-spacing:.08em;color:#fff3d6;
+ text-shadow:0 1px 2px #4d130f;
+}
+#hotspots .catalogTribute::before{
+ content:"";position:absolute;inset:0 3%;height:min(4.68cqh,8.8cqw);margin:auto 0;z-index:-1;
+ background:linear-gradient(#bf4932,#9c2e20),var(--paper) center/100% 100%;
+ background-blend-mode:multiply;
+ -webkit-mask:var(--paper) center/100% 100%;mask:var(--paper) center/100% 100%;
+ box-shadow:inset 0 -2px 6px #4d130f55;
+ filter:url(#deckle);
+}
+#hotspots .catalogTribute::after{content:"→";margin-left:.15em;font:1.17em/1 var(--sans)}
+#hotspots .catalogTribute:active{filter:brightness(.85)}
+/* 第七篇保留明确的卷尾入口。所有篇封滑动都只翻篇。 */
+#hotspots .tribute{
+ width:min(76cqw,240px);height:44px;min-height:0;gap:14px;white-space:nowrap;
+ color:#e8c482;letter-spacing:.16em;
+ font:600 clamp(15px,4.15cqw,19px) var(--serif);
+}
+#hotspots .tribute::before,#hotspots .tribute::after{
+ content:"";width:9cqw;height:1px;
+ background:linear-gradient(90deg,transparent,#bd8f52);
+}
+#hotspots .tribute::after{transform:rotate(180deg)}
+#printActions{
+ width:min(100%,354px);display:grid;grid-template-columns:1fr 1fr;
+ align-items:stretch;gap:4cqw;
+}
+#printActions #savePrint,#printActions #copyPrint{
+ width:100%;font-size:clamp(15px,4.2cqw,19px);letter-spacing:.1em;
+}
+#printActions #copyPrint:before{filter:brightness(.8)}
+#endShare #posterTip{
+ text-align:center;overflow-wrap:anywhere;user-select:text;
+ -webkit-user-select:text;-webkit-touch-callout:default;
+}
+
+</style></head>
 <body>
 <main id="app" tabindex="-1">
 <section id="front" class="scene" aria-label="山河为卷">
@@ -616,7 +733,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;strok
    <h3>画面与声音</h3><p>七篇原画与今日街巷为情境演绎。故事出处见各则历史手记。</p>
    <p>配乐　Heart of Courage<br>Two Steps From Hell</p><p>本版供内部审阅，寄语配音与制作名单待补，素材公开使用范围待核。</p>
   </article>
-  <div id="endShare" hidden><img id="souvenir" alt="长卷纪念海报"><a id="savePrint" download="山河为卷_纪念海报.jpg" class="paper">保存海报</a><small id="posterTip">可长按图片保存，正式分享链接待发布</small></div>
+  <div id="endShare" hidden><img id="souvenir" alt="长卷纪念海报"><div id="printActions" hidden><a id="savePrint" download="山河为卷_纪念海报.jpg" class="paper">保存海报</a><button id="copyPrint" class="paper">复制链接</button></div><small id="posterTip" role="status"></small></div>
  </div>
 </section>
 </main>
@@ -627,7 +744,7 @@ const chapters=['战略运筹','浴血奋战','纪律如铁','民族团结','革
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let page='load',last=-1,started=0,timer=0,moveId=0,ctx=null,gain=null,quiet=true,elapsed=0,readyCover=false,readId=0,held=0,cursor=null;
 const key='mountains:scroll:1';
-try{const s=JSON.parse(localStorage.getItem(key));if(s&&Number.isInteger(s.ch)&&s.ch>=0&&s.ch<7&&(!s.id||Number.isInteger(s.id)&&s.id>=bounds[s.ch]&&s.id<bounds[s.ch+1]))cursor=s}catch{}
+try{const s=JSON.parse(localStorage.getItem(key));if(s&&Number.isInteger(s.ch)&&s.ch>=0&&s.ch<7&&(Number.isInteger(s.id)&&s.id>=bounds[s.ch]&&s.id<bounds[s.ch+1]))cursor=s}catch{}
 function remember(id=0,scroll=0){
  if(last<0)return;cursor={ch:last,id,scroll};
  try{localStorage.setItem(key,JSON.stringify(cursor))}catch{}
@@ -968,7 +1085,7 @@ function paint(t){
 function finish(){
  page='cover';elapsed=openingSeconds;paint(elapsed);fitEdges();
  show('resume',!!cursor);show('advance',!cursor);
- if(cursor)$('continue').setAttribute('aria-label','继续阅读 · '+(cursor.id?stories[cursor.id-1].name:chapters[cursor.ch]));
+ if(cursor)$('continue').setAttribute('aria-label','继续阅读 · '+(stories[cursor.id-1].name));
 }
 function loop(now){
  if(page!=='play'||document.hidden)return;
@@ -1178,6 +1295,7 @@ function bindSpots(ch){
    // 极短屏围绕中行对称扩展按区，原画位置仍用于转场。
    button.style.top='calc('+y+'% + '+(i-3)+' * max(0px,min(44px,7.8%) - 7.08%))'
   });
+  bindCatalogTribute();
   hit('从头读',49.4,91.9,()=>route(0),'begin');
   return
  }
@@ -1187,6 +1305,9 @@ function bindSpots(ch){
   hit(stories[n-1].name,50,y,()=>read(n),'row').style.height=step+'%'
  });
  if(ch+1<chapters.length)hit('下一篇 · '+chapters[ch+1],50,95,()=>route(ch+1),'next')
+ else tributeButton('卷尾致敬',50,95,'tribute',()=>{
+   if(page==='book'&&!flight&&target===last&&last===chapters.length-1)strategy.finale.open()
+ })
 }
 function makeSheet(ch,img){
  const sheet=document.createElement('div'),frame=document.createElement('div');
@@ -1275,7 +1396,366 @@ function transition(sheet,ch){
  });
  return state.done
 }
+// 山河为卷 → 山河长卷。以红旗在两幅画中的位置为镜头锚点。
+const acrossMs=1750,backMs=1320;
+let crossing=null;
+const mix=(a,b,t)=>a+(b-a)*t;
+function planRange(map){
+ const art=$('mast');
+ const cw=941,ch=1672;
+ function soften(c,x0,x1){
+  const m=c.createLinearGradient(x0,0,x1,0);
+  m.addColorStop(0,'transparent');m.addColorStop(1,'black');
+  c.globalCompositeOperation='destination-in';c.fillStyle=m;c.fillRect(0,0,c.canvas.width,c.canvas.height);
+  c.globalCompositeOperation='source-over'
+ }
+ const first=layer(W+240,680,c=>{
+  c.save();c.translate(240,0);c.scale(-1,1);c.drawImage(art,0,0);c.restore();
+  c.save();c.translate(240,0);c.drawImage(art,0,0);
+  // 去掉上沿烙在封面上的两个控件。转场中由原来的按钮接替。
+  for(const x of [65,786]){
+   const sign=x<400?1:-1;
+   c.drawImage(art,x-37+sign*87,47,74,91,x-37,47,74,91)
+  }
+  c.restore();c.save();c.translate(240,0);c.scale(-1,1);c.drawImage(art,115,47,74,91,28,47,74,91);c.restore();
+  shade(c,428,646,[[0,1],[1,0]]);soften(c,0,232);
+ });
+ const line=layer(W,574,c=>{
+  c.drawImage(art,0,-414);
+  // 斜坡遮罩跟随队列脚下的边线，留出旗杆高度。
+  const matte=c.createLinearGradient(0,38,-28,177);
+  matte.addColorStop(0,'transparent');matte.addColorStop(1,'black');
+  c.globalCompositeOperation='destination-in';c.fillStyle=matte;
+  c.fillRect(0,0,W,574);
+  shade(c,392,467,[[0,1],[1,0]]);
+  c.save();c.beginPath();c.moveTo(644,352);c.lineTo(W,362);
+  c.lineTo(W,535);c.lineTo(644,451);c.clip();c.drawImage(art,0,-414);c.restore();soften(c,0,29)
+ });
+ // 画卷展开后原山脊左侧进入取景框。用原空山同一侧的坡面延续轮廓。
+ const crest=layer(W+470,690,c=>{
+  const img=$('empty'),wide=W*1.14,hh=wide*img.naturalHeight/img.naturalWidth;
+  c.save();c.translate(470,0);
+  c.drawImage(img,-.07*W,-414,wide,hh);
+  c.translate(0,297);c.transform(-1,-.422,0,1,0,0);c.translate(0,-297);
+  c.drawImage(img,750*.07/1.14,0,750*.79,1352,0,-414,wide*.79,hh);
+  c.restore();
+  const s=c.createLinearGradient(0,-28,-25,118);
+  s.addColorStop(0,'transparent');s.addColorStop(1,'black');
+  c.globalCompositeOperation='destination-in';c.fillStyle=s;c.fillRect(0,0,1322,690);
+  shade(c,410,648,[[0,1],[1,0]]);
+  c.drawImage(line,470,0);
+  soften(c,0,389)
+ });
+ const letters=layer(W,986,c=>{
+  c.drawImage(art,0,-860);
+  shade(c,0,29,[[0,0],[1,1]])
+ });
+ const earth=layer(W+1090,1860,c=>{
+  c.fillStyle='#0e0f0d';c.fillRect(0,0,W+1090,1860);
+  const img=$('empty');
+  c.drawImage(img,766,-530,W*1.14,W*1.14*img.naturalHeight/img.naturalWidth);
+  c.save();c.translate(766,0);c.scale(-1,1);c.drawImage(img,0,-530,W*1.14,W*1.14*img.naturalHeight/img.naturalWidth);c.restore();
+  const m=c.createLinearGradient(0,0,-17,78);m.addColorStop(0,'transparent');m.addColorStop(1,'black');
+  c.globalCompositeOperation='destination-in';c.fillStyle=m;c.fillRect(0,0,1942,1860);
+  soften(c,0,331)
+ });
+ // 借用同一画幅的相邻暗部留出题签位置。每行文字仍从审定原图直接显现。
+ const base=surface(cw,ch);
+ base.drawImage(map,0,0);
+ const patches=[];
+ function reserve(x,y,w,h,sy,sh,pad){
+  const c=surface(w,h);
+  if(!patches.length){
+   // 使用同一空镜的暗云托住题字区域，留出发亮的云边。
+   c.drawImage($('empty'),80,0,565,162,0,0,w,h);
+   c.fillStyle='rgba(23,18,9,.24)';c.fillRect(0,0,w,h)
+  }else c.drawImage(map,x,sy,w,sh,0,0,w,h);
+  const m=c.createLinearGradient(0,0,w,0);
+  m.addColorStop(0,'transparent');m.addColorStop(pad/w,'black');
+  m.addColorStop(1-pad/w,'black');m.addColorStop(1,'transparent');
+  c.globalCompositeOperation='destination-in';c.fillStyle=m;c.fillRect(0,0,w,h);
+  shade(c,0,h,[[0,0],[pad/h,1],[1-pad/h,1],[1,0]]);
+  if(!patches.length){
+   // 仅遮住题字和它的柔边。云隙、亮边与天然笔触留在原位置。
+   const mask=surface(w,h);
+   mask.drawImage(map,x,y,w,h,0,0,w,h);
+   const field=mask.getImageData(0,0,w,h),d=field.data;
+   for(let k=0;k<w*h;k++){
+    const col=k%w+x,row=Math.floor(k/w)+y;
+    const bottom=col<310?189:col<472?218:col<552?188:col<620?210:196;
+    d[4*k+3]=col>=254&&col<712&&row<bottom&&row>65?255*ramp(d[4*k],78,121):0
+   }
+   mask.putImageData(field,0,0);
+   const soft=surface(w,h);
+   soft.filter='blur(12px)';
+   soft.beginPath();
+   soft.moveTo(243-x,102);soft.lineTo(633-x,63);soft.lineTo(733-x,143);
+   soft.lineTo(657-x,189);soft.lineTo(517-x,163);soft.lineTo(350-x,211);soft.lineTo(233-x,166);
+   soft.fill();soft.drawImage(mask.canvas,0,0);
+   soft.filter='none';soft.drawImage(mask.canvas,0,0);
+   c.globalCompositeOperation='destination-in';c.drawImage(soft.canvas,0,0);
+   c.globalCompositeOperation='source-over'
+  }
+  base.drawImage(c.canvas,x,y);
+  patches.push({x,y,w,h})
+ }
+ reserve(161,0,624,251,0,68,40);
+ for(const [,y] of labels)reserve(63,Math.round(y*ch/100)-43,330,86,Math.round(y*ch/100)+30,53,16);
+ reserve(254,1469,421,135,1587,85,22);
+ const emptyMap=base.canvas;
+ const ground=layer(cw,840,c=>{
+  c.drawImage(emptyMap,0,-832);
+  shade(c,159,449,[[0,0],[.54,.86],[1,1]])
+ });
+ const cliff=layer(490,1320,c=>{
+  c.drawImage(emptyMap,0,0);
+  const m=c.createLinearGradient(350,0,481,0);
+  m.addColorStop(0,'black');m.addColorStop(1,'transparent');
+  c.globalCompositeOperation='destination-in';c.fillStyle=m;c.fillRect(0,0,490,1320);
+  shade(c,0,1320,[[0,0],[.41,0],[.63,1],[.87,1],[1,0]])
+ });
+ const rim=layer(cw,76,c=>{
+  c.translate(0,76);c.scale(1,-1);c.drawImage(emptyMap,0,0);
+  c.resetTransform();shade(c,0,76,[[0,0],[1,1]])
+ });
+ const foot=layer(cw,81,c=>{
+  c.translate(0,81);c.scale(1,-1);c.drawImage(emptyMap,0,1591,cw,81,0,0,cw,81);c.resetTransform();shade(c,0,81,[[0,1],[1,0]])
+ });
+ const atlas=layer(cw,920,c=>{
+  c.drawImage(emptyMap,0,0);shade(c,765,844,[[0,1],[1,0]])
+ });
+ // 只取原画中江湾的亮部，光线随镜头下移，不覆盖村庄与行军队列。
+ const river=surface(430,426);
+ river.drawImage(map,511,390,430,426,0,0,430,426);
+ const gold=river.getImageData(0,0,430,426);
+ for(let i=0;i<gold.data.length;i+=4){
+  const r=gold.data[i],l=gold.data[i+1],b=gold.data[i+2];
+  gold.data[i+3]=Math.round(248*ramp(r,160,236)*ramp(l,90,166)*ramp(r-b,39,111))
+ }
+ river.putImageData(gold,0,0);
+ const gleam=surface(430,426);
+ const {air,glow}=planes||{air:makeAir()};
+ return {map,river,gleam,rim,foot,first,crest,earth,letters,emptyMap,ground,cliff,atlas,patches,air,glow}
+}
+function measureRange(s){
+ const w=root.clientWidth,h=root.clientHeight;
+ const density=Math.min(2.5,Math.max(1.5,devicePixelRatio),1050/w);
+ const canvas=s.canvas;
+ if(canvas){canvas.width=Math.round(w*density);canvas.height=Math.round(h*density)}
+ // 与网页中封面和总览的 CSS 画幅同步，包括短屏裁去天空的情况。
+ const short=w/h>=.47&&w/h<=.6;
+ const unit=short?w/852:Math.min(w/852,h/1846),fit=Math.min(w*1.06/941,h/1672);
+ const srcX=(w-W*unit)/2,srcY=short?h-H*unit:(h-H*unit)/2;
+ const left=(w-941*fit)/2,top=(h-1672*fit)/2;
+ const safe=parseFloat(getComputedStyle(root).getPropertyValue('--safe-top'))||0;
+ s.box={w,h,unit,fit,srcX,srcY,left,top,short,
+  fromBar:short?Math.max(24,safe+22):srcY+90*unit,toBar:Math.max(safe+Math.max(22,w*.06),top+1672*fit*.052)};
+}
+function paintRange(s,p,seconds){
+ if(s.box.w!==root.clientWidth||s.box.h!==root.clientHeight)measureRange(s);
+ const {w,h,unit,fit,srcX,srcY,left,top,fromBar,toBar}=s.box;
+ const camera=ease(p,.015,.81);
+ const bar=$('controls');
+ bar.style.setProperty('--bridgeTop',mix(fromBar,toBar,camera)+'px');
+ bar.style.setProperty('--bridgeOpacity',s.canvas?ramp(p,.035,.138):1);
+ bar.classList.toggle('forward',!s.goal);
+ // 顶层始终是可操作的真实返回键。转场首尾交还原有 DOM，含安全区、静音及回访入口。
+ if(!s.canvas){
+  pages.style.opacity=ramp(p,0,1);return
+ }
+ const {map,river,gleam,rim,foot,first,crest,earth,letters,emptyMap,ground,cliff,atlas,patches,air,glow}=s.layers;
+ const c=s.c,canvas=s.canvas;
+ const alpha=ramp(p,0,.058)*(1-ramp(p,.946,1));
+ canvas.style.opacity=alpha;
+ if((p>=.5)!==s.overMap){
+  s.overMap=p>=.5;show('pages',s.overMap);show('front',!s.overMap)
+ }
+ c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';
+ const paper=c.createLinearGradient(0,0,0,h);paper.addColorStop(0,'#1b1c19');paper.addColorStop(1,'#141411');
+ c.fillStyle=paper;c.fillRect(0,0,w,h);
+ function draw(pic,a,...args){
+  if(a<=0)return;
+  c.globalAlpha=clamp(a);c.drawImage(pic,...args);c.globalAlpha=1
+ }
+ function cloud(pic,x,y,dx,dy,a,angle){
+  c.save();c.translate(x,y);c.rotate(angle);draw(pic,a,-dx/2,-dy/2,dx,dy);c.restore()
+ }
+ const wind=seconds*.055;
+ const pull=ease(p,.075,.676),sky=ease(p,.054,.645);
+ const sunX=mix(srcX+279*unit,left+687*fit,sky);
+ const sunY=mix(srcY+355*unit,top+271*fit,sky)-h*.028*Math.sin(Math.PI*sky);
+ // 远景向画面右侧的光源归位。较近的山壁和松树稍后停下。
+ const zoom=fit*(1+1.72*(1-sky));
+ const mapX=sunX-687*zoom,mapY=sunY-271*zoom;
+ const light=ramp(p,.075,.34)*(1-ramp(p,.48,.76));
+ c.save();c.translate(mapX,mapY);c.scale(zoom,zoom);
+ draw(rim,1,0,-75);draw(atlas,1,0,0);
+ c.restore();
+ // 远山、江面与旧天光同在一个光轴上交接。
+ const oldSkyScale=unit*(1-.165*sky);
+ const oldSkyX=sunX-279*oldSkyScale,oldSkyY=sunY-355*oldSkyScale;
+ const high=1-ramp(p,.075,.448);
+ if(high>0){
+  c.save();c.translate(oldSkyX,oldSkyY);c.scale(oldSkyScale,oldSkyScale);
+  draw(first,high,-240,0);
+  c.restore()
+ }
+ const breath=ramp(p,.05,.296)*(1-ramp(p,.31,.645));
+ c.save();c.globalCompositeOperation='screen';
+ if(glow)draw(glow,.58*breath,sunX-w*.6,sunY-w*.38,w*1.2,w*.76);
+ c.translate(sunX,sunY);c.rotate(-.17*light);
+ draw(air.rays,.54*light,-.97*w,-.125*w,1.88*w,1.31*w);
+ c.restore();
+ // 红旗和坡面整体运动，不对人物做变形。两幅画的杆顶、坡度在交接处对位。
+ const x=mix(srcX+104*unit,left+535*fit,pull);
+ const y=mix(srcY+608*unit,top+845*fit,pull)+h*.022*Math.sin(Math.PI*pull);
+ const scale=mix(unit,.627*fit,pull);
+ const baseFade=1-ramp(p,.385,.642);
+ const hand=ramp(p,.592,.664);
+ c.save();c.translate(x,y);c.rotate(.046*pull);c.scale(scale,scale);c.translate(-104,-608);
+ draw(earth,baseFade,-826,530);
+ c.restore();
+ // 目录下方山村和近松在拉远中打开。
+ const land=ramp(p,.135,.59),tree=1-ease(p,.155,.572);
+ const gx=left-w*.1*tree,gy=top+832*fit+h*.24*tree;
+ draw(ground,land,gx,gy,941*fit*(1+.16*tree),840*fit*(1+.16*tree));
+ draw(foot,land,gx,gy+839*fit*(1+.16*tree),941*fit*(1+.16*tree),81*fit);
+ const full=ramp(p,.551,.656);
+ draw(emptyMap,full,left,top,941*fit,1672*fit);
+ const haze=ramp(p,.07,.315)*(1-ramp(p,.515,.72));
+ cloud(air.far,w*(.52+wind),y+.087*h,1.85*w,.36*h,.98*haze,.19);
+ c.save();c.translate(x,y);c.rotate(.046*pull);c.scale(scale,scale);c.translate(-104,-608);
+ draw(crest,1-hand,-470,414);
+ c.restore();
+ const cliffShift=1-ease(p,.025,.688);
+ draw(cliff,ramp(p,.07,.455),left-w*cliffShift*.55,top-h*.174*cliffShift,490*fit*(1+.47*cliffShift),1320*fit*(1+.29*cliffShift));
+ const glimmer=ramp(p,.32,.62)*(1-ramp(p,.655,.86));
+ if(glimmer>0){
+  const z=mix(-80,580,ramp(p,.34,.844));
+  const gold=gleam.createLinearGradient(0,z-158,0,z+140);
+  gold.addColorStop(0,'transparent');gold.addColorStop(.56,'#ffdc87');gold.addColorStop(1,'transparent');
+  gleam.globalCompositeOperation='copy';gleam.drawImage(river.canvas,0,0);
+  gleam.globalCompositeOperation='destination-in';gleam.fillStyle=gold;gleam.fillRect(0,0,430,426);
+  c.globalCompositeOperation='screen';
+  draw(gleam.canvas,.72*glimmer,mapX+511*zoom,mapY+390*zoom,430*zoom,426*zoom);
+  c.globalCompositeOperation='source-over'
+ }
+ const lifted=ramp(p,.04,.253);
+ draw(letters,1-ramp(p,0,.209),srcX,srcY+860*unit+lifted*.065*h,W*unit,986*unit);
+ cloud(air.near,w*(.12+.82*camera+wind),y+.132*h-.013*h*camera,2.09*w,.285*h,.51*haze,.218);
+ // 借谷中反照过渡两列人影。雾的风向与手势方向无关。
+ const glint=ramp(p,.39,.615)*(1-ramp(p,.62,.787));
+ cloud(air.far,w*(.64+wind),y+.071*h,w*1.45,.167*h,.55*glint,.25);
+ if(p>.48){
+  c.save();c.translate(left,top);c.scale(fit,fit);
+  for(let j=0;j<patches.length;j++){
+   const {x,y,w:pw,h:ph}=patches[j];
+   const start=j===0 ? .555 : j===8 ? .837 : .587+(j-1)*.04;
+   const v=ramp(p,start,start+(j===0 ? .176 : .144));
+   if(!v)continue;
+   draw(map,v,x,y,pw,ph,x,y+(j===0 ? -5 : 9)*(1-v),pw,ph)
+  }
+  c.restore()
+ }
+}
+
+// 沿同一镜头双向播放。只把目标写进历史，返回中途再上滑可接回当前进度。
+function steer(forward){
+ if(!crossing||Number(forward)===crossing.goal)return;
+ if(!forward&&history.state?.screen==='index'){
+   if(history.state.parent==='cover')return history.back();
+   saveScreen('cover')
+ }
+ travelTo(Number(forward),false)
+}
+function land(s,end){
+ if(crossing!==s)return;
+ crossing=null;cancelAnimationFrame(s.timer);
+ s.canvas?.remove();s.layers=null;
+ root.classList.remove('crossing');
+ const bar=$('controls');
+ bar.classList.remove('forward');
+ bar.style.removeProperty('--bridgeTop');bar.style.removeProperty('--bridgeOpacity');
+ $('front').inert=pages.inert=false;
+ pages.style.opacity='';
+ last=target=-1;
+ if(end){
+  page='index';show('front',false);show('pages',true);bindSpots(-1);strategy.mark(-1);frameMode()
+ }else{
+  show('pages',false);pages.style.animation='';toCover()
+ }
+ if(s.resolve)s.resolve(end===s.start?false:true)
+}
+function tickRange(s,now){
+ if(s!==crossing)return;
+ const dt=s.previous?Math.min(56,Math.max(0,now-s.previous)):0;
+ s.previous=now;
+ if(!document.hidden){
+  s.seconds+=dt*.001;
+  const speed=(s.goal?1:-1)/(s.canvas?(s.goal?acrossMs:backMs):155);
+  if(s.velocity*speed<0)s.velocity=0;
+  s.velocity=mix(s.velocity,speed,Math.min(1,dt/42));
+  s.p=reduce.matches&&s.canvas?s.goal:clamp(s.p+s.velocity*dt);
+  if(s.p===s.goal){land(s,s.goal);return}
+  paintRange(s,s.p,s.seconds)
+ }
+ s.timer=requestAnimationFrame(t=>tickRange(s,t))
+}
+function travelTo(goal,restoring=false){
+ if(crossing){
+  const s=crossing;
+  if(goal!==s.goal){
+   s.goal=goal;
+   if(goal&&!restoring&&history.state?.screen!=='index')saveScreen('index');
+  }
+  return s.done
+ }
+ const start=Number(page==='index');
+ if(start===goal)return Promise.resolve(false);
+ const s={start,goal,p:start,seconds:0,previous:0,velocity:0,timer:0,overMap:!!start};
+ s.done=new Promise(r=>s.resolve=r);crossing=s;
+ ++moveId;
+ $('chapterName').textContent='';
+ if(goal&&!restoring)saveScreen('index');
+ preload(assets.catalog).then(img=>{
+  if(crossing!==s)return;
+  if(s.goal===start){land(s,start);return}
+  if(!start){
+   const sheet=makeSheet(-1,img);pages.replaceChildren(sheet);
+   img.id='navArt';sheet.firstElementChild.append(spots);
+  }
+  // 在封面仍显示时完成解码和分层。目录未就绪不撤掉原画。
+  if(!reduce.matches){
+   try{
+    const cv=document.createElement('canvas');
+    cv.id='crossArt';cv.setAttribute('aria-hidden','true');
+    s.c=cv.getContext('2d',{alpha:false});
+    if(s.c){s.layers=planRange(img);s.canvas=cv;root.append(cv)}
+   }catch{ s.canvas=null }
+  }
+  measureRange(s);
+  if(start){show('front',true);finish();page='index';fitEdges()}
+  pages.style.animation='none';
+  $('front').inert=pages.inert=true;
+  root.classList.add('crossing');
+  if(!s.canvas){show('front',true);show('pages',true)}
+  paintRange(s,start,0);rustle();
+  tickRange(s,performance.now())
+ }).catch(()=>{
+  if(crossing!==s)return;
+  land(s,start);
+  if(!start&&history.state?.screen==='index')history.back();
+  $('chapterName').textContent='加载失败，点此重试';
+  $('chapterName').onclick=()=>travelTo(goal)
+ });
+ return s.done
+}
+
 async function route(ch=-1,restoring=false){strategy.prelude.stop();
+ if(crossing)return ch===-1?travelTo(1,restoring):false;
+ if(ch===-1&&page==='play'){cancelAnimationFrame(timer);finish()}
+ if(ch===-1&&page==='cover')return travelTo(1,restoring);
  if(!['cover','play','index','book'].includes(page)||ch< -1||ch>=chapters.length)return false;
  const inPages=page==='book'||page==='index';
  if(flight&&!flight.reverse&&target===ch)return false;
@@ -1300,7 +1780,7 @@ async function route(ch=-1,restoring=false){strategy.prelude.stop();
  sheet.classList.remove('incoming');sheet.removeAttribute('aria-hidden');
  pages.replaceChildren(sheet);img.id='navArt';sheet.firstElementChild.append(spots);
  show('front',false);show('pages',true);
- if(ch>=0&&!restoring)remember();
+
  if(!restoring)saveScreen(page,inPages&&history.state?.screen==='book');
  bindSpots(ch);
  strategy.mark(ch);
@@ -1347,6 +1827,11 @@ async function restore(state){strategy.prelude.stop();
  if(token!==restoreId)return;
  if(page==='read')dismissRead();
  const screen=state?.screen||'gate';
+ if(crossing){
+  if(screen==='cover'||screen==='index')return travelTo(screen==='index'?1:0,true);
+  land(crossing,crossing.start)
+ }
+ if(page==='index'&&screen==='cover')return travelTo(0,true);
  if(screen==='ending'){if(page==='story'&&active!==6)strategy.exit();mount(6);return strategy.finale.restore(state)}
  if(page==='ending')strategy.finale.leave()
 
@@ -1370,7 +1855,11 @@ async function restore(state){strategy.prelude.stop();
 window.addEventListener('popstate',event=>restore(event.state));
 $('reading').onscroll=()=>{if(page==='read'){remember(readId,$('reading').scrollTop);strategy.readEnd(false)}};
 $('menu').onclick=()=>{
+ if(crossing)return steer(!crossing.goal);
  if(page==='index'&&(flight||target!==-1))return route();
+ if(page==='index'&&history.state?.parent!=='cover'){
+  saveScreen('cover');return travelTo(0,true)
+ }
  if(page==='index'||(page==='book'&&history.state?.parent==='index')){
   if(history.state?.screen===page){history.back();return}
   if(page==='index'){toCover();return}
@@ -1380,8 +1869,9 @@ $('menu').onclick=()=>{
 $('advance').onclick=$('restart').onclick=()=>route();
 $('continue').onclick=async()=>{const prev=cursor;if(prev&&await route(prev.ch)&&prev.id)read(prev.id,prev.scroll)};
 function swipe(forward){
+ if(crossing)return steer(forward);
  if(page==='story')return strategy.swipe(forward);
- if(page==='book'&&forward&&!flight&&target===last)return last===6?strategy.finale.open():read(bounds[last]);
+ 
  if(page==='play'||page==='cover'){if(forward)route()}
  else if(page==='index'){if(!forward)$('menu').click()}
  else if(page==='book'&&target>=0){
@@ -1393,7 +1883,7 @@ let point=null,lastSlide=-1e4,suppressTap=false;
 root.addEventListener('pointerdown',e=>{
  if(!e.isPrimary){point=null;suppressTap=true;return}
  suppressTap=false;
- if(page!=='ending'&&page!=='read'&&page!=='story')point=[e.clientX,e.clientY,e.pointerId,e.target.closest('#hotspots button,#controls button,#resume button,#advance')]
+ if(page!=='ending'&&page!=='read'&&page!=='story')point=[e.clientX,e.clientY,e.pointerId,e.target.closest('#hotspots button,#controls button,#resume button,#advance,[id$=Intro] button')]
 });
 root.addEventListener('pointermove',e=>{
  if(point&&point[2]===e.pointerId&&Math.hypot(e.clientX-point[0],e.clientY-point[1])>10)suppressTap=true
@@ -1415,6 +1905,7 @@ root.addEventListener('wheel',e=>{if(page!=='story'&&page!=='read'&&Math.abs(e.d
 document.addEventListener('keydown',e=>{
  if(e.repeat||page==='story'||page==='ending')return;
  if(e.key==='Escape'){
+ if(crossing)return steer(false);
  if(page==='read')closeRead();else if(page==='index'||page==='book')$('menu').click();else if(page==='play')finish()
  }else if(page==='read'){
  if(e.key==='Tab'){
@@ -1424,6 +1915,7 @@ document.addEventListener('keydown',e=>{
  }else if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){e.preventDefault();swipe(e.key.endsWith('Down'))}
 });
 document.addEventListener('visibilitychange',()=>{
+ if(crossing)crossing.previous=0;
  cancelAnimationFrame(timer);
  if(document.hidden){held=performance.now();if(ctx)ctx.suspend().catch(()=>{})}
  else{if(held&&page==='play')started+=performance.now()-held;held=0;if(ctx&&!quiet)ctx.resume().catch(()=>{});loop(performance.now())}
@@ -1435,7 +1927,7 @@ function shapeMusic(buffer){
   if(Math.abs(buffer.duration-117.395)>.15)throw Error('请核对配乐版本')
   const points=[[0,0],[.24,.32],[10,.32],[16,.275],[26,.31],[32,.30],
     [39,.25],[46,.237],[56,.222],[66,.20],[70,.145],[77,.14],[98,.14],
-    [100,.15],[102,.27],[107,.32],[114,.32],[buffer.duration,0]]
+    [100,.15],[102,.27],[107,.32],...scoreTail,[buffer.duration,scoreTail[scoreTail.length-1][1]]]
   const channels=Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i))
   for(let n=1;n<points.length;n++){
     const [a,x]=points[n-1],[b,y]=points[n]
@@ -1560,15 +2052,10 @@ let breeze,windJob,windBuffer
       const bytes=new Uint8Array(await mediaBytes(scoreData))
       const buffer=await ctx.decodeAudioData(bytes.buffer)
       shapeMusic(buffer)
-      source=ctx.createBufferSource()
       level=ctx.createGain()
       level.gain.value=0
-      source.buffer=buffer
-      source.loop=true
-      source.loopStart=0
-      source.loopEnd=buffer.duration
-      source.connect(level).connect(ctx.destination)
-      source.start(0,source.loopStart)
+      level.connect(ctx.destination)
+      source=startScoreLoop(ctx,buffer,level,scoreCrossfade)
       sync()
     }catch(e){console.warn('配乐暂不可用',e);source=null}
     finally{loading=false;updateSoundState()}
@@ -1578,12 +2065,69 @@ let breeze,windJob,windBuffer
     storyGain=note?.19:activeGain
     sync()
   }
+  window.addEventListener('pagehide',event=>{if(!event.persisted)source?.stop()})
   document.addEventListener('visibilitychange',sync)
   return {sync,scene,get playing(){return !!source&&!quiet&&ctx?.state==='running'}}
 })()
 
 
 
+
+// 此版录音的尾声鼓点与 30 秒后的鼓点相差约 85.333 秒。
+const scoreCrossfade = 2.062
+// 录音本身在尾声渐弱。沿用 shapeMusic 的平滑插值补偿，让交叠两侧电平接近。
+const scoreTail = [[110,.42],[112.5,.64],[114,.72],[115.35,1.95],[116.35,2.35]]
+
+// 仅用于全卷配乐。两轮共用解码结果，交叠增益在原有场景音量和人声避让之前。
+function startScoreLoop(context, buffer, output, crossfadeSeconds = 2) {
+  const loopStart = 30, loopEnd = buffer.duration
+  if (!(crossfadeSeconds > 0 && 2 * crossfadeSeconds < loopEnd - loopStart)) throw Error('配乐循环区间无效')
+
+  const steps = 256
+  const fadeIn = Float32Array.from({length:steps+1}, (_, i) => Math.sin(Math.PI / 2 * i / steps))
+  const fadeOut = fadeIn.slice().reverse()
+  const tracks = new Set()
+  let next = context.currentTime + .03
+  function schedule(first = false) {
+    const node = context.createBufferSource(), mix = context.createGain()
+    const offset = first ? 0 : loopStart
+    const start = next
+    next = start + (loopEnd - offset) - crossfadeSeconds
+    node.buffer = buffer
+    node.connect(mix).connect(output)
+    if (!first) {
+      // 源与自动化的起点可能落在相邻采样帧，避免第一帧以默认满增益漏出。
+      mix.gain.value = 0
+      mix.gain.setValueCurveAtTime(fadeIn, start, crossfadeSeconds)
+    }
+    mix.gain.setValueCurveAtTime(fadeOut, next, crossfadeSeconds)
+    node.onended = () => {
+      tracks.delete(node)
+      node.disconnect()
+      mix.disconnect()
+      // 下一轮已开始。这里提前约一整轮安排再下一轮，时刻始终取自音频时钟。
+      schedule()
+    }
+    node.start(start, offset)
+    tracks.add(node)
+  }
+  function stop() {
+    for (const node of tracks) {
+      node.onended = null
+      node.stop()
+      node.disconnect()
+    }
+    tracks.clear()
+  }
+  try {
+    schedule(true)
+    schedule()
+    return {stop}
+  } catch (error) {
+    stop()
+    throw error
+  }
+}
 
 // 共用单一封面、总览、声音上下文与本机进度。切换时保留各审批播放器的闭包。
 let endingLevel=.69,active=-1,strategy,progressBook={}
@@ -1634,6 +2178,58 @@ function advanceChapter(){
  strategy.exit()
  history.replaceState({scrollBook:1,screen:'book',ch:last},'')
  route(ch)
+}
+
+// 目录和卷尾共用真实已读数。仅计入本卷的故事，跳读和仅保存位置不算读完。
+function completedStoryIds(){
+ return stories.flatMap((_,i)=>progressBook[String(i+1).padStart(2,'0')]?.read===true?[i+1]:[])
+}
+function tributeButton(label,x,y,cn,open){
+ const button=hit(label,x,y,open,cn)
+ button.textContent=label
+ // pointerup 已打开卷尾，阻止同一次触摸再触发下层按钮或进度条。
+ button.addEventListener('touchend',e=>{
+   if(page==='ending'&&e.cancelable)e.preventDefault()
+ },{passive:false})
+}
+function bindCatalogTribute(){
+ if(completedStoryIds().length!==stories.length)return
+ tributeButton('为卷致敬',49.4,83.5,'catalogTribute',()=>{
+   if(page!=='index'||crossing||flight||target!==-1)return
+   mount(chapters.length-1)
+   strategy.finale.open()
+ })
+}
+
+// 叶琳 Y03 的帽顶和鞋底分别在画高的 21% 与 81% 附近。窄画两侧只延续环境色。
+const portraitBands=new WeakMap()
+function drawPortrait(c,img,width,top,bottom,progress){
+ const ratio=img.naturalWidth/img.naturalHeight
+ const h=Math.min(width*(1.005+.024*progress)/ratio,Math.max(1,bottom-top)/.61)
+ const w=h*ratio,x=(width-w)/2,y=(top+bottom)/2-h*.51
+ c.drawImage(img,x,y,w,h)
+ if(x>0){
+   let bands=portraitBands.get(img)
+   if(!bands){
+     bands=surface(2,48)
+     const strip=Math.round(img.naturalWidth*.035)
+     for(const side of [0,1])bands.drawImage(img,side*(img.naturalWidth-strip),0,strip,img.naturalHeight,side,0,1,48)
+     portraitBands.set(img,bands)
+   }
+   for(const side of [0,1]){
+     c.save()
+     if(side){c.translate(width,0);c.scale(-1,1)}
+     c.drawImage(bands.canvas,side,0,1,48,0,y,x+.5,h)
+     const rim=c.createLinearGradient(0,0,x+w*.11,0)
+     rim.addColorStop(0,'#0b0907')
+     rim.addColorStop(x/(x+w*.11),'#0b0907bb')
+     rim.addColorStop(1,'#0b090700')
+     c.fillStyle=rim
+     c.fillRect(0,y,x+w*.11,h)
+     c.restore()
+   }
+ }
+ return [x,y,w,h]
 }
 
 register(6,null,null,function(listen){
@@ -1820,7 +2416,11 @@ let W,H,density,near=new WeakMap(),previousFrame=null
 const clamp=v=>Math.min(1,Math.max(0,v))
 const mix=(a,b,p)=>a+(b-a)*p
 const ease=p=>ramp(p,0,1)
+let portraitTop,portraitBottom
 function fit(){
+  const header=$('scene-ui').querySelector('header')
+  portraitTop=header.offsetTop+header.offsetHeight+25
+  portraitBottom=$('caption').offsetTop-24
   W=root.clientWidth;H=root.clientHeight;density=Math.min(2,devicePixelRatio||1)
   canvas.width=Math.round(W*density);canvas.height=Math.round(H*density)
   c.setTransform(density,0,0,density,0,0)
@@ -2107,21 +2707,8 @@ function qujing(k){
    if(!reduce.matches)piece(k,r,'M-10 0H63L39 99L20 203L12 298L-10 355Z',.052*W*d,0,1,1.3)
  }else if(k==='Y03'){
    const u=move(13,19.66)
-   // 上方字幕的下沿与人物头顶之间留出空间，双脚始终在时间线之上。
-   const z=Math.min(1.005+.024*u,(H-250)/(W*1.39))
-   const w=W*z,h=w*photo(k).height/photo(k).width
-   const rect=[(W-w)/2,H*.535-h*.515,w,h]
-   if(z<1){
-     const im=photo(k),m=rect[0]
-     c.drawImage(im,0,0,12,im.height,0,rect[1],m+1,h)
-     c.drawImage(im,im.width-38,0,38,im.height,W-m-1,rect[1],m+1,h)
-     for(const x of [0,W]){
-       const v=x? -1:1
-       shade(x,0,x+v*(m+6),0,[[0,'#0b0907'],[.66,'#0b0907c9'],[1,'#0b090700']],[x,0,v*(m+6),H])
-     }
-   }
-   imageAt(k,rect);edges(rect)
- }else if(k==='Y04'){
+   edges(drawPortrait(c,photo(k),W,portraitTop,portraitBottom,u))
+}else if(k==='Y04'){
    const u=move(20,25)
    aim(k,1.06+.123*u,.53,.422,.568-.083*u)
  }else if(k==='Y05'){
@@ -2457,9 +3044,9 @@ function titles(){
   const s=reel.shots[index],split=s.cut
   const second=s.lines.length>1&&time>=split,line=second?1:0
   const value=revisiting&&index<4?'':s.lines[line]||''
-  const high=reel.id==='25'&&index===2
+
   if(panel.dataset.scene!==s.art[0])panel.dataset.scene=s.art[0]
-  cap.classList.toggle('high',high)
+
   cap.classList.toggle('speech',!!s.role)
   if(cap.dataset.role!==(s.role||''))cap.dataset.role=s.role||''
   const nickname=reel.id==='23'&&index===2&&second
@@ -2478,9 +3065,6 @@ function titles(){
   const tag=reel.tags.find(([a,b])=>a<=time&&time<=b),label=reel.id==='23'&&(index===1||index===2)?'':tag?.[2]||''
   if($('dateline').textContent!==label)$('dateline').textContent=label
   if(tag)$('dateline').style.opacity=instant?1:Math.min(ramp(time,tag[0],tag[0]+.3),tag[1]===reel.duration?1:1-ramp(time,tag[1]-.3,tag[1]))
-  const endName=reel.id==='24'&&time>=reel.voice.lines.at(-1).end+.15?'肖粉香　十三岁':''
-  if($('inscription').textContent!==endName)$('inscription').textContent=endName
-  if(endName)$('inscription').style.opacity=instant?1:ramp(time,reel.voice.lines.at(-1).end+.15,reel.duration-.2)
   progressUI()
   if(reel.id==='25'&&time>=reel.replay.start&&time<reel.replay.end)$('guide').textContent=''
 
@@ -3057,7 +3641,7 @@ $('toMap').onclick=()=>{
   route()
 }
 const finale=(()=>{
-const pictures={"river":"media/2f46143fff30d0385b228392.webp","hill":"media/f992a6ae4bb8233a1b02f391.webp","rind":"media/b74ba7aedc73e0ae5c68d8bc.webp","gate":"media/2b562be406706e1db05d98bd.webp","wall":"media/2792020d175c86a8ac15e9d1.webp","lane":"media/398abf0fb5f183cc6350bd9c.webp","trail":"media/c256c11f3b6478380bf42085.webp","now":"media/437b7bdaf8e575e978e0a350.webp","ridge":"media/222921a26397d3bfbd858b01.webp","money":"media/f5cc748395c865d97879ca81.webp","bowl":"media/df4876c2ad2e83baccc3d6d0.webp","food":"media/ce674fc9114c61a5371cbadc.webp","student":"media/0d94756bd4d81a1a4c24e69b.webp","scroll":"media/5b3be4e5bb82d8ef619cdcfc.webp","witness":"media/3e48dcf74585d4f0ad7a547a.webp","flame":"media/e9734225133db0488f64bd05.webp","paint":"media/5621d5954c97447dfe043196.webp","name":"media/0c5baf29191f2525612ec479.webp","fiber":"media/b43931e319399a413ecb5e73.webp"},speech=[{"a":21,"b":25,"role":"男","text":"山河为证，岁月为铭。"},{"a":25,"b":30,"role":"女","text":"红军的脚步曾踏遍云南的山川大地，"},{"a":30,"b":35,"role":"男","text":"留下了军民鱼水深情的动人故事，"},{"a":35,"b":40,"role":"女","text":"也留下了弥足珍贵的精神财富。"},{"a":40,"b":44,"role":"男","text":"让我们共同铭记这段历史，"},{"a":44,"b":50,"role":"女","text":"传承长征精神，汲取前行力量。"}]
+const pictures={qr:"media/63ef1505948b075d08c014e4.webp","river":"media/2f46143fff30d0385b228392.webp","hill":"media/f992a6ae4bb8233a1b02f391.webp","rind":"media/b74ba7aedc73e0ae5c68d8bc.webp","gate":"media/2b562be406706e1db05d98bd.webp","wall":"media/2792020d175c86a8ac15e9d1.webp","lane":"media/398abf0fb5f183cc6350bd9c.webp","trail":"media/c256c11f3b6478380bf42085.webp","now":"media/437b7bdaf8e575e978e0a350.webp","ridge":"media/222921a26397d3bfbd858b01.webp","money":"media/f5cc748395c865d97879ca81.webp","bowl":"media/df4876c2ad2e83baccc3d6d0.webp","food":"media/ce674fc9114c61a5371cbadc.webp","student":"media/0d94756bd4d81a1a4c24e69b.webp","scroll":"media/5b3be4e5bb82d8ef619cdcfc.webp","witness":"media/3e48dcf74585d4f0ad7a547a.webp","flame":"media/e9734225133db0488f64bd05.webp","paint":"media/5621d5954c97447dfe043196.webp","name":"media/0c5baf29191f2525612ec479.webp","fiber":"media/b43931e319399a413ecb5e73.webp"},speech=[{"a":21,"b":25,"role":"男","text":"山河为证，岁月为铭。"},{"a":25,"b":30,"role":"女","text":"红军的脚步曾踏遍云南的山川大地，"},{"a":30,"b":35,"role":"男","text":"留下了军民鱼水深情的动人故事，"},{"a":35,"b":40,"role":"女","text":"也留下了弥足珍贵的精神财富。"},{"a":40,"b":44,"role":"男","text":"让我们共同铭记这段历史，"},{"a":44,"b":50,"role":"女","text":"传承长征精神，汲取前行力量。"}]
 const poster=(()=>{// 读完演绎或手记的书内编号。按章核对，过滤重复和超出范围的编号。
 const chapters = [
   ['战略运筹','运筹帷幄','巧布棋局，挥师北上',1,4],
@@ -3085,8 +3669,8 @@ async function loadAll(src){
  const pieces=await Promise.all(Object.entries(src).map(async ([k,v])=>[k,await loadArt(v)]));
  return Object.fromEntries(pieces);
 }
-// 1080 × 1920 设计坐标，预留右下方的可选二维码，未提供时居中署名。
-function drawPoster(art,ids,qr=null){
+// 1080 × 1920，纸面左栏为足迹与署名，右栏为扫码入口。
+function drawPoster(art,ids,qr){
  const state=reading(ids);
  const {read,seals,full}=state;
  const canvas=document.createElement('canvas');
@@ -3101,9 +3685,9 @@ function drawPoster(art,ids,qr=null){
  }
  function line(x,y,x2,c,w=1.8){g.fillStyle=c;g.fillRect(x,y,x2-x,w)}
  function diamond(x,y,r,col){g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle=col;g.fillRect(-r,-r,2*r,2*r);g.restore()}
- function ornament(y,gap,len,color){
+ function ornament(y,gap,len,color,center=540){
   for(let s of [-1,1]){
-   let x=540+s*gap; const grad=g.createLinearGradient(x,y,x+s*len,y);
+   let x=center+s*gap; const grad=g.createLinearGradient(x,y,x+s*len,y);
    grad.addColorStop(0,color);grad.addColorStop(1,color+'00');line(x,y,x+s*len,grad,2);
    diamond(x,y,5,color);
   }
@@ -3128,29 +3712,41 @@ function drawPoster(art,ids,qr=null){
  g.globalAlpha=.68;cover(art.fiber,-26,1360,1132,600);g.globalAlpha=1;
  const shade=g.createLinearGradient(0,1370,0,1920);shade.addColorStop(0,'#70390030');shade.addColorStop(.055,'#fff7de25');shade.addColorStop(.75,'#fff7de38');shade.addColorStop(1,'#bd804218');
  g.fillStyle=shade;g.fillRect(0,1360,1080,580);g.restore();
- ornament(1459,162,183,'#ab7640');
- txt(full?'全卷读毕':'阅读足迹',540,1455,55,song,red,800,9);
- const report='已读 '+read+' 则故事　·　读完 '+seals.length+' 篇';
- txt(report,540,1542,40,hei,black,500,2);
- function imprint(index,cx,y,dia){
-   g.save();g.translate(cx,y);g.rotate([-3,2,-3,2,-2,3,-2][index]*Math.PI/180);
-   g.drawImage(art['s'+index],-dia/2,-dia/2,dia,dia);g.restore()
- }
- if(seals.length>1){
-   const step=Math.min(162,929/seals.length);
-   seals.forEach((n,k)=>imprint(n,540+(k-(seals.length-1)/2)*step,1659,115));
- }else if(seals.length===1){
-   const n=seals[0];imprint(n,281,1655,117);
-   txt(chapters[n][2],585,1655,42,song,'#513620',700,2);
+ // 海报的落款和码图共用下沿，印章随实际完成篇数排列。
+ const left=347,right=860
+ ornament(1472,159,124,'#ab7640',left)
+ txt(full?'全卷读毕':'阅读足迹',left,1468,55,song,red,800,9)
+ const report='已读 '+read+' 则故事　·　读完 '+seals.length+' 篇'
+ txt(report,left,1564,38,hei,black,500,1,'center',574)
+ if(seals.length){
+  const step=Math.min(140,588/seals.length)
+  const size=Math.min(116,step-6)
+  seals.forEach((n,k)=>{
+   const x=seals.length===1?129:left+(k-(seals.length-1)/2)*step
+   g.save()
+   g.translate(x,1682)
+   g.rotate([-3,2,-3,2,-2,3,-2][n]*Math.PI/180)
+   g.drawImage(art['s'+n],-size/2,-size/2,size,size)
+   g.restore()
+  })
+  if(seals.length===1)txt(chapters[seals[0]][2],419,1682,40,song,'#513620',700,2,'center',435)
  }else{
-   txt('山河为证，岁月为铭。',540,1652,50,song,'#573d2a',700,4);
+  txt('山河为证，岁月为铭。',left,1682,47,song,'#573d2a',700,4)
  }
- line(87,1754,993,'#ab815782',2);
- const mid=qr?439:540;
- txt('云南财经大学传媒与设计艺术学院',mid,1812,33,hei,'#473526',500,2);
- if(qr){
-  g.save();g.imageSmoothingEnabled=false;g.fillStyle='#fff';g.fillRect(808,1730,180,180);g.drawImage(qr,820,1742,156,156);g.restore()
- }
+ line(58,1777,636,'#ab815782',2)
+ txt('云南财经大学传媒与设计艺术学院',left,1836,34,hei,'#473526',500,2,'center',580)
+
+ // 原图含四格白边，共 41 格。每格精确落在八个输出像素上，细金线只画在白边外。
+ const side=41*8,x=right-side/2,y=1448
+ g.save()
+ g.strokeStyle='#a87a47'
+ g.lineWidth=2
+ g.strokeRect(x-6,y-6,side+12,side+12)
+ g.imageSmoothingEnabled=false
+ g.drawImage(qr,x,y,side,side)
+ g.restore()
+ txt('扫码阅读长卷',right,1836,36,song,red,700,6)
+
  return {canvas,state,report};
 }
 
@@ -3180,6 +3776,7 @@ function fetchArt(key,url=pictures[key]){
   const item={img,ok:false}
   item.ready=img.decode().then(()=>{item.ok=true;return img})
   art.set(key,item)
+  item.ready.catch(()=>{if(art.get(key)===item)art.delete(key)})
  }
  return art.get(key)
 }
@@ -3278,13 +3875,67 @@ function drawWord(k,cx,cy,maxWidth,maxHeight,alpha,reveal=1){
  }else g.drawImage(im,X,Y,W,H)
  g.restore()
 }
+// 卷尾只给读完的篇章按篇序落印。所有阶段取影片时间，暂停、拖动和回看共用同一帧。
+const sealContact=50.28,sealSpacing=.55,sealDrop=.22
+const sealTilt=[-.06,.03,-.04,.025,-.04,.04,-.035]
+
+// 触纸后快速受压，再缓慢卸力。只带动画卷与纸上的印记，题字、署名和控件不动。
+function sealPressure(dt){
+ if(dt<0||dt>=.17)return 0
+ if(dt<.032)return 1-(1-dt/.032)**2
+ return 1-curve(dt,.032,.17)
+}
+function scrollIndent(t){
+ if(reduce.matches||t<sealContact)return 0
+ const n=Math.floor((t-sealContact)/sealSpacing)
+ if(n>=state.seals.length)return 0
+ return Math.min(2.4,h*.0029)*sealPressure(t-sealContact-n*sealSpacing)
+}
+
+function drawSeals(t,x,y,W,H){
+ const size=Math.min(w*.121,h*.06),still=reduce.matches
+ // 短屏的山谷上沿会被裁切。为第一枚近景大印留足题字下方的空间。
+ const top=h*.18,firstY=top+size*.91+scrollIndent(t)
+ state.seals.forEach((j,n)=>{
+  const dt=t-(sealContact+n*sealSpacing)
+  if(dt< -sealDrop)return
+  const [rx,ry]=points[j],cx=x+W*rx,cy=j===0?Math.max(y+H*ry,firstY):y+H*ry
+  let width=size,height=size
+  g.save()
+  if(still){
+   g.globalAlpha=curve(dt,-.12,0)
+   g.translate(cx,cy)
+  }else{
+   // 前段显形，末段加速下压。近处的投影随距离收紧，压实后还原原章。
+   const fall=1+Math.min(0,dt)/sealDrop
+   const lift=1-fall*fall*fall
+   const press=sealPressure(dt)
+   const scale=1+.74*lift
+   width=size*(scale+.022*press)
+   height=size*(scale-.055*press)
+   const rise=Math.min(size*.48,Math.max(0,cy-top-size*.91))
+   g.translate(cx,cy-rise*lift)
+   g.globalAlpha=curve(dt,-sealDrop,-.132)*(.76+.24*fall)
+   if(dt<.16){
+    const shadow=1-curve(dt,0,.16)
+    g.shadowColor='rgba(26,9,3,'+(.64*shadow)+')'
+    g.shadowBlur=dpr*size*(.045+.21*lift)
+    g.shadowOffsetY=dpr*size*(.018+.25*lift)
+   }
+  }
+  g.rotate(sealTilt[j])
+  g.drawImage(art.get('s'+j).img,-width/2,-height/2,width,height)
+  g.restore()
+ })
+}
+
 function shot(i,t){
  const [start,k,z0,z1,ax,ay]=scenes[i],end=scenes[i+1]?.[0]??60
  const p=curve(t,start,Math.min(end,i===14?44:i===7?18:end))
  const im=art.get(k).img,z=reduce.matches?1:mixAt(z0,z1,p)
  let W=Math.max(w,h*im.width/im.height)*z,H=W*im.height/im.width
  let x=(w-W)*ax,y=(h-H)*ay
- if(k==='scroll'){W=w*z;H=W*im.height/im.width;x=(w-W)*.5;y=(h-H)*.47}
+ if(k==='scroll'){W=w*z;H=W*im.height/im.width;x=(w-W)*.5;y=(h-H)*.47+scrollIndent(t)}
  if(k==='ridge'&&i===15){
   W=Math.max(w,h*.46)*z;H=W*im.height/im.width
   x=(w-W)/2;y=h*(h<=700?.416:.465)-H*.47
@@ -3309,13 +3960,7 @@ function shot(i,t){
   if(t>=49.45){
    const dim=curve(t,49.45,50.18)
    g.globalAlpha=dim;veil(.717,.816);g.globalAlpha=1
-   state.seals.forEach((j,n)=>{
-    const [rx,ry]=points[j],at=50.06+.55*n
-    if(t<at)return
-    const a=curve(t,at,at+.34),sz=Math.min(w*.121,h*.06)*(reduce.matches?1:1+.36*(1-a))
-    g.save();g.translate(x+W*rx,y+H*ry);g.rotate([-.06,.03,-.04,.025,-.04,.04,-.035][j])
-    g.globalAlpha=a;g.drawImage(art.get('s'+j).img,-sz/2,-sz/2,sz,sz);g.restore()
-   })
+   drawSeals(t,x,y,W,H)
   }
  }
  if(i===8){
@@ -3435,8 +4080,8 @@ function audioFilm(t,prior=t){
  }
  if(t-prior>.3)return
  for(const [s,k] of [[.54,.59],[1.3,.46],[2.11,.31],[11.51,.36],[12.26,.26],[13.12,.17],[14.1,.09]])if(prior<s&&t>=s)foleyAt(164,k,.36)
- if(!sealPlayed&&state.seals.length&&prior<50.28&&t>=50.28){
-   sealPlayed=true;foleyAt(187,.81,.37);foleyAt(730,.17,.22)
+ if(!sealPlayed&&state.seals.length&&prior<sealContact&&t>=sealContact){
+   sealPlayed=true;foleyAt(146,1.02,.43);foleyAt(550,.20,.16)
  }
 }
 
@@ -3447,7 +4092,7 @@ function preview(){
  $('gate').style.setProperty('--witness','url('+pictures.witness+')')
 }
 function progress(){
- ids=stories.flatMap((_,i)=>book[storyKey(i+1)]?.read===true?[i+1]:[])
+ ids=completedStoryIds()
  state=poster.reading(ids)
  $('footprint').textContent=state.full?'全卷读毕':'阅读足迹'
  $('totals').innerHTML='已读 <b>'+state.read+'</b> / '+stories.length+' 则<i></i>读完 <b>'+state.seals.length+'</b> / '+chapters.length+' 篇'
@@ -3505,6 +4150,7 @@ function jump(t){
  if(page!=='ending'||overlay)return
  stopWords()
  clockTime=Math.max(0,Math.min(60,t));lastAt=performance.now()
+ if(clockTime<60&&!wordsJob)loadWords()
  if(clockTime===0)sealPlayed=false
  redraw();controls();schedule()
 }
@@ -3522,8 +4168,8 @@ function step(delta){
 }
 function open(restoring=false){
  if(page==='ending')return
- loadWords()
- if(page==='book'){prelude.stop();show('pages',false);show('controls',false)}
+ const atEnd=restoring||page==='index'
+ if(page==='book'||page==='index'){prelude.stop();show('pages',false);show('controls',false)}
  fromStory=page==='story'
  if(fromStory){exit();save();show('answer',false);show('goNext',false)}
  if(page==='read')dismissRead()
@@ -3540,7 +4186,7 @@ function open(restoring=false){
  else endBox.animate([{opacity:0},{opacity:1}],{duration:reduce.matches?130:560,fill:'none'})
  pausedFilm=false;clockTime=0;overlay='';sealPlayed=false;drag=null
  sheet.hidden=true;verse.textContent='';delete verse.dataset.index;show('signature',false);show('dedication',false)
- score.sync();jump(restoring?60:0)
+ score.sync();jump(atEnd?60:0)
 }
 function leave(){
  ++token;++posterToken;cancelAnimationFrame(frameId);clearTimeout(fadeTimer);haltAir();stopWords()
@@ -3577,18 +4223,18 @@ function showOverlay(mode,back=false){
  $('credits').scrollTop=0
  if(!reduce.matches)sheet.animate([{opacity:0,transform:'translateY(4%)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'})
  if(!share)return
- const image=$('souvenir'),save=$('savePrint')
- save.hidden=true;image.hidden=true
+ const image=$('souvenir'),save=$('savePrint'),actions=$('printActions')
+ actions.hidden=true;image.hidden=true
  $('posterTip').textContent='正在绘制纪念海报…'
- const keys=['paint','name','fiber',...state.seals.map(j=>'s'+j)]
+ const keys=['paint','name','fiber','qr',...state.seals.map(j=>'s'+j)]
  Promise.all(keys.map(k=>fetchArt(k).ready)).then(images=>{
   if(ticket!==posterToken)return
   const data=Object.fromEntries(keys.map((k,j)=>[k,images[j]]))
-  const result=poster.drawPoster(data,ids)
-  image.alt=result.report
+  const result=poster.drawPoster(data,ids,data.qr)
+  image.alt=result.report+'。扫描右下角二维码阅读《山河为卷》。'
   image.src=save.href=result.canvas.toDataURL('image/jpeg',.94)
-  image.hidden=save.hidden=false
-  $('posterTip').textContent='可长按图片保存，正式分享链接待发布'
+  image.hidden=actions.hidden=false
+  $('posterTip').textContent='长按海报可保存图片或识别二维码'
  }).catch(()=>{if(ticket===posterToken)$('posterTip').textContent='海报加载失败，请返回后重试'})
 }
 function hideOverlay(){
@@ -3601,6 +4247,24 @@ $('endBack').onclick=()=>history.back()
 $('endSkip').onclick=()=>jump(60)
 $('sources').onclick=()=>showOverlay('info')
 close.onclick=()=>history.back()
+const shareLink='https://chi-fannn.github.io/ShanHe-history/'
+$('copyPrint').onclick=async()=>{
+ const ticket=posterToken
+ try{
+  await navigator.clipboard.writeText(shareLink)
+  if(ticket===posterToken)$('posterTip').textContent='长卷链接已复制'
+ }catch{
+  if(ticket!==posterToken)return
+  // 微信或非安全上下文不允许写剪贴板时，可直接长按选择。
+  const tip=$('posterTip')
+  tip.textContent=shareLink
+  const range=document.createRange()
+  range.selectNodeContents(tip)
+  const selection=getSelection()
+  selection.removeAllRanges()
+  selection.addRange(range)
+ }
+}
 for(const b of endBox.querySelectorAll('[data-view]'))b.onclick=()=>destination(b.dataset.view)
 play.onclick=()=>{pause();if(!pausedFilm)play.blur()}
 $('endVolume').onclick=()=>{
@@ -3642,9 +4306,10 @@ listen(document,'keydown',e=>{
  if(overlay){
   if(e.key==='Tab'){
     e.preventDefault()
-    const save=$('savePrint')
-    if(overlay==='share'&&!save.hidden&&document.activeElement===close)save.focus()
-    else close.focus()
+    const stops=[close]
+    if(overlay==='share'&&!$('printActions').hidden)stops.push($('savePrint'),$('copyPrint'))
+    const next=stops.indexOf(document.activeElement)+(e.shiftKey?-1:1)
+    stops[(next+stops.length)%stops.length].focus()
   }
   return
  }
