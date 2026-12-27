@@ -751,14 +751,31 @@ function remember(id=0,scroll=0){
  try{localStorage.setItem(key,JSON.stringify(cursor))}catch{}
 }
 function show(id,s){$(id).hidden=!s}
+// 开声选择、传输中和真正的播放分别判断。只在有声源且音频时钟运行时转动。
 function updateSoundState(){
-  root.classList.toggle('music-playing',score.playing)
-  $('sound').setAttribute('aria-pressed',String(score.playing))
- }
+ const playing=score.playing
+ const pending=!quiet&&score.pending&&!playing&&ctx?.state==='running'
+ const button=$('sound')
+ root.classList.toggle('music-playing',playing)
+ button.setAttribute('aria-pressed',String(playing||pending))
+ button.setAttribute('aria-busy',String(pending))
+ button.setAttribute('aria-label',playing?'静音':pending?'配乐加载中，点击静音':'开启声音')
+}
+function resumeSound(){
+ if(quiet||document.hidden||!ctx||ctx.state==='running'||ctx.state==='closed')return
+ // 直接在用户的启卷手势中唤醒，不能等网络或首画。系统中断后仍尊重静音。
+ try{ctx.resume().then(updateSoundState,updateSoundState)}catch{updateSoundState()}
+}
+document.addEventListener('WeixinJSBridgeReady',resumeSound)
+window.addEventListener('pageshow',resumeSound)
+document.addEventListener('touchend',e=>{
+ if(e.isTrusted&&!e.target.closest?.('#sound,#silent,#foley'))resumeSound()
+},{passive:true})
+
  function mute(q){
  quiet=q;
  if(!q&&!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=.13;gain.connect(ctx.destination);ctx.addEventListener("statechange",updateSoundState)}catch{quiet=true}}
- if(ctx&&gain){if(!quiet)ctx.resume().catch(()=>{});gain.gain.setTargetAtTime(quiet?0:.13,ctx.currentTime,.015)}
+ if(ctx&&gain){if(!quiet)resumeSound();gain.gain.setTargetAtTime(quiet?0:.13,ctx.currentTime,.015)}
  score.sync();updateSoundState();strategy.prelude.sound();
 }
 // 一次纸页摩擦，用宽带噪声模拟，不循环。
@@ -1318,7 +1335,7 @@ async function begin(silent){
 }
 $('retry').onclick=()=>location.reload();
 $('go').onclick=()=>begin(false);$('silent').onclick=()=>begin(true);
-$('sound').onclick=()=>{mute(!quiet);rustle()};
+$('sound').onclick=()=>{mute($('sound').getAttribute('aria-pressed')==='true');rustle()};
 function frameMode(){score.sync();
  root.classList.toggle('inCatalog',page==='index');
  $('controls').classList.toggle('back',page==='book'||page==='index');
@@ -1977,13 +1994,14 @@ document.addEventListener('visibilitychange',()=>{
  if(crossing)crossing.previous=0;
  cancelAnimationFrame(timer);
  if(document.hidden){held=performance.now();if(ctx)ctx.suspend().catch(()=>{})}
- else{if(held&&page==='play')started+=performance.now()-held;held=0;if(ctx&&!quiet)ctx.resume().catch(()=>{});loop(performance.now())}
+ else{if(held&&page==='play')started+=performance.now()-held;held=0;resumeSound();loop(performance.now())}
 });
 reduce.addEventListener?.('change',()=>{cancelAnimationFrame(timer);if(reduce.matches)fog.style.opacity='0';else if(page==='gate'||page==='cover')paint(elapsed);loop(performance.now())});
+const scoreBytes=4698950
 const scoreData='media/90e2e9d6290549064fe5d481.mp3';
 // 仅适用于负责人上传的这一版录音。完整乐段不剪切，保留原本的尾声。
-function shapeMusic(buffer){
-  if(Math.abs(buffer.duration-117.395)>.15)throw Error('请核对配乐版本')
+function shapeMusic(buffer,partial=false){
+  if(!partial&&Math.abs(buffer.duration-117.395)>.15)throw Error('请核对配乐版本')
   const points=[[0,0],[.24,.32],[10,.32],[16,.275],[26,.31],[32,.30],
     [39,.25],[46,.237],[56,.222],[66,.20],[70,.145],[77,.14],[98,.14],
     [100,.15],[102,.27],[107,.32],...scoreTail,[buffer.duration,scoreTail[scoreTail.length-1][1]]]
@@ -1991,7 +2009,7 @@ function shapeMusic(buffer){
   for(let n=1;n<points.length;n++){
     const [a,x]=points[n-1],[b,y]=points[n]
     const first=Math.round(a*buffer.sampleRate),last=Math.round(b*buffer.sampleRate)
-    for(let i=first;i<last;i++){
+    for(let i=first;i<last&&i<buffer.length;i++){
       const t=(i-first)/(last-first-1),factor=x+(y-x)*t*t*(3-2*t)
       for(let c=0;c<channels.length;c++)channels[c][i]*=factor
     }
@@ -2086,7 +2104,7 @@ let breeze,windJob,windBuffer
 
   function sync(){
     if(!ctx)return
-    if(!quiet&&!source&&!loading)load();coverWind()
+    if(!quiet&&!source&&!loading&&!retryTimer)load();coverWind()
 
     const next=quiet||document.hidden?0:page==='ending'?endingLevel:page==='story'?storyGain:page==='read'?.19:page==='book'?(root.classList.contains('introducing')?.37:.71):.88
     if(!level)return
@@ -2105,28 +2123,120 @@ let breeze,windJob,windBuffer
     level.gain.setTargetAtTime(next,ctx.currentTime,tau)
     target=next
   }
-  async function load(){
-    loading=true
-    try{
-      const bytes=new Uint8Array(await mediaBytes(scoreData))
-      const buffer=await ctx.decodeAudioData(bytes.buffer)
-      shapeMusic(buffer)
+// 只请求一次原 MP3。较慢的响应先解码已到达的开头，整曲就绪后交回原循环器。
+// 交接使用同一 AudioContext 的采样帧，不额外淡化，也不从头重播。
+  let lead=null,heard=0,retryTimer=0,retries=0,disposed=false
+  function handoff(buffer,whole){
+    if(disposed)return
+    if(!level){
       level=ctx.createGain()
       level.gain.value=0
       level.connect(ctx.destination)
-      source=startScoreLoop(ctx,buffer,level,scoreCrossfade)
-      sync()
-    }catch(e){console.warn('配乐暂不可用',e);source=null}
-    finally{loading=false;updateSoundState()}
+    }
+    const rate=ctx.sampleRate,previous=lead
+    const frame=Math.ceil((ctx.currentTime+.04)*rate)
+    const offset=previous?Math.min(previous.end,previous.offset+frame-previous.frame):heard
+    const when=frame/rate
+    if(whole){
+      source=startScoreLoop(ctx,buffer,level,scoreCrossfade,when,offset/rate)
+      lead=null
+    }else{
+      // 丢弃不完整文件末尾可能没有正确解码的余量。下一次仍从同一采样点继续。
+      const end=buffer.length-Math.ceil(rate*.25)
+      if(end-offset<rate*.55)return
+      const node=ctx.createBufferSource()
+      node.buffer=buffer
+      node.connect(level)
+      const entry={node,frame,offset,end}
+      node.onended=()=>{
+        node.disconnect()
+        if(lead!==entry)return
+        heard=end
+        lead=source=null
+        updateSoundState()
+      }
+      node.start(when,offset/rate)
+      node.stop((frame+end-offset)/rate)
+      lead=entry
+      source=node
+    }
+    if(previous&&frame<previous.frame+previous.end-previous.offset)previous.node.stop(when)
+    sync()
+    updateSoundState()
   }
+
+  async function receive(){
+    const response=await fetch(scoreData)
+    if(!response.ok)throw Error('配乐请求失败 '+response.status)
+    if(!response.body?.getReader)return response.arrayBuffer()
+    const reader=response.body.getReader()
+    const data=new Uint8Array(scoreBytes)
+    let size=0,decoding=false,done=false,disabled=false,timer=0
+    let threshold=112*1024
+    async function extend(){
+      if(done||disabled||decoding||disposed||quiet||document.hidden||size<threshold||size===data.length)return
+      if(lead){
+        const left=(lead.frame+lead.end-lead.offset)/ctx.sampleRate-ctx.currentTime
+        if(left>1){
+          if(!timer)timer=setTimeout(()=>{timer=0;extend()},(left-1)*1000)
+          return
+        }
+      }
+      decoding=true
+      // 限制每次向前解码的范围，避免快传结束前同时驻留两份接近整曲的 PCM。
+      const length=Math.min(size,threshold+384*1024)
+      try{
+        const part=await ctx.decodeAudioData(data.buffer.slice(0,length))
+        if(done||disposed)return
+        // 个别解码器会按整曲时长补静音或拒绝片段，均回退到完整文件。
+        if(Math.abs(part.duration-length/scoreBytes*117.395)>.15){disabled=true;return}
+        threshold=length+64*1024
+        if(!quiet&&!document.hidden)handoff(shapeMusic(part,true),false)
+      }catch{disabled=true}
+      finally{decoding=false}
+    }
+    try{
+      while(true){
+        const {value,done:ended}=await reader.read()
+        if(ended)break
+        data.set(value,size)
+        size+=value.length
+        if(!timer)extend()
+      }
+      if(size!==scoreBytes)throw Error('配乐传输不完整')
+      return data.buffer
+    }finally{
+      done=true
+      clearTimeout(timer)
+      reader.releaseLock()
+    }
+  }
+  async function load(){
+    if(loading||disposed||quiet||document.hidden)return
+    clearTimeout(retryTimer)
+    retryTimer=0
+    loading=true
+    updateSoundState()
+    try{
+      const bytes=await receive()
+      const buffer=await ctx.decodeAudioData(bytes)
+      handoff(shapeMusic(buffer),true)
+      retries=0
+    }catch(error){
+      if(!disposed&&!quiet&&!document.hidden&&retries++===0){
+        retryTimer=setTimeout(()=>{retryTimer=0;load()},650)
+      }else if(!disposed)console.warn('配乐暂不可用',error)
+    }finally{loading=false;updateSoundState()}
+  }
+
   function scene(note,finished,playing=null,activeGain=musicOpen){
     voice=note||finished?null:playing
     storyGain=note?.19:activeGain
     sync()
   }
-  window.addEventListener('pagehide',event=>{if(!event.persisted)source?.stop()})
+  window.addEventListener('pagehide',event=>{if(!event.persisted){disposed=true;clearTimeout(retryTimer);source?.stop()}})
   document.addEventListener('visibilitychange',sync)
-  return {sync,scene,get playing(){return !!source&&!quiet&&ctx?.state==='running'}}
+  return {sync,scene,get pending(){return loading||!!retryTimer},get playing(){return !!source&&!quiet&&ctx?.state==='running'}}
 })()
 
 
@@ -2138,7 +2248,7 @@ const scoreCrossfade = 2.062
 const scoreTail = [[110,.42],[112.5,.64],[114,.72],[115.35,1.95],[116.35,2.35]]
 
 // 仅用于全卷配乐。两轮共用解码结果，交叠增益在原有场景音量和人声避让之前。
-function startScoreLoop(context, buffer, output, crossfadeSeconds = 2) {
+function startScoreLoop(context, buffer, output, crossfadeSeconds, startAt, firstOffset) {
   const loopStart = 30, loopEnd = buffer.duration
   if (!(crossfadeSeconds > 0 && 2 * crossfadeSeconds < loopEnd - loopStart)) throw Error('配乐循环区间无效')
 
@@ -2146,10 +2256,10 @@ function startScoreLoop(context, buffer, output, crossfadeSeconds = 2) {
   const fadeIn = Float32Array.from({length:steps+1}, (_, i) => Math.sin(Math.PI / 2 * i / steps))
   const fadeOut = fadeIn.slice().reverse()
   const tracks = new Set()
-  let next = context.currentTime + .03
+  let next = startAt
   function schedule(first = false) {
     const node = context.createBufferSource(), mix = context.createGain()
-    const offset = first ? 0 : loopStart
+    const offset = first ? firstOffset : loopStart
     const start = next
     next = start + (loopEnd - offset) - crossfadeSeconds
     node.buffer = buffer
@@ -2276,7 +2386,7 @@ return {decorate,mark,exit(){},prelude:{stop(){},sound(){}}}
 // 浏览器只接收无损封装，解封后仍走原来的 WAV / PCM 解码路径。
 let inflateJob
 async function mediaBytes(url,signal,onData){
- const response=await fetch(url,{signal,priority:url===scoreData?'low':'auto'})
+ const response=await fetch(url,{signal})
  if(!response.ok)throw Error('加载失败 '+url)
  let body=response.body
  if(onData&&body&&typeof TransformStream==='function'&&body.pipeThrough){
